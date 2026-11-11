@@ -66,7 +66,7 @@ const sse = (text: string) => `data: ${JSON.stringify({ choices: [{ delta: { con
  * Atrapa funkcji `ai`: na n-te pytanie odpowiada „Odpowiedź nr n…”, a w `asked` zostawia rozmowę, którą dostała.
  * `hold` – odpowiedź czeka, aż test ją zwolni (uczeń zdąży zmienić zakładkę).
  */
-async function mockAi(page: Page, hold?: Promise<void>) {
+async function mockAi(page: Page, hold?: Promise<void>, answer?: (n: number) => string) {
   const asked: string[][] = [];
   await page.route(/supabase\.co/, async (route) => {
     const request = route.request();
@@ -74,7 +74,7 @@ async function mockAi(page: Page, hold?: Promise<void>) {
     if (!request.url().includes("/functions/v1/ai")) return route.abort();
     const body = request.postDataJSON() as { messages: { content: unknown }[] };
     asked.push(body.messages.map((m) => (typeof m.content === "string" ? m.content : "[obraz]")));
-    const reply = `Odpowiedź nr ${asked.length}: zacznij od delty.`;
+    const reply = answer?.(asked.length) ?? `Odpowiedź nr ${asked.length}: zacznij od delty.`;
     await hold;
     return route.fulfill({ headers: { ...CORS, "Content-Type": "text/event-stream", "x-ai-remaining": "4" }, body: sse(reply) });
   });
@@ -212,4 +212,39 @@ test("zdjęcie w rozmowie jest zapisane na urządzeniu i wraca po ponownym uruch
   const stored = await page.evaluate(() => localStorage.getItem("CapacitorStorage.tutor.v1") ?? "");
   expect(stored).toContain("Odpowiedź nr 1");
   expect(stored).not.toContain("data:image");
+});
+
+test("wzory w odpowiedzi: rachunki w blokach pod krokami, ułamek piętrowy jako dzielenie, bez błędów KaTeX-a", async ({ page }) => {
+  test.skip(!signedInSession(), "build bez Supabase – korepetytor wyłączony");
+  // tak model potrafi odpisać przy trudniejszym zadaniu: ułamek piętrowy z \dfrac i cały rachunek w jednym zdaniu
+  const answer = [
+    "Sprawdźmy to krok po kroku.",
+    "",
+    "1. Upraszczamy ułamek piętrowy:",
+    "$$\\frac{\\dfrac{1}{2} + \\dfrac{1}{3}}{\\dfrac{5}{6}} = \\frac{5}{6} : \\frac{5}{6} = 1$$",
+    "",
+    "2. Liczymy deltę: $\\Delta = 5^2 - 4 \\cdot 1 \\cdot 4 = 25 - 16 = 9$, więc są dwa pierwiastki.",
+    "",
+    "3. Odpowiedź: $x = 1$ lub $x = 4$.",
+  ].join("\n");
+  await open(page, true);
+  await mockAi(page, undefined, () => answer);
+  await ask(page, "Rozwiąż równanie $x^2 - 5x + 4 = 0$");
+
+  const reply = page.locator("li").filter({ hasText: "Sprawdźmy to krok po kroku." });
+  await expect(reply.locator("ol > li")).toHaveCount(3);
+  // dwa rachunki w blokach: z kroku 1 i długi łańcuch z kroku 2 (był w zdaniu)
+  await expect(reply.locator(".rich-math")).toHaveCount(2);
+  await expect(reply.locator(".rich-math").nth(1).locator(".katex-display")).toBeVisible();
+  await expect(page.locator(".katex-error")).toHaveCount(0);
+  await expect(reply.getByText("$$")).toHaveCount(0);
+  // zapis, z którego KaTeX złożył pierwszy blok (adnotacja dla czytników ekranu): bez ułamka piętrowego i \dfrac,
+  // ułamek piętrowy jako dzielenie, długi łańcuch równości – linia pod linią
+  const tex = (await reply.locator(".rich-math").first().locator("annotation").textContent()) ?? "";
+  expect(tex).not.toContain("dfrac");
+  expect(tex).toContain("\\left(\\frac{1}{2} + \\frac{1}{3}\\right) : \\frac{5}{6}");
+  expect(tex).toContain("\\begin{aligned}");
+  // wklejone zadanie w dymku ucznia – złożone jako wzór, a nie surowy LaTeX
+  await expect(page.locator("li").filter({ hasText: "Rozwiąż równanie" }).locator(".katex")).toHaveCount(1);
+  await page.screenshot({ path: "screenshots/korepetytor-wzory.png", fullPage: true });
 });

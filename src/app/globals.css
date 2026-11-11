@@ -444,6 +444,10 @@ body {
   overflow-y: hidden;
   padding: 0.25rem 0;
 }
+/* Rachunek w odpowiedzi AI (RichText): od lewej krawędzi panelu – bez wcięcia 2em z KaTeX-a */
+.rich-math .katex-display.fleqn > .katex {
+  padding-left: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

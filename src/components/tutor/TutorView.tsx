@@ -287,7 +287,10 @@ function Chat({ onHistory }: { onHistory: () => void }) {
           m.role === "user" ? (
             <li key={i} className="ml-auto flex max-w-[85%] flex-col items-end gap-2">
               <SentAttachments message={m} />
-              <p className="whitespace-pre-wrap rounded-3xl rounded-br-lg bg-brand px-4 py-3 text-on-brand shadow-float">{m.content}</p>
+              {/* wklejone zadania mają wzory w $…$ – w dymku jak wzory, a nie surowy LaTeX */}
+              <p className="min-w-0 max-w-full overflow-x-auto rounded-3xl rounded-br-lg bg-brand px-4 py-3 text-on-brand shadow-float">
+                <MathText text={m.content} />
+              </p>
             </li>
           ) : (
             <li key={i} className="flex max-w-[95%] gap-3">
@@ -295,7 +298,7 @@ function Chat({ onHistory }: { onHistory: () => void }) {
                 <Icon name="sparkles" className="h-4 w-4" />
               </span>
               <div className="card min-w-0 rounded-tl-lg px-4 py-3 text-body">
-                {m.content ? <RichText text={m.content} /> : <TypingDots />}
+                {m.content ? <RichText text={m.content} streaming={streaming && i === messages.length - 1} /> : <TypingDots />}
               </div>
             </li>
           ),

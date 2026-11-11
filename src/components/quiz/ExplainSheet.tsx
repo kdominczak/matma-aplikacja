@@ -26,6 +26,7 @@ type Props = {
 export default function ExplainSheet({ question, chosen, onClose }: Props) {
   const router = useRouter();
   const [text, setText] = useState("");
+  const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [limited, setLimited] = useState(false);
   const [needsAccount, setNeedsAccount] = useState(false);
@@ -34,6 +35,7 @@ export default function ExplainSheet({ question, chosen, onClose }: Props) {
     if (!AI_ENABLED) return;
     const controller = new AbortController();
     streamAi({ mode: "explain", question: toAiQuestion(question, chosen) }, setText, controller.signal)
+      .then(() => setDone(true))
       .catch((e: Error) => {
         if (controller.signal.aborted) return;
         setError(e.message);
@@ -77,7 +79,7 @@ export default function ExplainSheet({ question, chosen, onClose }: Props) {
               <Icon name="sparkles" className="h-4 w-4" />
               Korepetytor AI
             </p>
-            {text ? <RichText text={text} className="text-body" /> : <TypingDots />}
+            {text ? <RichText text={text} className="text-body" streaming={!done} /> : <TypingDots />}
           </div>
         ) : (
           <>

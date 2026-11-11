@@ -282,7 +282,7 @@ export default function QuizScreen(props: Props) {
                       {i + 1}
                     </span>
                     <div className="min-w-0 flex-1">
-                      {hint ? <RichText text={hint} /> : <TypingDots />}
+                      {hint ? <RichText text={hint} streaming={hintLoading && i === hintsShown.length - 1} /> : <TypingDots />}
                     </div>
                   </li>
                 ))}
