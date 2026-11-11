@@ -89,7 +89,7 @@ export default function Calculator({ onInsert, onClose }: Props) {
           placeholder="0"
           className="w-full bg-transparent text-right text-xl font-bold text-ink tabular-nums placeholder:text-faint focus:outline-none"
         />
-        <p className={`h-5 truncate text-sm font-semibold tabular-nums ${error ? "text-rose-500" : "text-muted"}`}>
+        <p className={`h-5 truncate text-sm font-semibold tabular-nums ${error ? "text-bad" : "text-muted"}`}>
           {error ? "" : preview !== null && preview !== expr ? `= ${preview}` : ""}
         </p>
       </div>

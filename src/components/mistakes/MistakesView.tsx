@@ -32,7 +32,7 @@ export default function MistakesView() {
       />
 
       <section className="relative overflow-hidden rounded-3xl bg-navy p-5 text-white shadow-card lg:p-6">
-        <div aria-hidden className="pointer-events-none absolute -top-12 -right-12 h-48 w-48 rounded-full bg-rose-500/30 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -top-12 -right-12 h-48 w-48 rounded-full bg-bad/30 blur-3xl" />
         <div className="relative grid grid-cols-2 gap-4">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-widest text-white/60">W pudełku</p>
@@ -40,7 +40,7 @@ export default function MistakesView() {
           </div>
           <div>
             <p className="text-xs font-extrabold uppercase tracking-widest text-white/60">Pokonane błędy</p>
-            <p className="mt-1 text-4xl font-extrabold text-emerald-300">{progress.stats.mistakesBeaten}</p>
+            <p className="mt-1 text-4xl font-extrabold text-good">{progress.stats.mistakesBeaten}</p>
           </div>
         </div>
         <div className="relative mt-5 flex flex-col gap-2 sm:flex-row">

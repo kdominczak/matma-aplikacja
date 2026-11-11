@@ -179,7 +179,7 @@ export default function PhotoGrading({ task, level, onGraded }: { task: OpenQues
       )}
 
       {error && (
-        <p role="alert" className="text-sm font-semibold text-rose-600 dark:text-rose-400">
+        <p role="alert" className="text-sm font-semibold text-bad">
           {error.text}
         </p>
       )}

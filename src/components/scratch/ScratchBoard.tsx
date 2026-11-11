@@ -905,7 +905,7 @@ export default function ScratchBoard(props: Props) {
                     setSelectedFormula(null);
                   }}
                   aria-label="Usuń z kartki"
-                  className="absolute -top-3 -right-3 flex h-6 w-6 items-center justify-center rounded-full bg-rose-500 text-white shadow-card"
+                  className="absolute -top-3 -right-3 flex h-6 w-6 items-center justify-center rounded-full bg-bad text-on-bad shadow-card"
                 >
                   <Icon name="close" className="h-3.5 w-3.5" />
                 </button>
@@ -1121,7 +1121,7 @@ export default function ScratchBoard(props: Props) {
                   }}
                   aria-label="Usuń linię"
                   title="Usuń"
-                  className="ml-auto flex h-11 w-11 items-center justify-center rounded-xl text-muted hover:bg-subtle hover:text-rose-500"
+                  className="ml-auto flex h-11 w-11 items-center justify-center rounded-xl text-muted hover:bg-subtle hover:text-bad"
                 >
                   <Icon name="trash" className="h-[18px] w-[18px]" />
                 </button>
@@ -1331,7 +1331,7 @@ function SelectionOptions({
         <button onClick={onDuplicate} aria-label="Powiel figurę" title="Powiel" className="flex h-11 w-11 items-center justify-center rounded-xl text-muted hover:bg-subtle hover:text-ink">
           <Icon name="copy" className="h-[18px] w-[18px]" />
         </button>
-        <button onClick={onRemove} aria-label="Usuń figurę" title="Usuń" className="flex h-11 w-11 items-center justify-center rounded-xl text-muted hover:bg-subtle hover:text-rose-500">
+        <button onClick={onRemove} aria-label="Usuń figurę" title="Usuń" className="flex h-11 w-11 items-center justify-center rounded-xl text-muted hover:bg-subtle hover:text-bad">
           <Icon name="trash" className="h-[18px] w-[18px]" />
         </button>
       </span>
@@ -1363,7 +1363,7 @@ function HistoryButtons({
         disabled={empty}
         aria-label="Wyczyść wszystko"
         title="Wyczyść wszystko (można cofnąć)"
-        className={`${className} hover:bg-subtle hover:text-rose-500 disabled:opacity-30`}
+        className={`${className} hover:bg-subtle hover:text-bad disabled:opacity-30`}
       >
         <Icon name="trash" className="h-[18px] w-[18px]" />
       </button>

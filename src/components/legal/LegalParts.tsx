@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /** Brakujące dane administratora (src/data/legal.ts) – widoczne, żeby nie wydać aplikacji z pustym polem. */
 export function Missing({ what }: { what: string }) {
-  return <mark className="rounded bg-amber-500/20 px-1 font-semibold text-amber-800 dark:text-amber-200">[do uzupełnienia: {what}]</mark>;
+  return <mark className="rounded bg-brand-soft px-1 font-semibold text-brand">[do uzupełnienia: {what}]</mark>;
 }
 
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {

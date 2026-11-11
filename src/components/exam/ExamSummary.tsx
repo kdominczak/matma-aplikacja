@@ -27,7 +27,7 @@ type Filter = "all" | "wrong" | "skipped";
 
 const STATUS = {
   correct: { icon: "checkCircle", label: "Dobrze", style: "bg-good-soft text-good" },
-  partial: { icon: "check", label: "Częściowo", style: "bg-amber-500/15 text-amber-700 dark:text-amber-400" },
+  partial: { icon: "check", label: "Częściowo", style: "bg-brand-soft text-brand" },
   wrong: { icon: "close", label: "Źle", style: "bg-bad-soft text-bad" },
   skipped: { icon: "more", label: "Bez odpowiedzi", style: "bg-subtle text-muted" },
 } as const;
@@ -70,7 +70,7 @@ export default function ExamSummary({ exam, attempt, challenge, onRetry }: { exa
               {attempt.points}/{attempt.maxPoints} pkt
             </p>
           </div>
-          <p className={`relative mt-2 flex items-center gap-2 font-bold ${passed ? "text-emerald-300" : "text-amber-300"}`}>
+          <p className={`relative mt-2 flex items-center gap-2 font-bold ${passed ? "text-good" : "text-bad"}`}>
             <Icon name={passed ? "checkCircle" : "alert"} className="h-5 w-5" />
             {passed ? `Zdane – próg to ${PASS_PERCENT}%` : `Do progu ${PASS_PERCENT}% brakuje ${Math.ceil((PASS_PERCENT / 100) * attempt.maxPoints) - attempt.points} pkt`}
           </p>

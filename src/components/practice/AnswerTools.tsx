@@ -59,7 +59,7 @@ export default function AnswerTools({ value, onChange, inputRef, disabled = fals
             Odczytam: <strong className="text-ink">{values ? values.map((v) => formatNumber(v)).join("; ") : formatIntervals(intervals!)}</strong>
           </p>
         ) : (
-          <p className="flex items-start gap-1.5 text-sm font-semibold text-amber-700 dark:text-amber-300" aria-live="polite">
+          <p className="flex items-start gap-1.5 text-sm font-semibold text-brand" aria-live="polite">
             <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0" />
             Tego nie policzę – wpisz sam wynik liczbowy, np. -3/2, 2√3 albo 1,5.
           </p>

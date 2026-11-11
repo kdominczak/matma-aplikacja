@@ -105,7 +105,7 @@ function PlanSummary({ result, outcome }: SummaryProps) {
         <section className="relative overflow-hidden rounded-3xl bg-navy p-5 text-white shadow-card">
           <div aria-hidden className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-brand/40 blur-3xl" />
           <p className="relative flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-white/60">
-            <Icon name="flame" className="h-4 w-4 text-orange-400" />
+            <Icon name="flame" className="h-4 w-4 text-brand" />
             Seria nauki
           </p>
           <p className="relative mt-1 text-4xl font-extrabold">
@@ -135,14 +135,14 @@ function PlanSummary({ result, outcome }: SummaryProps) {
           )}
           {wrong > 0 && (
             <p className="flex items-start gap-2 text-body">
-              <Icon name="refresh" className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+              <Icon name="refresh" className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
               <span>
                 {wrong} {plural(wrong, "zadanie wróci", "zadania wrócą", "zadań wróci")} jutro na powtórkę – sprawdzimy, czy już siedzi.
               </span>
             </p>
           )}
           <p className="flex items-start gap-2 text-body">
-            <Icon name="calendar" className="mt-0.5 h-4 w-4 shrink-0 text-violet-500" />
+            <Icon name="calendar" className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
             <span>
               {reviewsTomorrow > 0 ? `Jutro: ${reviewsTomorrow} ${plural(reviewsTomorrow, "powtórka", "powtórki", "powtórek")} i nowy dział.` : "Jutro nowy dział dnia – wpadnij choćby na 10 minut."}
             </span>

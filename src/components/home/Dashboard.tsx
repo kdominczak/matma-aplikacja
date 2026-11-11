@@ -112,7 +112,7 @@ function PlanCard({ progress, plan }: { progress: Progress | null; plan: DailyPl
       {plan && !done && (
         <ul className="relative mt-4 flex flex-wrap gap-2 text-xs font-bold">
           {plan.reviewCount > 0 && (
-            <li className="flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1.5 text-amber-800 dark:text-amber-200">
+            <li className="flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-brand">
               <Icon name="refresh" className="h-3.5 w-3.5" />
               {plan.reviewCount} {plural(plan.reviewCount, "powtórka", "powtórki", "powtórek")}
             </li>

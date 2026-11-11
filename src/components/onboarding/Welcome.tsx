@@ -214,7 +214,7 @@ function PlanSlide() {
         <p className="text-xs font-extrabold uppercase tracking-widest text-white/60">Plan na dziś · ~15 min</p>
         <p className="mt-1 text-xl font-extrabold">Funkcja kwadratowa</p>
         <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-bold">
-          <span className="rounded-full bg-amber-400/15 px-2.5 py-1 text-amber-200">2 powtórki</span>
+          <span className="rounded-full bg-brand/15 px-2.5 py-1 text-brand">2 powtórki</span>
           <span className="rounded-full bg-white/10 px-2.5 py-1">6 zadań · dział dnia</span>
           <span className="rounded-full bg-white/10 px-2.5 py-1">2 dla odmiany</span>
         </div>
@@ -247,7 +247,7 @@ function ScratchSlide() {
   return (
     <>
       <div aria-hidden className="mb-5 rounded-3xl border border-line bg-surface p-4">
-        <div className="flex items-center gap-2 rounded-2xl border border-orange-200 bg-orange-50 px-3 py-2.5 text-sm font-bold text-orange-700 dark:border-orange-500/30 dark:bg-orange-500/10 dark:text-orange-300">
+        <div className="flex items-center gap-2 rounded-2xl border border-brand/30 bg-brand-soft px-3 py-2.5 text-sm font-bold text-brand">
           <Icon name="pencil" className="h-4 w-4" />
           Brudnopis · kalkulator · wzory
           <Icon name="chevron" className="ml-auto h-4 w-4 rotate-90" />

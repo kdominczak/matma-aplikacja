@@ -361,7 +361,7 @@ function ExamInProgress({
         {/* telefon: kolumna rozpada się na elementy siatki – odpowiedź zaraz pod treścią, brudnopis na końcu */}
         <div className="flex min-w-0 flex-col gap-4 max-lg:contents">
           <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold uppercase tracking-wide">
-            <span className={`rounded-full px-2.5 py-1 ${task.kind !== "open" ? "bg-brand-soft text-brand" : "bg-violet-500/15 text-violet-600 dark:text-violet-300"}`}>
+            <span className={`rounded-full px-2.5 py-1 ${task.kind !== "open" ? "bg-brand-soft text-brand" : "bg-subtle text-body"}`}>
               {task.kind === "open" ? "Otwarte" : "Zamknięte"} · {task.points} pkt
             </span>
             <button
@@ -370,7 +370,7 @@ function ExamInProgress({
               }
               aria-pressed={flagged}
               className={`flex min-h-11 items-center gap-1.5 rounded-full px-3 normal-case tracking-normal transition-colors ${
-                flagged ? "bg-amber-400/20 text-amber-700 dark:text-amber-300" : "text-muted hover:text-ink"
+                flagged ? "bg-brand-soft text-brand" : "text-muted hover:text-ink"
               }`}
             >
               <Icon name="flag" className="h-4 w-4" />
@@ -649,7 +649,7 @@ function ExamTimer({ elapsed, durationMin, onTimeUp }: { elapsed: () => number; 
   const m = Math.floor((left % 3600) / 60);
   const s = left % 60;
   const label = h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
-  const tone = left <= 300 ? "text-rose-500" : left <= 900 ? "text-amber-700 dark:text-amber-400" : "text-muted";
+  const tone = left <= 300 ? "text-bad" : left <= 900 ? "text-brand" : "text-muted";
   return (
     <span
       className={`flex shrink-0 items-center gap-1 text-sm font-extrabold tabular-nums ${tone}`}

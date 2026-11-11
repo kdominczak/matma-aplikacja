@@ -45,7 +45,7 @@ export default function ConfirmDialog({ title, children, confirmLabel, confirmWo
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="alertdialog" aria-modal aria-labelledby={titleId}>
       <button aria-label="Anuluj" onClick={onCancel} className="absolute inset-0 animate-fade-in bg-slate-950/60 backdrop-blur-sm" />
       <div className="relative w-full max-w-md animate-pop rounded-3xl border border-line glass-card p-6 shadow-2xl">
-        <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${brand ? "bg-brand-soft text-brand" : "bg-rose-500/15 text-rose-500"}`}>
+        <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${brand ? "bg-brand-soft text-brand" : "bg-bad-soft text-bad"}`}>
           <Icon name={icon} className="h-6 w-6" />
         </span>
         <h2 id={titleId} className="mt-4 text-xl font-extrabold text-ink">
@@ -71,7 +71,7 @@ export default function ConfirmDialog({ title, children, confirmLabel, confirmWo
                 onChange={(e) => setTyped(e.target.value)}
                 autoComplete="off"
                 spellCheck={false}
-                className="rounded-2xl border border-line bg-surface px-4 py-3 font-bold tracking-widest text-ink uppercase focus:border-rose-500 focus:outline-none"
+                className="rounded-2xl border border-line bg-surface px-4 py-3 font-bold tracking-widest text-ink uppercase focus:border-bad focus:outline-none"
               />
             </label>
           )}
@@ -83,7 +83,7 @@ export default function ConfirmDialog({ title, children, confirmLabel, confirmWo
               type="submit"
               disabled={!unlocked || busy}
               className={`min-h-11 flex-1 rounded-2xl py-3 font-bold transition-colors disabled:bg-subtle disabled:text-faint ${
-                brand ? "bg-brand text-on-brand active:bg-brand-dark" : "bg-rose-500 text-white active:bg-rose-600"
+                brand ? "bg-brand text-on-brand active:bg-brand-dark" : "bg-bad text-on-bad active:opacity-90"
               }`}
             >
               {busy ? "Chwila…" : confirmLabel}

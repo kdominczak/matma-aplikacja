@@ -304,7 +304,7 @@ function Chat({ onHistory }: { onHistory: () => void }) {
 
       {notice?.kind === "limit" && <AiLimitCard />}
       {error && (
-        <p role="alert" className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
+        <p role="alert" className="rounded-2xl border border-bad/30 bg-bad-soft p-3 text-sm font-semibold text-bad">
           {error}
         </p>
       )}
@@ -512,7 +512,7 @@ function StartPanel({
           <Icon name="camera" className="h-6 w-6" />
           <span>
             <span className="block font-extrabold">Zrób zdjęcie zadania</span>
-            <span className="block text-xs text-white/80">z zeszytu, książki, arkusza</span>
+            <span className="block text-xs text-on-brand/80">z zeszytu, książki, arkusza</span>
           </span>
         </button>
         <button
@@ -612,7 +612,7 @@ function PdfChip({
 
   return (
     <span className="relative flex h-14 max-w-full items-center gap-2.5 rounded-2xl border border-line bg-subtle py-2 pl-3 pr-4">
-      <Icon name="file" className="h-5 w-5 shrink-0 text-rose-500" />
+      <Icon name="file" className="h-5 w-5 shrink-0 text-muted" />
       <span className="min-w-0">
         <span className="block max-w-44 truncate text-sm font-bold text-ink">{pdf.name}</span>
         {editing ? (
@@ -662,7 +662,7 @@ function SentAttachments({ message }: { message: TutorMessage }) {
     <div className="flex flex-wrap justify-end gap-2">
       {message.files?.map((f, i) => (
         <span key={i} className="flex items-center gap-2 rounded-2xl border border-line bg-card px-3 py-2 shadow-card">
-          <Icon name="file" className="h-4 w-4 shrink-0 text-rose-500" />
+          <Icon name="file" className="h-4 w-4 shrink-0 text-muted" />
           <span className="min-w-0">
             <span className="block max-w-48 truncate text-sm font-bold text-ink">{f.name}</span>
             <span className="block text-xs text-muted">{f.detail}</span>

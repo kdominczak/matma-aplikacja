@@ -238,7 +238,7 @@ function PlacementRow({ progress }: { progress: Progress }) {
 
 function DangerZone({ progress }: { progress: Progress }) {
   return (
-    <details id="strefa" className="group scroll-mt-24 rounded-3xl border border-rose-500/30 bg-rose-500/5 [&_summary::-webkit-details-marker]:hidden">
+    <details id="strefa" className="group scroll-mt-24 rounded-3xl border border-bad/30 bg-bad-soft/40 [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 sm:px-5">
         <IconTile icon="alert" tone="rose" />
         <span className="min-w-0 flex-1">
@@ -247,7 +247,7 @@ function DangerZone({ progress }: { progress: Progress }) {
         </span>
         <Icon name="chevron" className="h-4 w-4 shrink-0 text-faint transition-transform group-open:rotate-90" />
       </summary>
-      <div className="flex flex-col divide-y divide-rose-500/20 border-t border-rose-500/20">
+      <div className="flex flex-col divide-y divide-bad/20 border-t border-bad/20">
         <ResetSetting progress={progress} />
         <DeleteAccountSetting />
       </div>
@@ -256,7 +256,7 @@ function DangerZone({ progress }: { progress: Progress }) {
 }
 
 const dangerButton =
-  "min-h-11 rounded-2xl border-2 border-rose-500/40 bg-card px-5 text-sm font-bold text-rose-600 transition-colors hover:border-rose-500 active:scale-[0.98] dark:text-rose-300";
+  "min-h-11 rounded-2xl border-2 border-bad/40 bg-card px-5 text-sm font-bold text-bad transition-colors hover:border-bad active:scale-[0.98]";
 
 function ResetSetting({ progress }: { progress: Progress }) {
   const [open, setOpen] = useState(false);
@@ -269,9 +269,9 @@ function ResetSetting({ progress }: { progress: Progress }) {
       <p className="mt-1 text-sm text-muted">
         Usuwa rozwiązane zadania, serię, statystyki, Pudełko porażek i historię arkuszy – także kopię na koncie. Ustawienia i zdjęcie zostają.
       </p>
-      {done && <p className="mt-3 text-sm font-semibold text-emerald-600 dark:text-emerald-400">Postęp został wyzerowany.</p>}
+      {done && <p className="mt-3 text-sm font-semibold text-good">Postęp został wyzerowany.</p>}
       {failed && (
-        <p role="alert" className="mt-3 text-sm font-semibold text-rose-600 dark:text-rose-400">
+        <p role="alert" className="mt-3 text-sm font-semibold text-bad">
           Nie udało się wyzerować kopii na koncie (sprawdź internet). Postęp na telefonie został bez zmian – inaczej wróciłby z chmury.
         </p>
       )}
@@ -329,7 +329,7 @@ function DeleteAccountSetting() {
       </p>
       {hasAccount && <AccountId id={account.userId} />}
       {error && (
-        <p role="alert" className="mt-3 text-sm font-semibold text-rose-600 dark:text-rose-400">
+        <p role="alert" className="mt-3 text-sm font-semibold text-bad">
           {error}
         </p>
       )}

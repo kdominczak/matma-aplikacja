@@ -37,7 +37,7 @@ export default function ReminderSetting({ settings }: { settings: AppSettings })
         onChange={(value) => (supported ? void toggle(value) : undefined)}
       />
       {denied && (
-        <p className="rounded-2xl bg-amber-500/10 p-3 text-sm text-amber-700 dark:text-amber-300">
+        <p className="rounded-2xl bg-brand-soft p-3 text-sm text-brand">
           Telefon zablokował powiadomienia dla Matmy. Włącz je w ustawieniach systemu (Aplikacje → Matma → Powiadomienia) i spróbuj
           ponownie.
         </p>

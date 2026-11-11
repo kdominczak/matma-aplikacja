@@ -79,7 +79,7 @@ export default function MistakeSheetView() {
           </section>
         ) : (
           <section className="relative overflow-hidden rounded-3xl bg-navy p-5 text-white shadow-card">
-            <div aria-hidden className="pointer-events-none absolute -top-12 -right-12 h-48 w-48 rounded-full bg-rose-500/30 blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute -top-12 -right-12 h-48 w-48 rounded-full bg-bad/30 blur-3xl" />
             <div className="relative grid grid-cols-3 gap-3">
               <Stat label="Zadania" value={sheet.items.length} />
               <Stat label="Otwarte" value={open} />

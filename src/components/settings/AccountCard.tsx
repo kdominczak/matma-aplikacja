@@ -100,7 +100,7 @@ function SignedIn({
         Zalogowano jako <strong className="break-all text-ink">{email}</strong>
         {google && " (Google)"}. Postęp, Pudełko porażek i historia arkuszy są w chmurze – na nowym telefonie wystarczy się zalogować.
       </p>
-      <div className={`flex items-center gap-2 rounded-2xl p-3 text-sm font-semibold ${cloud.state === "error" ? "bg-rose-500/10 text-rose-700 dark:text-rose-300" : "bg-subtle text-body"}`}>
+      <div className={`flex items-center gap-2 rounded-2xl p-3 text-sm font-semibold ${cloud.state === "error" ? "bg-bad-soft text-bad" : "bg-subtle text-body"}`}>
         <Icon name={cloud.state === "error" ? "alert" : cloud.state === "synced" ? "checkCircle" : "refresh"} className={`h-4 w-4 shrink-0 ${cloud.state === "syncing" ? "animate-spin" : ""}`} />
         <span className="min-w-0 flex-1">{line}</span>
         {(cloud.state === "error" || cloud.state === "pending") && (
@@ -177,7 +177,7 @@ function PasswordForm({ title, hint, onDone, onCancel }: { title: string; hint: 
 
   if (saved) {
     return (
-      <p role="status" className="flex items-center gap-2 rounded-2xl bg-emerald-500/10 p-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+      <p role="status" className="flex items-center gap-2 rounded-2xl bg-good-soft p-3 text-sm font-semibold text-good">
         <Icon name="checkCircle" className="h-4 w-4 shrink-0" />
         Hasło zapisane.
       </p>
@@ -478,7 +478,7 @@ function PasswordInput({ value, onChange, autoComplete, label }: { value: string
 
 function ErrorText({ children }: { children: string }) {
   return (
-    <p role="alert" className="text-sm font-semibold text-rose-600 dark:text-rose-400">
+    <p role="alert" className="text-sm font-semibold text-bad">
       {children}
     </p>
   );

@@ -43,7 +43,7 @@ export default function ExamCard({ exam, attempts, session }: { exam: ExamSheet;
             {!official && <p className="mt-1 text-xs text-muted">{examSource(exam)}</p>}
           </div>
           {session && (
-            <span className="shrink-0 rounded-full border border-amber-500/40 px-2.5 py-1 text-xs font-bold text-amber-700 dark:text-amber-300">W toku</span>
+            <span className="shrink-0 rounded-full border border-brand/40 px-2.5 py-1 text-xs font-bold text-brand">W toku</span>
           )}
         </div>
 

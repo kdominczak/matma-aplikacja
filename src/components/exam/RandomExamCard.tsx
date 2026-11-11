@@ -122,7 +122,7 @@ export default function RandomExamCard({ level = "podstawowy" }: { level?: Level
           </button>
         </div>
         {error && (
-          <p role="alert" className="text-sm font-semibold text-amber-300">
+          <p role="alert" className="text-sm font-semibold text-bad">
             {error}
           </p>
         )}

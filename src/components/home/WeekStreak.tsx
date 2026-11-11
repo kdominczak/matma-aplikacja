@@ -1,8 +1,11 @@
-import Icon from "@/components/ui/Icon";
+import { plural } from "@/lib/plural";
 import { currentWeek, dayKey, longestStreak, streak } from "@/lib/stats";
 import type { Progress } from "@/types/progress";
 
-/** Karta serii z kółkami dni bieżącego tygodnia (opcjonalnie z rekordem – w profilu). */
+/**
+ * Seria dni: liczba i pasek bieżącego tygodnia (opcjonalnie z rekordem – w profilu). Spokojnie, w kolorach motywu:
+ * złoty odcinek = dzień z nauką, obrys = dziś jeszcze bez zadań. Bez płomienia i pomarańczu (to nie gra z życiami).
+ */
 export default function WeekStreak({ progress, className = "", showRecord = false }: { progress: Progress; className?: string; showRecord?: boolean }) {
   const days = streak(progress);
   const week = currentWeek(progress);
@@ -12,39 +15,33 @@ export default function WeekStreak({ progress, className = "", showRecord = fals
   const hint = atRisk ? "Dziś jeszcze bez zadań – jedno wystarczy, żeby utrzymać serię." : "Codziennie trochę. Na maturze dużo.";
 
   return (
-    <div className={`rounded-3xl border border-orange-200 bg-orange-50 p-5 dark:border-orange-500/25 dark:bg-orange-500/10 ${className}`}>
-      <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card text-orange-500 shadow-card">
-          <Icon name="flame" className="h-6 w-6" />
-        </span>
-        <div>
-          <p className="font-extrabold text-ink">{days > 0 ? `${days}-dniowa passa!` : "Zacznij serię dziś"}</p>
-          <p className={`text-xs ${atRisk ? "font-bold text-orange-700 dark:text-orange-300" : "text-muted"}`}>
-            {showRecord && record > 0 ? `Rekord: ${record} ${record === 1 ? "dzień" : "dni"} · ` : ""}
-            {hint}
+    <div className={`card p-5 ${className}`}>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-xs font-extrabold uppercase tracking-widest text-muted">Seria dni</p>
+        {showRecord && record > 0 && (
+          <p className="text-xs font-semibold text-muted">
+            rekord: {record} {plural(record, "dzień", "dni", "dni")}
           </p>
-        </div>
+        )}
       </div>
-      <ol className="mt-4 grid grid-cols-7 gap-1 text-center">
+      <p className="mt-1 font-display text-2xl font-extrabold tracking-tight text-ink">
+        {days > 0 ? `${days} ${plural(days, "dzień", "dni", "dni")} z rzędu` : "Zacznij serię dziś"}
+      </p>
+      <ol className="mt-4 grid grid-cols-7 gap-1.5 text-center">
         {week.map((day) => (
-          <li key={day.key} className="flex flex-col items-center gap-1">
-            <span className={`text-xs font-bold ${day.isToday ? "text-orange-700 dark:text-orange-400" : "text-muted"}`}>
-              {day.label}
-            </span>
+          <li key={day.key} className="flex flex-col items-center gap-1.5">
             <span
-              className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
-                day.active
-                  ? "bg-orange-600 text-white shadow-md shadow-orange-500/30 dark:bg-orange-500"
-                  : day.isToday
-                    ? "border-2 border-dashed border-orange-400/60"
-                    : "bg-orange-100 dark:bg-orange-500/10"
-              }`}
-            >
-              {day.active && <Icon name="check" className="h-4 w-4" />}
+              aria-hidden
+              className={`h-2.5 w-full rounded-full transition-colors ${day.active ? "bg-brand" : day.isToday ? "bg-brand/15 ring-1 ring-brand/60 ring-inset" : "bg-subtle"}`}
+            />
+            <span className={`text-xs font-bold ${day.isToday ? "text-ink" : "text-muted"}`}>
+              {day.label}
+              <span className="sr-only">{day.active ? " – nauka" : day.isToday ? " – dziś, jeszcze bez nauki" : " – bez nauki"}</span>
             </span>
           </li>
         ))}
       </ol>
+      <p className={`mt-3 text-xs ${atRisk ? "font-bold text-brand" : "text-muted"}`}>{hint}</p>
     </div>
   );
 }

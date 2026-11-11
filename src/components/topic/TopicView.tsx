@@ -212,9 +212,9 @@ function TaskSummary({ topic, progress, onOpen }: { topic: Topic; progress: Prog
 function TopicTraps({ traps }: { traps: string[] }) {
   if (traps.length === 0) return null;
   return (
-    <section className="relative overflow-hidden rounded-3xl border-2 border-dashed border-fuchsia-500/40 bg-fuchsia-500/5 p-5 lg:p-7">
-      <div aria-hidden className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-fuchsia-500/20 blur-2xl" />
-      <p className="relative flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-fuchsia-600 dark:text-fuchsia-300">
+    <section className="relative overflow-hidden rounded-3xl border-2 border-dashed border-brand/40 bg-brand-soft/40 p-5 lg:p-7">
+      <div aria-hidden className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-brand/20 blur-2xl" />
+      <p className="relative flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-brand">
         <Icon name="alert" className="h-4 w-4" />
         {TRAPS_LABEL}
       </p>
@@ -222,7 +222,7 @@ function TopicTraps({ traps }: { traps: string[] }) {
       <ul className="relative mt-3 flex flex-col gap-2.5">
         {traps.map((trap) => (
           <li key={trap} className="flex gap-2.5 rounded-2xl bg-card p-3 text-sm font-semibold text-ink shadow-card">
-            <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0 text-fuchsia-500" />
+            <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
             <span>
               <MathText text={trap} />
             </span>
@@ -245,9 +245,10 @@ function NextStep({ label, onClick }: { label: string; onClick: () => void }) {
 }
 
 const LEVEL_STYLE = {
-  podstawowy: { bar: "bg-good", text: "Proste, na rozgrzewkę" },
-  sredni: { bar: "bg-brand", text: "Typowe zadania maturalne" },
-  zaawansowany: { bar: "bg-violet-500", text: "Trudniejsze – na wyższy wynik" },
+  // trudność to skala uporządkowana – jeden kolor od jasnego do pełnego, a nie trzy różne barwy
+  podstawowy: { bar: "bg-brand/40", text: "Proste, na rozgrzewkę" },
+  sredni: { bar: "bg-brand/70", text: "Typowe zadania maturalne" },
+  zaawansowany: { bar: "bg-brand", text: "Trudniejsze – na wyższy wynik" },
 } as const;
 
 /**

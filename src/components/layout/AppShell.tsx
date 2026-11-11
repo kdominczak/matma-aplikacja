@@ -124,7 +124,7 @@ function TopBar({ active }: { active: string }) {
           <span className="hidden text-left leading-tight sm:block">
             <span className="block max-w-36 truncate text-sm font-extrabold text-ink">{name}</span>
             <span className="flex items-center gap-1 text-xs font-semibold text-muted">
-              <Icon name="flame" className="h-3 w-3 text-orange-500" />
+              <Icon name="flame" className="h-3 w-3 text-brand" />
               {days > 0 ? `${days} ${days === 1 ? "dzień" : "dni"} z rzędu` : "Zacznij serię"}
             </span>
           </span>

@@ -292,13 +292,13 @@ function estimateLabel(progress: Progress): string {
 function HeroStats({ progress }: { progress: Progress }) {
   const days = streak(progress);
   const items: { icon: IconName; value: string; label: string; tone: string }[] = [
-    { icon: "flame", value: String(days), label: plural(days, "dzień serii", "dni serii", "dni serii"), tone: "text-orange-300" },
-    { icon: "checkCircle", value: String(progress.stats.correct), label: "poprawne odp.", tone: "text-emerald-300" },
+    { icon: "flame", value: String(days), label: plural(days, "dzień serii", "dni serii", "dni serii"), tone: "text-brand" },
+    { icon: "checkCircle", value: String(progress.stats.correct), label: "poprawne odp.", tone: "text-good" },
     {
       icon: "target",
       value: answersToEstimate(progress) > 0 ? "–" : estimateLabel(progress),
       label: "szacowany wynik (pkt)",
-      tone: "text-sky-300",
+      tone: "text-white/70",
     },
   ];
   return (
@@ -484,16 +484,16 @@ function SecureAccountNudge() {
   return (
     <Link
       href="/ustawienia#konto"
-      className="flex items-center gap-3 rounded-3xl border border-amber-500/30 bg-amber-500/10 p-4 card-hover hover:border-amber-500/60"
+      className="flex items-center gap-3 rounded-3xl border border-brand/30 bg-brand-soft p-4 card-hover hover:border-brand/60"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand/15 text-brand">
         <Icon name="lock" className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-extrabold text-ink">Zabezpiecz swój postęp</span>
         <span className="block text-sm text-muted">Bez konta postęp i Pudełko porażek znikną przy zmianie telefonu. Google albo e-mail – kilka sekund.</span>
       </span>
-      <Icon name="arrow" className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" />
+      <Icon name="arrow" className="h-4 w-4 shrink-0 text-brand" />
     </Link>
   );
 }

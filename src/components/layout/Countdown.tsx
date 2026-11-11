@@ -53,7 +53,7 @@ export default function Countdown() {
       <div aria-hidden className="pointer-events-none absolute -top-10 left-1/3 h-24 w-64 rounded-full bg-brand/40 blur-3xl" />
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-10">
         <p className="flex min-w-0 items-center gap-2 text-xs font-bold sm:text-sm">
-          <Icon name="graduation" className="h-4 w-4 shrink-0 text-amber-300" />
+          <Icon name="graduation" className="h-4 w-4 shrink-0 text-brand" />
           <span className="truncate text-white/80">
             {left !== null && left <= 0 ? "Matura z matematyki już za Tobą – trzymamy kciuki za wynik!" : (
               <>

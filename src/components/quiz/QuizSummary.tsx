@@ -128,10 +128,10 @@ function Trophy({ passed }: { passed: boolean }) {
       <div className={`absolute inset-5 rounded-full ${passed ? "bg-brand/15" : "bg-bad-soft"}`} />
       {passed && (
         <>
-          <span className="absolute top-5 left-3 h-2 w-4 rotate-[30deg] rounded-full bg-orange-400" />
+          <span className="absolute top-5 left-3 h-2 w-4 rotate-[30deg] rounded-full bg-brand/60" />
           <span className="absolute top-2 right-8 h-2 w-2 rounded-full bg-good" />
           <span className="absolute right-1 bottom-12 h-2 w-4 -rotate-[20deg] rounded-full bg-brand" />
-          <span className="absolute bottom-4 left-6 h-2 w-2 rounded-full bg-amber-400" />
+          <span className="absolute bottom-4 left-6 h-2 w-2 rounded-full bg-brand/40" />
         </>
       )}
       <div

@@ -47,7 +47,7 @@ function status(record: PracticeRecord | undefined) {
 const PILL: Record<ReturnType<typeof status>, string> = {
   new: "bg-subtle text-muted",
   solved: "bg-good text-on-good",
-  partial: "bg-amber-400 text-amber-950",
+  partial: "bg-brand text-on-brand",
   wrong: "bg-bad text-on-bad",
 };
 
@@ -229,7 +229,7 @@ export default function TaskSession({ title, exitHref, exitLabel, tasks: session
             <span className="text-muted">Zadanie {index + 1}</span>
             <span
               className={`rounded-full px-2.5 py-1 ${
-                task.kind === "closed" ? "bg-brand-soft text-brand" : "bg-violet-500/15 text-violet-600 dark:text-violet-300"
+                task.kind === "closed" ? "bg-brand-soft text-brand" : "bg-subtle text-body"
               }`}
             >
               {task.kind === "closed" ? "Zamknięte" : "Otwarte"} · {task.points} pkt
@@ -262,7 +262,7 @@ export default function TaskSession({ title, exitHref, exitLabel, tasks: session
                 {state.hints < hints.length && (
                   <button
                     onClick={() => patch({ hints: state.hints + 1 })}
-                    className="flex min-h-11 items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm font-bold text-amber-700 dark:text-amber-400"
+                    className="flex min-h-11 items-center gap-1.5 rounded-xl border border-brand/30 bg-brand-soft px-3 py-2 text-sm font-bold text-brand"
                   >
                     <Icon name="bulb" className="h-4 w-4" />
                     Podpowiedź {state.hints + 1}/{hints.length}
@@ -271,8 +271,8 @@ export default function TaskSession({ title, exitHref, exitLabel, tasks: session
                 {state.hints > 0 && (
                   <ol className="mt-3 flex flex-col gap-2">
                     {hints.slice(0, state.hints).map((hint, i) => (
-                      <li key={i} className="flex gap-2.5 rounded-2xl bg-amber-500/10 p-3 text-sm text-amber-950 dark:text-amber-100">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-amber-950">
+                      <li key={i} className="flex gap-2.5 rounded-2xl bg-brand-soft p-3 text-sm text-body">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-extrabold text-on-brand">
                           {i + 1}
                         </span>
                         <MathText text={hint} />

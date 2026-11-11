@@ -13,7 +13,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
       </head>
       <body className="flex min-h-dvh items-center justify-center p-4 font-sans">
         <main className="flex w-full max-w-sm flex-col items-center gap-3 rounded-3xl border border-line bg-card p-8 text-center shadow-card">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/10 text-3xl text-rose-500">!</span>
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-bad-soft text-3xl text-bad">!</span>
           <h1 className="text-lg font-extrabold text-ink">Aplikacja napotkała błąd</h1>
           <p className="text-sm text-muted">Twój postęp jest zapisany na urządzeniu. Spróbuj ponownie albo uruchom aplikację jeszcze raz.</p>
           <button

@@ -55,7 +55,7 @@ export default function ErrorState({ title, message, onRetry, compact = false, o
           <Icon name="close" className="h-5 w-5" />
         </button>
       )}
-      <span className={`flex items-center justify-center rounded-2xl bg-rose-500/10 text-rose-500 ${compact ? "h-11 w-11" : "h-14 w-14"}`}>
+      <span className={`flex items-center justify-center rounded-2xl bg-bad-soft text-bad ${compact ? "h-11 w-11" : "h-14 w-14"}`}>
         <Icon name={noNetwork ? "wifiOff" : "alert"} className={compact ? "h-6 w-6" : "h-7 w-7"} />
       </span>
       <div>

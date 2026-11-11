@@ -9,7 +9,7 @@ import type { Difficulty } from "@/types/topic";
 
 const LEVEL_SHORT: Record<Difficulty, string> = { podstawowy: "podst.", sredni: "śr.", zaawansowany: "zaaw." };
 const LEVEL_NAME: Record<Difficulty, string> = { podstawowy: "podstawowy", sredni: "średni", zaawansowany: "zaawansowany" };
-const STATE_DOT: Record<LevelState, string> = { mastered: "bg-good", progress: "bg-amber-400", none: "bg-line" };
+const STATE_DOT: Record<LevelState, string> = { mastered: "bg-good", progress: "bg-brand", none: "bg-line" };
 const STATE_TEXT: Record<LevelState, string> = { mastered: "opanowany", progress: "w toku", none: "bez zadań" };
 
 /** Zasada opanowania – ta sama w Profilu i na ekranie „Opanowane działy”. */

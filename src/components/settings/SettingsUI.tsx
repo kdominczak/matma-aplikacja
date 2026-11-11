@@ -9,11 +9,11 @@ export type Tone = "brand" | "violet" | "emerald" | "amber" | "rose" | "sky" | "
 
 const TONES: Record<Tone, string> = {
   brand: "bg-brand-soft text-brand",
-  violet: "bg-violet-500/15 text-violet-600 dark:text-violet-300",
-  emerald: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300",
-  amber: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-  rose: "bg-rose-500/15 text-rose-600 dark:text-rose-300",
-  sky: "bg-sky-500/15 text-sky-600 dark:text-sky-300",
+  violet: "bg-subtle text-body",
+  emerald: "bg-good-soft text-good",
+  amber: "bg-brand-soft text-brand",
+  rose: "bg-bad-soft text-bad",
+  sky: "bg-subtle text-body",
   slate: "bg-subtle text-muted",
 };
 
@@ -65,7 +65,7 @@ export function SettingsRow({ icon, tone, title, description, value, href, onCli
     <>
       <IconTile icon={icon} tone={danger ? "rose" : tone} />
       <span className="min-w-0 flex-1">
-        <span className={`block font-bold ${danger ? "text-rose-600 dark:text-rose-300" : "text-ink"}`}>{title}</span>
+        <span className={`block font-bold ${danger ? "text-bad" : "text-ink"}`}>{title}</span>
         {description && <span className="block text-sm text-muted">{description}</span>}
       </span>
       {value && <span className="shrink-0 text-sm font-semibold text-muted">{value}</span>}
@@ -98,12 +98,12 @@ export function SettingsRow({ icon, tone, title, description, value, href, onCli
 /** Status w formie pigułki (np. „Kopia aktualna”). */
 export function StatusPill({ tone, children }: { tone: "emerald" | "amber" | "slate" | "rose"; children: ReactNode }) {
   const styles = {
-    emerald: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
-    amber: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-    rose: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
+    emerald: "bg-good-soft text-good",
+    amber: "bg-brand-soft text-brand",
+    rose: "bg-bad-soft text-bad",
     slate: "bg-subtle text-muted",
   }[tone];
-  const dot = { emerald: "bg-emerald-500", amber: "bg-amber-500", rose: "bg-rose-500", slate: "bg-faint" }[tone];
+  const dot = { emerald: "bg-good", amber: "bg-brand", rose: "bg-bad", slate: "bg-faint" }[tone];
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${styles}`}>
       <span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden />

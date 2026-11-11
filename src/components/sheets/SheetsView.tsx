@@ -80,7 +80,7 @@ export default function SheetsView() {
         <h2 className="-mb-2 text-xl font-extrabold text-ink">Oficjalne arkusze CKE (PDF) · {level === "podstawowy" ? "poziom podstawowy" : "poziom rozszerzony"}</h2>
 
         {!online && (
-          <p role="status" className="flex items-center gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm font-semibold text-amber-800 dark:text-amber-200">
+          <p role="status" className="flex items-center gap-3 rounded-2xl border border-brand/30 bg-brand-soft p-4 text-sm font-semibold text-brand">
             <Icon name="wifiOff" className="h-5 w-5 shrink-0" />
             Jesteś offline. Arkusze CKE to pliki PDF z cke.gov.pl – otworzysz je po połączeniu z internetem.
           </p>

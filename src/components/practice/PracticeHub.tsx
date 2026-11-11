@@ -175,7 +175,7 @@ function TopicTasksCard({ topic, progress }: { topic: Topic; progress: Progress 
       </div>
       <div className="flex flex-wrap gap-1.5 text-xs font-bold">
         <span className="rounded-full bg-brand-soft px-2.5 py-1 text-brand">{closed} zamkniętych</span>
-        <span className="rounded-full bg-violet-500/15 px-2.5 py-1 text-violet-600 dark:text-violet-300">{open} otwarte</span>
+        <span className="rounded-full bg-subtle px-2.5 py-1 text-body">{open} otwarte</span>
       </div>
       <div>
         <div className="h-1.5 overflow-hidden rounded-full bg-subtle">

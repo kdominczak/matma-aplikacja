@@ -208,7 +208,7 @@ function BuySection() {
       )}
 
       {message && (
-        <p role={message.tone === "error" ? "alert" : "status"} className={`text-center text-sm font-semibold ${message.tone === "error" ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400"}`}>
+        <p role={message.tone === "error" ? "alert" : "status"} className={`text-center text-sm font-semibold ${message.tone === "error" ? "text-bad" : "text-good"}`}>
           {message.text}
         </p>
       )}

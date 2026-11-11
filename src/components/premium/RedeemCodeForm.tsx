@@ -42,15 +42,15 @@ export default function RedeemCodeForm({ collapsed = false, className = "" }: Pr
 
   if (result?.ok) {
     return (
-      <div role="status" className={`flex animate-pop items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 ${className}`}>
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500 text-white">
+      <div role="status" className={`flex animate-pop items-center gap-3 rounded-2xl border border-good/30 bg-good-soft p-4 ${className}`}>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-good text-on-good">
           <Icon name="checkCircle" className="h-6 w-6" />
         </span>
         <div>
-          <p className="font-extrabold text-emerald-700 dark:text-emerald-300">
+          <p className="font-extrabold text-good">
             Kod przyjęty! Masz {result.days} {result.days === 1 ? "dzień" : "dni"} Premium
           </p>
-          <p className="text-sm text-emerald-800/80 dark:text-emerald-200/80">Premium do {formatPremiumUntil(result.until)}.</p>
+          <p className="text-sm text-body">Premium do {formatPremiumUntil(result.until)}.</p>
         </div>
       </div>
     );
@@ -100,7 +100,7 @@ export default function RedeemCodeForm({ collapsed = false, className = "" }: Pr
         Kod od znajomego (6 znaków) albo podarunkowy / z przedsprzedaży (12 znaków).
       </p>
       {result && !result.ok && (
-        <p role="alert" className="text-sm text-rose-600 dark:text-rose-400">
+        <p role="alert" className="text-sm text-bad">
           {result.error}
         </p>
       )}

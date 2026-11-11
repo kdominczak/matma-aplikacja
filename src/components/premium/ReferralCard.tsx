@@ -91,7 +91,7 @@ function MyCode() {
           <Icon name="send" className="h-4 w-4" />
           {busy ? "Tworzymy kod…" : "Pokaż mój kod polecenia"}
         </button>
-        {message && <p className="text-sm text-rose-600 dark:text-rose-400">{message}</p>}
+        {message && <p className="text-sm text-bad">{message}</p>}
       </div>
     );
   }
