@@ -1,7 +1,19 @@
 export type ScratchTemplate = "grid" | "blank" | "axes" | "numberline";
 
 const GRID = 24; // kratka ~ zeszytowa
-const UNIT = 32; // jednostka na osiach
+/** Jednostka na osiach (px kartki przy 100%). */
+export const AXIS_UNIT = 32;
+const UNIT = AXIS_UNIT;
+
+/** Początek układu współrzędnych (px kartki przy 100%) dla pola `width`×`height` – osie przechodzą przez środek pola. */
+export function axesOrigin(width: number, height: number): [number, number] {
+  return [Math.round(width / 2 / UNIT) * UNIT, Math.round(height / 2 / UNIT) * UNIT];
+}
+
+/** Wysokość osi liczbowej (px kartki przy 100%) – w górnej części pola. */
+export function numberLineY(height: number): number {
+  return Math.min(140, Math.round(height / 3));
+}
 
 /**
  * `width`/`height` – rozmiar pola na ekranie; `zoom` i `pan` (lewy górny róg widoku w pikselach kartki przy 100%)
@@ -49,8 +61,7 @@ function Grid({ region, step, offsetX = 0, offsetY = 0 }: { region: Region; step
 /** Układ współrzędnych: osie przez środek pola (przy 100%), podziałka co 1 z opisami. */
 function Axes({ region }: { region: Region }) {
   const { x, y, w, h } = region;
-  const ox = Math.round(region.baseWidth / 2 / UNIT) * UNIT;
-  const oy = Math.round(region.baseHeight / 2 / UNIT) * UNIT;
+  const [ox, oy] = axesOrigin(region.baseWidth, region.baseHeight);
   // podziałka w widocznej części, bez kresek tuż przy krawędzi (tam strzałki i opisy osi)
   const xTicks = range(Math.ceil((x - ox) / UNIT) + 1, Math.floor((x + w - ox) / UNIT) - 1).filter((i) => i !== 0);
   const yTicks = range(Math.ceil((oy - (y + h)) / UNIT) + 1, Math.floor((oy - y) / UNIT) - 1).filter((i) => i !== 0);
@@ -100,8 +111,8 @@ function Axes({ region }: { region: Region }) {
 /** Oś liczbowa w górnej części kartki – miejsce na zaznaczanie przedziałów i rachunki pod spodem. */
 function NumberLine({ region }: { region: Region }) {
   const { x, y: top, w, h } = region;
-  const ox = Math.round(region.baseWidth / 2 / UNIT) * UNIT;
-  const y = Math.min(140, Math.round(region.baseHeight / 3));
+  const [ox] = axesOrigin(region.baseWidth, region.baseHeight);
+  const y = numberLineY(region.baseHeight);
   const right = x + w;
   const ticks = range(Math.ceil((x - ox) / UNIT) + 1, Math.floor((right - ox) / UNIT) - 1);
   const firstRow = y + 40;

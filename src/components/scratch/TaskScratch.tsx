@@ -5,9 +5,11 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import type { ScratchItem, ScratchTemplate } from "@/components/scratch/ScratchBoard";
+import type { ScratchField } from "@/components/scratch/scratch-export";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
 import Icon from "@/components/ui/Icon";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { AI_ENABLED } from "@/lib/ai-config";
 import { hapticTap } from "@/lib/haptics";
 import type { FormulaGroup } from "@/types/topic";
 
@@ -16,6 +18,8 @@ const ScratchBoard = dynamic(() => import("@/components/scratch/ScratchBoard"), 
   ssr: false,
   loading: () => <Skeleton className="h-[22rem] rounded-3xl" />,
 });
+// „Sprawdź mój brudnopis” (rysowanie zdjęcia, okno wysyłki) – dopiero po stuknięciu
+const CheckScratchSheet = dynamic(() => import("@/components/scratch/CheckScratch"), { ssr: false });
 
 type Props = {
   prompt: string;
@@ -24,6 +28,8 @@ type Props = {
   template: ScratchTemplate;
   onTemplateChange: (template: ScratchTemplate) => void;
   formulaGroups: FormulaGroup[];
+  /** Przycisk „Sprawdź” – brudnopis do korepetytora AI. Tylko poza arkuszem (arkusz jest bez pomocy). */
+  checkable?: boolean;
 };
 
 const noop = () => () => {};
@@ -82,8 +88,10 @@ const keyboardOpen = () => window.innerHeight < window.screen.height * 0.72;
  * Brudnopis przy zadaniu: na komputerze zawsze widoczny obok treści; na telefonie pływający przycisk
  * (zawsze w zasięgu kciuka, bez przewijania) otwiera go od razu na pełnym ekranie. Te same notatki w obu.
  */
-export default function TaskScratch(props: Props) {
+export default function TaskScratch({ checkable = false, ...props }: Props) {
   const [full, setFull] = useState(false);
+  const [checking, setChecking] = useState<ScratchField | null>(null);
+  const onCheck = checkable && AI_ENABLED ? (field: ScratchField) => setChecking(field) : undefined;
   // portal tylko w przeglądarce (static export – przy prerenderze nie ma document)
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   const desktop = useSyncExternalStore(subscribeDesktop, () => window.matchMedia(DESKTOP).matches, () => false);
@@ -96,7 +104,7 @@ export default function TaskScratch(props: Props) {
       {desktop && (
         // awaria brudnopisu (np. canvas) nie blokuje rozwiązywania zadania
         <ErrorBoundary>
-          <ScratchBoard variant="inline" {...props} onExpand={() => setFull(true)} />
+          <ScratchBoard variant="inline" {...props} onExpand={() => setFull(true)} onCheck={onCheck} />
         </ErrorBoundary>
       )}
 
@@ -124,9 +132,11 @@ export default function TaskScratch(props: Props) {
 
       {full && (
         <ErrorBoundary>
-          <ScratchBoard variant="full" {...props} onClose={() => setFull(false)} />
+          <ScratchBoard variant="full" {...props} onClose={() => setFull(false)} onCheck={onCheck} />
         </ErrorBoundary>
       )}
+
+      {checking && <CheckScratchSheet items={props.items} prompt={props.prompt} field={checking} onClose={() => setChecking(null)} />}
     </>
   );
 }

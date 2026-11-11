@@ -443,16 +443,19 @@ export function setTutorDraft(change: Partial<TutorDraft>) {
 }
 
 /**
- * Nowa rozmowa (poprzednia zostaje w historii). Z `text` – od razu z treścią zadania w polu wiadomości,
- * np. po „Dopytaj korepetytora” przy zadaniu.
+ * Nowa rozmowa (poprzednia zostaje w historii). Z treścią – od razu z gotową wiadomością w polu: sam tekst
+ * (np. „Dopytaj korepetytora” przy zadaniu – tryb naprowadzania) albo tekst, załączniki i tryb pomocy
+ * (np. „Sprawdź mój brudnopis” – zdjęcie kartki w trybie „Sprawdź moje”).
  */
-export function startTutorChat(text?: string) {
+export function startTutorChat(draft?: string | Partial<TutorDraft>) {
   activeChosen = true;
-  set({
-    activeId: null,
-    notice: null,
-    draft: text === undefined ? { ...state.draft, attachments: [] } : { text, attachments: [], style: "naprowadz" },
-  });
+  const next: TutorDraft =
+    draft === undefined
+      ? { ...state.draft, attachments: [] }
+      : typeof draft === "string"
+        ? { text: draft, attachments: [], style: "naprowadz" }
+        : { text: draft.text ?? "", attachments: (draft.attachments ?? []).slice(0, MAX_ATTACHMENTS), style: draft.style ?? "naprowadz" };
+  set({ activeId: null, notice: null, draft: next });
   scheduleSave();
 }
 
@@ -491,10 +494,11 @@ function userMessage(text: string, files: Attachment[]): { message: TutorMessage
   const images = files.flatMap((a) => (a.kind === "image" ? [a.dataUrl] : a.scans.map((s) => s.dataUrl))).map((dataUrl) => ({ id: newId(), dataUrl }));
   const message: TutorMessage = { role: "user", content: text || DEFAULT_PROMPT };
   if (images.length) message.imageIds = images.map((image) => image.id);
-  if (pdfs.length) {
-    message.context = pdfs.map(pdfContext).join("\n\n");
-    message.files = pdfs.map((p) => ({ name: p.name, detail: pdfPageLabel(p) }));
-  }
+  // tekst dla modelu: wyciągnięty z PDF-ów i notki do zdjęć (np. dokładny zapis wzorów z brudnopisu) – nie w dymku
+  const notes = files.flatMap((a) => (a.kind === "image" && a.note ? [a.note] : []));
+  const context = [...pdfs.map(pdfContext), ...notes].join("\n\n");
+  if (context) message.context = context;
+  if (pdfs.length) message.files = pdfs.map((p) => ({ name: p.name, detail: pdfPageLabel(p) }));
   return { message, images };
 }
 
@@ -540,10 +544,12 @@ function writeReply(id: string, text: string, done = false) {
  * do magazynu także po wyjściu z ekranu. Nieudana wysyłka cofa wiadomość do pola i zostawia komunikat (`notice`).
  */
 export async function sendTutorMessage(): Promise<void> {
+  // wysyłka spoza ekranu korepetytora (np. „Sprawdź mój brudnopis”) – historia może nie być jeszcze wczytana
+  await load();
   const owner = currentOwner();
   const { attachments, style } = state.draft;
   const text = state.draft.text.trim();
-  if (!owner || !state.loaded || (!text && attachments.length === 0)) return;
+  if (!owner || (!text && attachments.length === 0)) return;
   const current = activeSession(state, owner);
   if (current && streams.has(current.id)) return;
 

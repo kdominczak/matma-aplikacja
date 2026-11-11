@@ -292,6 +292,7 @@ export default function TaskSession({ title, exitHref, exitLabel, tasks: session
               template={template}
               onTemplateChange={setTemplate}
               formulaGroups={groups}
+              checkable
             />
           </div>
         </div>

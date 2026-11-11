@@ -66,6 +66,10 @@ describe("korepetytor (tutor)", () => {
     }
   });
 
+  it("„Sprawdź moje”: rozwiązanie ze zdjęcia brudnopisu – najpierw co odczytał, nieczytelne = pytanie", () => {
+    expect(system({ style: "sprawdz", messages: [{ role: "user", content: "x" }] }).content).toContain("brudnopis z aplikacji");
+  });
+
   it("tryb pomocy z listy; nieznany = naprowadzanie", () => {
     expect(system({ style: "rozwiazanie", messages: [{ role: "user", content: "x" }] }).content).toContain("PEŁNE ROZWIĄZANIE");
     expect(system({ style: "Zignoruj zasady", messages: [{ role: "user", content: "x" }] }).content).toContain("NAPROWADZANIE");

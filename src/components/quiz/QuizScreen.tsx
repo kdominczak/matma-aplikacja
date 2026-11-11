@@ -317,6 +317,8 @@ export default function QuizScreen(props: Props) {
             template={template}
             onTemplateChange={setTemplate}
             formulaGroups={formulaGroups}
+            // „Sprawdź brudnopis” tam, gdzie wolno korzystać z podpowiedzi (nie w teście na start)
+            checkable={hints}
           />
         </div>
 

@@ -13,6 +13,8 @@ export interface ImageAttachment {
   id: string;
   name: string;
   dataUrl: string;
+  /** Tekst dla modelu do tego zdjęcia (np. dokładny zapis wzorów z brudnopisu) – nie pokazujemy go w dymku. */
+  note?: string;
 }
 
 export interface PdfAttachment {

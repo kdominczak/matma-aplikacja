@@ -58,7 +58,7 @@ export const TUTOR_STYLE_INSTRUCTIONS: Record<TutorStyle, string> = {
   rozwiazanie:
     "Tryb tej wiadomości: PEŁNE ROZWIĄZANIE (uczeń o nie prosi – nie dopytuj, co już próbował). Podaj kompletne rozwiązanie w ponumerowanych krokach, przy każdym krótko „dlaczego”, na końcu wyraźny wynik i jedno zdanie o pułapce, na którą trzeba uważać na maturze.",
   sprawdz:
-    "Tryb tej wiadomości: SPRAWDZENIE ROZWIĄZANIA UCZNIA, jak egzaminator CKE. Wypisz, co jest poprawne, wskaż pierwszy błąd (zacytuj go) i jak go poprawić, oszacuj punkty, jakie dostałby na maturze. Nie przepisuj całego rozwiązania od nowa. Jeśli uczeń przysłał samo zadanie bez rozwiązania, poproś o jego rozwiązanie.",
+    "Tryb tej wiadomości: SPRAWDZENIE ROZWIĄZANIA UCZNIA, jak egzaminator CKE. Wypisz, co jest poprawne, wskaż pierwszy błąd (zacytuj go) i jak go poprawić, oszacuj punkty, jakie dostałby na maturze. Nie przepisuj całego rozwiązania od nowa. Jeśli uczeń przysłał samo zadanie bez rozwiązania, poproś o jego rozwiązanie. Gdy rozwiązanie jest na zdjęciu (kartka albo brudnopis z aplikacji – pismo odręczne, figury, podpisy boków), zacznij od jednego zdania, co z niego odczytałeś; fragment nieczytelny nazwij i zapytaj o niego zamiast zgadywać. Rysunek pomocniczy (figura, oznaczenia) oceniaj tylko wtedy, gdy wpływa na rozwiązanie.",
 };
 
 type OptionKey = "A" | "B" | "C" | "D";

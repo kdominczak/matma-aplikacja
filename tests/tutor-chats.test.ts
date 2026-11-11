@@ -190,6 +190,31 @@ describe("historia rozmów", () => {
     expect(app.sessionsOf(app.tutorState(), USER)).toHaveLength(1);
   });
 
+  it("„Sprawdź mój brudnopis”: nowa rozmowa ze zdjęciem w trybie „Sprawdź moje”, notka zdjęcia trafia tylko do modelu", async () => {
+    const app = await start();
+    const scratch = { ...photo(9), name: "Brudnopis", note: "[Wzory na kartce: $P = \\frac{ah}{2}$]" };
+    app.startTutorChat({ text: "Sprawdź moje rozwiązanie.", attachments: [scratch], style: "sprawdz" });
+    expect(app.tutorState().draft).toEqual({ text: "Sprawdź moje rozwiązanie.", attachments: [scratch], style: "sprawdz" });
+
+    await app.sendTutorMessage();
+    const request = requests.at(-1)!;
+    expect(request.style).toBe("sprawdz");
+    expect(request.messages[0]).toMatchObject({ content: "Sprawdź moje rozwiązanie.", context: "[Wzory na kartce: $P = \\frac{ah}{2}$]", images: [scratch.dataUrl] });
+    // w dymku: tekst i zdjęcie, bez notki i bez „pliku”
+    expect(app.active()!.messages[0]).toMatchObject({ content: "Sprawdź moje rozwiązanie.", context: "[Wzory na kartce: $P = \\frac{ah}{2}$]" });
+    expect(app.active()!.messages[0].files).toBeUndefined();
+  });
+
+  it("wysyłka spoza ekranu korepetytora, zanim historia się wczytała – wiadomość i tak idzie", async () => {
+    vi.resetModules();
+    const chats = await import("@/lib/tutor-chats");
+    expect(chats.tutorState().loaded).toBe(false);
+    chats.startTutorChat({ text: "Sprawdź to", attachments: [photo(3)], style: "sprawdz" });
+    await chats.sendTutorMessage();
+    expect(requests.at(-1)?.style).toBe("sprawdz");
+    expect(chats.activeSession(chats.tutorState(), USER)?.messages.map((m) => m.content)).toEqual(["Sprawdź to", "Delta to b² − 4ac."]);
+  });
+
   it("zadanie przekazane zaraz po starcie aplikacji (zapis jeszcze niewczytany) nie trafia do ostatnio otwartej rozmowy", async () => {
     const now = Date.now();
     localStorage.setItem(STORAGE, JSON.stringify({ v: 1, sessions: [session("s1", now, [user("Stare pytanie"), reply("…")])], activeId: "s1", activeAt: now }));

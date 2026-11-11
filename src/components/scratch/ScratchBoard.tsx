@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import ScratchBackground, { type ScratchTemplate } from "@/components/scratch/ScratchBackground";
 import { armsAt, buildScene, edgeSegment, heightLine, lineEnds, removeLineFrom, removeShapeFrom, sameEdge, sceneSnapTargets, type Scene } from "@/components/scratch/scene";
+import { hasScratchContent, type ScratchField } from "@/components/scratch/scratch-export";
 import {
   colorOf,
   drawAnglePreview,
@@ -77,6 +78,8 @@ type Props = {
   prompt?: string;
   onExpand?: () => void;
   onClose?: () => void;
+  /** „Sprawdź” – brudnopis do korepetytora AI (tło i rozmiar pola – do odtworzenia osi na zdjęciu). Bez tego – bez przycisku (np. w arkuszu). */
+  onCheck?: (field: ScratchField) => void;
 };
 
 /** Wzór „w locie” – ciągnięty z paska wzorów nad kartkę (px ekranu). */
@@ -798,7 +801,8 @@ export default function ScratchBoard(props: Props) {
       )}
       <header className={`flex items-center justify-between gap-2 border-b border-line ${full ? "px-4 py-3 short:py-1 lg:px-8" : "px-3 py-2"}`}>
         <div className="flex min-w-0 items-center gap-2">
-          <span className={`flex shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand ${full ? "h-9 w-9" : "h-7 w-7"}`}>
+          {/* z przyciskiem „Sprawdź” na wąskim telefonie ozdobna ikona ustępuje miejsca */}
+          <span className={`shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand ${full ? "h-9 w-9" : "h-7 w-7"} ${props.onCheck ? "hidden min-[400px]:flex" : "flex"}`}>
             <Icon name="pencil" className="h-4 w-4" />
           </span>
           <h2 className={`truncate font-extrabold text-ink ${full ? "hidden sm:block" : "hidden text-sm min-[400px]:block"}`}>Brudnopis</h2>
@@ -821,15 +825,29 @@ export default function ScratchBoard(props: Props) {
             </button>
           ))}
         </div>
-        {full ? (
-          <button onClick={props.onClose} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-on-brand shadow-float active:bg-brand-dark">
-            Gotowe
-          </button>
-        ) : (
-          <button onClick={props.onExpand} aria-label="Brudnopis na pełny ekran" title="Pełny ekran" className={`${toolButton} text-muted hover:bg-subtle hover:text-ink`}>
-            <Icon name="expand" className="h-4 w-4" />
-          </button>
-        )}
+        <div className="flex shrink-0 items-center gap-1.5">
+          {props.onCheck && (
+            <button
+              onClick={() => props.onCheck?.({ template, width: size.width, height: size.height })}
+              disabled={!hasScratchContent(items)}
+              aria-label="Sprawdź brudnopis z korepetytorem AI"
+              title={hasScratchContent(items) ? "Sprawdź brudnopis z korepetytorem AI" : "Brudnopis jest pusty"}
+              className="press flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl bg-brand-soft px-2.5 text-sm font-bold text-brand disabled:opacity-40"
+            >
+              <Icon name="sparkles" className="h-4 w-4" />
+              <span className={full ? "hidden sm:inline" : "hidden xl:inline"}>Sprawdź</span>
+            </button>
+          )}
+          {full ? (
+            <button onClick={props.onClose} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-on-brand shadow-float active:bg-brand-dark">
+              Gotowe
+            </button>
+          ) : (
+            <button onClick={props.onExpand} aria-label="Brudnopis na pełny ekran" title="Pełny ekran" className={`${toolButton} text-muted hover:bg-subtle hover:text-ink`}>
+              <Icon name="expand" className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </header>
 
       {full && props.prompt && sheet >= 0.85 && (
