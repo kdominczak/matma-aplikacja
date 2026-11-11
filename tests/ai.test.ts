@@ -78,6 +78,16 @@ describe("zapytania korepetytora", () => {
     expect(JSON.stringify(body.messages)).toContain("IMG7");
   });
 
+  it("zdjęcie z historii rozmów, którego nie ma już w zapytaniu (limit albo skasowane z urządzenia) → notka dla modelu", async () => {
+    const { body } = await ask([
+      { role: "user", content: "stare zdjęcia", hiddenImages: 2 },
+      { role: "assistant", content: "odp" },
+      { role: "user", content: "a dalej?" },
+    ]);
+    expect(body.messages[0].content).toContain("[2 wcześniej załączone zdjęcie(-a) – już niewidoczne]");
+    expect(JSON.stringify(body)).not.toContain("hiddenImages");
+  });
+
   it("za duże załączniki (Groq odrzucił obraz) → jasny komunikat", async () => {
     vi.stubGlobal("fetch", async () => new Response(JSON.stringify({ error: "upstream", status: 413 }), { status: 502 }));
     await expect(ask([{ role: "user", content: "x", images: [img(1)] }])).rejects.toThrow(/Załączniki są za duże/);

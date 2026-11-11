@@ -198,6 +198,12 @@ export function pdfContext(pdf: PdfAttachment): string {
   return [header, ...parts, cut ? "[…dalsza część pominięta – uczeń może wskazać konkretne strony]" : ""].filter(Boolean).join("\n\n");
 }
 
+/** „str. 2–4 z 12 · skany: 1” – opis załączonego PDF-a w polu wiadomości i w dymku czatu. */
+export function pdfPageLabel(pdf: PdfAttachment): string {
+  const range = pdf.from === pdf.to ? `str. ${pdf.from}` : `str. ${pdf.from}–${pdf.to}`;
+  return `${range} z ${pdf.pageCount}${pdf.scans.length ? ` · skany: ${pdf.scans.length}` : ""}`;
+}
+
 export function pdfHasContent(pdf: PdfAttachment): boolean {
   return pdf.scans.length > 0 || pdf.pages.slice(pdf.from - 1, pdf.to).some((t) => t.length > 0);
 }

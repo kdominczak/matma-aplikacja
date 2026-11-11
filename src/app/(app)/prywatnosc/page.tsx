@@ -45,13 +45,15 @@ export default function PrivacyPage() {
         <Section title="Jakie dane i po co">
           <p>
             <strong className="text-ink">Na urządzeniu (zawsze):</strong> postęp nauki, wyniki zadań i arkuszy, Pudełko porażek, ustawienia, imię i zdjęcie
-            z profilu. Te dane nie opuszczają telefonu, dopóki nie założysz konta.
+            z profilu{AI_ENABLED ? ", a także historia Twoich rozmów z korepetytorem AI razem z dołączonymi zdjęciami" : ""}. Te dane nie opuszczają telefonu,
+            dopóki nie założysz konta{AI_ENABLED ? " (historia rozmów z korepetytorem zostaje na telefonie także wtedy)" : ""}.
           </p>
           {AI_ENABLED && (
             <p>
               <strong className="text-ink">Korepetytor AI i Premium (jeśli korzystasz – wymagają konta):</strong> liczba wiadomości do AI
               w danym dniu (dzienny limit), a z Premium także liczba ocen zdjęć rozwiązań, okres Premium, Twój kod polecenia i to, kto kogo
-              polecił. Treści rozmów, zdjęć ani ocen nie zapisujemy na serwerze (ocena arkusza zostaje na Twoim urządzeniu i w kopii postępu). Do statystyk
+              polecił. Treści rozmów, zdjęć ani ocen nie zapisujemy na serwerze (ocena arkusza zostaje na Twoim urządzeniu i w kopii postępu, a historia rozmów
+              z korepetytorem – tylko na Twoim urządzeniu; usuniesz ją w korepetytorze, w oknie „Historia rozmów”). Do statystyk
               zapisujemy też, czy danego dnia konto wyczerpało limit AI, otworzyło ekran Premium albo zaczęło zakup (bez innych szczegółów; usuwamy
               to po 180 dniach) – żeby wiedzieć, czy Premium jest dobrze ustawione.
             </p>

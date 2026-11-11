@@ -6,12 +6,13 @@ import { Page, PageHeader } from "@/components/layout/AppShell";
 import { TypingDots } from "@/components/quiz/ExplainSheet";
 import AiLimitCard from "@/components/premium/AiLimitCard";
 import AccountGate from "@/components/settings/AccountGate";
+import HistorySheet, { RecentChats } from "@/components/tutor/ChatHistory";
 import ImageViewer from "@/components/ui/ImageViewer";
 import Icon from "@/components/ui/Icon";
 import MathText from "@/components/ui/MathText";
 import RichText from "@/components/ui/RichText";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { useAccount } from "@/lib/account";
-import { streamAi, takeTutorDraft, type ChatMessage } from "@/lib/ai";
 import { AI_ENABLED } from "@/lib/ai-config";
 import { TUTOR_STYLES, type TutorStyle } from "@/lib/ai-prompts";
 import {
@@ -20,8 +21,8 @@ import {
   isPdf,
   MAX_IMAGES,
   parsePageRange,
-  pdfContext,
   pdfHasContent,
+  pdfPageLabel,
   prepareImage,
   preparePdf,
   setPdfRange,
@@ -31,40 +32,83 @@ import {
 } from "@/lib/attachments";
 import { useExamAttempts } from "@/lib/exam";
 import { hapticTap } from "@/lib/haptics";
-import { AccountRequiredError, AI_FREE_DAILY_LIMIT, AI_PREMIUM_DAILY_LIMIT, AiLimitError, isPremium, usePremium } from "@/lib/premium";
+import { AI_FREE_DAILY_LIMIT, AI_PREMIUM_DAILY_LIMIT, isPremium, usePremium } from "@/lib/premium";
 import { useProgress } from "@/lib/progress";
+import {
+  activeSession,
+  enterTutor,
+  MAX_ATTACHMENTS,
+  sendTutorMessage,
+  sessionsOf,
+  setTutorDraft,
+  startTutorChat,
+  stopTutorReply,
+  tutorState,
+  useTutorChats,
+  type TutorMessage,
+  type TutorSession,
+} from "@/lib/tutor-chats";
+import { useTutorImage } from "@/lib/tutor-images";
 import { tutorSuggestions, type TutorSuggestion } from "@/lib/tutor-suggestions";
 
-const MAX_HISTORY = 29; // nieparzysta: rozmowa zawsze kończy się wiadomością ucznia; do modelu i tak idzie przycięta końcówka
-const MAX_ATTACHMENTS = 3;
-const DEFAULT_PROMPT = "Pomóż mi z tym, co jest w załączniku – wytłumacz krok po kroku.";
+const NO_MESSAGES: TutorMessage[] = [];
+/** Bliżej końca strony niż tyle pikseli = uczeń czyta na bieżąco i ekran idzie za odpowiedzią. */
+const FOLLOW_DISTANCE = 160;
 
-// Czat renderujemy dopiero w przeglądarce – szkic zadania czeka w sessionStorage.
+// Czat renderujemy dopiero w przeglądarce – rozmowy czekają w pamięci urządzenia (src/lib/tutor-chats.ts).
 const noop = () => () => {};
 function useIsClient() {
   return useSyncExternalStore(noop, () => true, () => false);
 }
 
+/** Konto, którego rozmowy pokazujemy (korepetytor działa tylko na koncie z e-mailem albo Google). */
+function useOwner(): string | null {
+  const account = useAccount();
+  return account.status === "email" ? account.userId : null;
+}
+
 export default function TutorView() {
   const isClient = useIsClient();
+  const owner = useOwner();
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const ready = AI_ENABLED && isClient;
 
   return (
     <Page width="reading">
       <PageHeader
         title="Korepetytor AI"
         subtitle="Masz zadanie, którego nie umiesz ruszyć? Zrób mu zdjęcie albo wklej treść – naprowadzę Cię, pokażę rozwiązanie albo sprawdzę Twoje."
+        action={ready && owner ? <HistoryButton owner={owner} onOpen={() => setHistoryOpen(true)} /> : undefined}
       />
       {!AI_ENABLED ? (
         <p className="card p-5 text-sm text-muted">Korepetytor AI nie jest dostępny w tej wersji aplikacji.</p>
       ) : (
         isClient && (
           <>
-            <Chat />
+            <Chat onHistory={() => setHistoryOpen(true)} />
             <AiQuotaLine />
           </>
         )
       )}
+      {ready && owner && historyOpen && <HistorySheet owner={owner} onClose={() => setHistoryOpen(false)} />}
     </Page>
+  );
+}
+
+/** Wejście do historii rozmów – w nagłówku, widoczne od pierwszej zapisanej rozmowy. */
+function HistoryButton({ owner, onOpen }: { owner: string; onOpen: () => void }) {
+  const count = sessionsOf(useTutorChats(), owner).length;
+  if (count === 0) return null;
+  return (
+    <button
+      onClick={onOpen}
+      aria-label={`Historia rozmów (${count})`}
+      title="Historia rozmów"
+      className="press flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-card text-sm font-bold text-muted hover:text-ink sm:px-4"
+    >
+      <Icon name="history" className="h-5 w-5" />
+      <span className="hidden sm:inline">Historia</span>
+    </button>
   );
 }
 
@@ -83,39 +127,64 @@ function AiQuotaLine() {
   );
 }
 
-function Chat() {
+function Chat({ onHistory }: { onHistory: () => void }) {
   const account = useAccount();
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [limited, setLimited] = useState(false);
+  const owner = account.status === "email" ? account.userId : null;
+  const tutor = useTutorChats();
+  const session = activeSession(tutor, owner);
+  const sessionId = session?.id ?? null;
+  const messages = session?.messages ?? NO_MESSAGES;
+  const streaming = sessionId !== null && tutor.streaming.includes(sessionId);
+  const { text: input, attachments, style } = tutor.draft;
   // serwer odmówił (np. stara sesja anonimowa) – logowanie, dopóki uczeń nie ma konta z e-mailem albo Google
-  const [accountRefused, setAccountRefused] = useState(false);
-  const needsAccount = account.status === "signed-out" || account.status === "anonymous" || (accountRefused && account.status !== "email");
-  const [input, setInput] = useState(takeTutorDraft);
-  const [streaming, setStreaming] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [attachments, setAttachments] = useState<Attachment[]>([]);
+  const needsAccount = account.status === "signed-out" || account.status === "anonymous" || (tutor.accountRefused && account.status !== "email");
+  // rozmowy i konto wczytują się z urządzenia – do tego czasu szkielet zamiast pustego czatu
+  const ready = tutor.loaded && account.status !== "loading";
+  const [fileError, setFileError] = useState<string | null>(null);
   const [preparing, setPreparing] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [style, setStyle] = useState<TutorStyle>("naprowadz");
-  const abort = useRef<AbortController | null>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  /** Czy ekran idzie za odpowiedzią – przewinięcie w górę (czytanie wcześniejszych wiadomości) to wyłącza. */
+  const follow = useRef(true);
+  /** Rozmowa, którą już pokazaliśmy – nowo otwarta od razu ląduje na końcu, bez animacji. */
+  const shown = useRef<string | null>(null);
+
+  // przed pierwszym malowaniem: po dłuższej przerwie od razu pusty ekran startowy, bez mignięcia starej rozmowy
+  useLayoutEffect(() => enterTutor(), []);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages]);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < last - 4) follow.current = false;
+      if (document.documentElement.scrollHeight - y - window.innerHeight < FOLLOW_DISTANCE) follow.current = true;
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  useEffect(() => () => abort.current?.abort(), []);
+  useEffect(() => {
+    const opened = shown.current !== sessionId;
+    shown.current = sessionId;
+    if (!ready || messages.length === 0) return;
+    if (opened) follow.current = true;
+    if (!follow.current) return;
+    const calm = opened || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // na sam koniec strony: pole wiadomości (przyklejone do dołu) stoi wtedy pod ostatnim dymkiem, a nie na nim
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: calm ? "auto" : "smooth" });
+  }, [messages, sessionId, ready]);
 
   async function addFiles(files: File[]) {
     if (files.length === 0 || preparing) return;
-    setError(null);
+    setFileError(null);
     setPreparing(true);
-    let current = attachments;
     try {
       for (const file of files) {
+        // z magazynu, nie z renderu: lista rośnie w trakcie pętli, a uczeń mógł w tym czasie zmienić ekran
+        const current = tutorState().draft.attachments;
         if (current.length >= MAX_ATTACHMENTS) throw new Error(`Możesz dołączyć najwyżej ${MAX_ATTACHMENTS} pliki do jednej wiadomości.`);
         const slots = MAX_IMAGES - current.reduce((n, a) => n + imageCount(a), 0);
         let added: Attachment;
@@ -130,81 +199,52 @@ function Chat() {
         } else {
           throw new Error(`„${file.name}” – obsługuję tylko zdjęcia i pliki PDF.`);
         }
-        current = [...current, added];
-        setAttachments(current);
+        setTutorDraft({ attachments: [...tutorState().draft.attachments, added] });
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Nie udało się dodać pliku.");
+      setFileError(e instanceof Error ? e.message : "Nie udało się dodać pliku.");
     } finally {
       setPreparing(false);
     }
   }
 
   function removeAttachment(id: string) {
-    setAttachments((list) => list.filter((a) => a.id !== id));
+    setTutorDraft({ attachments: tutorState().draft.attachments.filter((a) => a.id !== id) });
   }
 
   async function changeRange(pdf: PdfAttachment, from: number, to: number) {
-    setError(null);
+    setFileError(null);
     setPreparing(true);
     try {
       const slots = MAX_IMAGES - attachments.reduce((n, a) => n + (a.id === pdf.id ? 0 : imageCount(a)), 0);
       const updated = await setPdfRange(pdf, from, to, slots);
-      setAttachments((list) => list.map((a) => (a.id === pdf.id ? updated : a)));
+      setTutorDraft({ attachments: tutorState().draft.attachments.map((a) => (a.id === pdf.id ? updated : a)) });
     } catch {
-      setError("Nie udało się odczytać tych stron.");
+      setFileError("Nie udało się odczytać tych stron.");
     } finally {
       setPreparing(false);
     }
   }
 
-  async function send() {
-    const text = input.trim();
-    if ((!text && attachments.length === 0) || streaming || preparing) return;
-    const sent = attachments;
-    setError(null);
-    setInput("");
-    setAttachments([]);
-    const history = [...messages, userMessage(text, sent)].slice(-MAX_HISTORY);
-    setMessages([...history, { role: "assistant", content: "" }]);
-    setStreaming(true);
-
-    const controller = new AbortController();
-    abort.current = controller;
-    try {
-      await streamAi(
-        { mode: "tutor", messages: history, style },
-        (reply) => setMessages([...history, { role: "assistant", content: reply }]),
-        controller.signal,
-      );
-    } catch (e) {
-      if (e instanceof AiLimitError) setLimited(true);
-      else if (e instanceof AccountRequiredError) setAccountRefused(true);
-      else setError(e instanceof Error ? e.message : "Nie udało się połączyć z korepetytorem.");
-      setMessages(history.slice(0, -1));
-      setInput(text);
-      setAttachments(sent);
-    } finally {
-      setStreaming(false);
-      abort.current = null;
-    }
+  function send() {
+    if ((!input.trim() && attachments.length === 0) || streaming || preparing) return;
+    setFileError(null);
+    follow.current = true;
+    void sendTutorMessage();
   }
 
   function stop() {
-    abort.current?.abort();
+    if (sessionId) stopTutorReply(sessionId);
   }
 
-  function reset() {
-    stop();
-    setMessages([]);
-    setAttachments([]);
-    setError(null);
+  function newChat() {
+    setFileError(null);
+    startTutorChat();
   }
 
   function applySuggestion(suggestion: TutorSuggestion) {
-    hapticTap();
-    setInput(suggestion.text);
-    setStyle(suggestion.style);
+    void hapticTap();
+    setTutorDraft({ text: suggestion.text, style: suggestion.style });
     inputRef.current?.focus();
   }
 
@@ -214,7 +254,12 @@ function Chat() {
     if (!el) return;
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 240)}px`;
-  }, [input]);
+  }, [input, ready, needsAccount]);
+
+  if (!ready) return <ChatSkeleton />;
+
+  const notice = tutor.notice;
+  const error = fileError ?? (notice?.kind === "error" ? notice.message : null);
 
   return (
     <div className="flex flex-col gap-4">
@@ -223,13 +268,15 @@ function Chat() {
           onCamera={() => cameraRef.current?.click()}
           onFiles={() => fileRef.current?.click()}
           onSuggestion={applySuggestion}
+          onHistory={onHistory}
+          recent={sessionsOf(tutor, owner)}
           busy={preparing}
         />
       ) : (
         <div className="flex items-center justify-between">
           <p className="text-xs font-bold uppercase tracking-widest text-muted">Rozmowa</p>
-          <button onClick={reset} className="flex items-center gap-1.5 text-sm font-bold text-muted hover:text-ink">
-            <Icon name="refresh" className="h-4 w-4" />
+          <button onClick={newChat} className="flex min-h-11 items-center gap-1.5 text-sm font-bold text-muted hover:text-ink">
+            <Icon name="pencil" className="h-4 w-4" />
             Nowa rozmowa
           </button>
         </div>
@@ -255,14 +302,12 @@ function Chat() {
         )}
       </ol>
 
-      {limited && <AiLimitCard />}
+      {notice?.kind === "limit" && <AiLimitCard />}
       {error && (
-        <p className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
+        <p role="alert" className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
           {error}
         </p>
       )}
-
-      <div ref={bottomRef} />
 
       {needsAccount ? (
         <AccountGate
@@ -284,7 +329,7 @@ function Chat() {
           onDrop={(e) => {
             e.preventDefault();
             setDragging(false);
-            addFiles([...e.dataTransfer.files]);
+            void addFiles([...e.dataTransfer.files]);
           }}
           className={`sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] flex flex-col gap-2 rounded-3xl border bg-card p-2 shadow-card transition-colors lg:bottom-6 ${
             dragging ? "border-brand ring-2 ring-brand/30" : "border-line"
@@ -322,7 +367,7 @@ function Chat() {
                 role="radio"
                 aria-checked={style === id}
                 title={TUTOR_STYLES[id].hint}
-                onClick={() => setStyle(id)}
+                onClick={() => setTutorDraft({ style: id })}
                 className={`min-h-9 rounded-full px-2 text-xs font-bold transition-colors ${
                   style === id ? "bg-brand text-on-brand" : "bg-subtle text-muted hover:text-ink"
                 }`}
@@ -340,7 +385,7 @@ function Chat() {
               capture="environment"
               hidden
               onChange={(e) => {
-                addFiles([...(e.target.files ?? [])]);
+                void addFiles([...(e.target.files ?? [])]);
                 e.target.value = "";
               }}
             />
@@ -351,7 +396,7 @@ function Chat() {
               multiple
               hidden
               onChange={(e) => {
-                addFiles([...(e.target.files ?? [])]);
+                void addFiles([...(e.target.files ?? [])]);
                 e.target.value = "";
               }}
             />
@@ -372,12 +417,12 @@ function Chat() {
               id="tutor-input"
               ref={inputRef}
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={(e) => setTutorDraft({ text: e.target.value })}
               onPaste={(e) => {
                 const files = [...e.clipboardData.files];
                 if (files.length === 0) return;
                 e.preventDefault();
-                addFiles(files);
+                void addFiles(files);
               }}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer: fine)").matches) {
@@ -418,19 +463,38 @@ function Chat() {
   );
 }
 
+/** Zarys ekranu startowego na czas wczytywania rozmów z urządzenia. */
+function ChatSkeleton() {
+  return (
+    <div role="status" className="flex flex-col gap-4">
+      <span className="sr-only">Wczytywanie…</span>
+      <div className="grid grid-cols-2 gap-3">
+        <Skeleton className="h-24 rounded-3xl" />
+        <Skeleton className="h-24 rounded-3xl" />
+      </div>
+      <Skeleton className="h-20 rounded-3xl" />
+      <Skeleton className="h-28 rounded-3xl" />
+    </div>
+  );
+}
+
 /**
- * Pusty czat: najpierw to, z czym uczeń przychodzi naprawdę – zdjęcie albo wklejone zadanie – a pod spodem
- * „Twoje zadania” (ostatni arkusz, Pudełko porażek, najsłabszy dział).
+ * Pusty czat: najpierw to, z czym uczeń przychodzi naprawdę – zdjęcie albo wklejone zadanie – potem powrót do
+ * ostatnich rozmów i „Twoje zadania” (ostatni arkusz, Pudełko porażek, najsłabszy dział).
  */
 function StartPanel({
   onCamera,
   onFiles,
   onSuggestion,
+  onHistory,
+  recent,
   busy,
 }: {
   onCamera: () => void;
   onFiles: () => void;
   onSuggestion: (s: TutorSuggestion) => void;
+  onHistory: () => void;
+  recent: TutorSession[];
   busy: boolean;
 }) {
   const progress = useProgress();
@@ -464,6 +528,8 @@ function StartPanel({
         </button>
       </div>
 
+      <RecentChats sessions={recent} onAll={onHistory} />
+
       {suggestions.length > 0 && (
         <div className="flex flex-col gap-2">
           <p className="text-xs font-extrabold uppercase tracking-widest text-muted">Twoje zadania</p>
@@ -485,24 +551,6 @@ function StartPanel({
       )}
     </section>
   );
-}
-
-function userMessage(text: string, files: Attachment[]): ChatMessage {
-  if (files.length === 0) return { role: "user", content: text };
-  const pdfs = files.filter((a): a is PdfAttachment => a.kind === "pdf");
-  const images = files.flatMap((a) => (a.kind === "image" ? [a.dataUrl] : a.scans.map((s) => s.dataUrl)));
-  return {
-    role: "user",
-    content: text || DEFAULT_PROMPT,
-    images: images.length ? images : undefined,
-    context: pdfs.length ? pdfs.map(pdfContext).join("\n\n") : undefined,
-    files: pdfs.length ? pdfs.map((p) => ({ name: p.name, detail: pageLabel(p) })) : undefined,
-  };
-}
-
-function pageLabel(pdf: PdfAttachment) {
-  const range = pdf.from === pdf.to ? `str. ${pdf.from}` : `str. ${pdf.from}–${pdf.to}`;
-  return `${range} z ${pdf.pageCount}${pdf.scans.length ? ` · skany: ${pdf.scans.length}` : ""}`;
 }
 
 function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
@@ -599,7 +647,7 @@ function PdfChip({
             title="Zmień zakres stron"
             className="text-xs font-semibold text-muted underline decoration-dotted underline-offset-2 hover:text-ink"
           >
-            {pageLabel(pdf)}
+            {pdfPageLabel(pdf)}
           </button>
         )}
       </span>
@@ -608,8 +656,8 @@ function PdfChip({
   );
 }
 
-function SentAttachments({ message }: { message: ChatMessage }) {
-  if (!message.images?.length && !message.files?.length) return null;
+function SentAttachments({ message }: { message: TutorMessage }) {
+  if (!message.imageIds?.length && !message.files?.length) return null;
   return (
     <div className="flex flex-wrap justify-end gap-2">
       {message.files?.map((f, i) => (
@@ -621,9 +669,22 @@ function SentAttachments({ message }: { message: ChatMessage }) {
           </span>
         </span>
       ))}
-      {message.images?.map((url, i) => (
-        <ZoomableImage key={i} src={url} alt={`Załącznik ${i + 1}`} className="h-28 w-28 rounded-2xl border border-line object-cover shadow-card" />
-      ))}
+      {message.imageIds?.map((id, i) => <SentImage key={id} id={id} alt={`Załącznik ${i + 1}`} />)}
     </div>
   );
+}
+
+/** Zdjęcie z rozmowy, czytane z urządzenia; gdy system je skasował – informacja zamiast pustego miejsca. */
+function SentImage({ id, alt }: { id: string; alt: string }) {
+  const url = useTutorImage(id);
+  if (url === undefined) return <Skeleton className="h-28 w-28" />;
+  if (url === null) {
+    return (
+      <span className="flex h-28 w-28 flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-line bg-subtle p-2 text-center text-xs font-semibold text-muted">
+        <Icon name="image" className="h-5 w-5 text-faint" />
+        Zdjęcie nie jest już zapisane
+      </span>
+    );
+  }
+  return <ZoomableImage src={url} alt={alt} className="h-28 w-28 rounded-2xl border border-line object-cover shadow-card" />;
 }

@@ -1,5 +1,6 @@
 import { Preferences } from "@capacitor/preferences";
 import { supabase } from "@/lib/supabase";
+import { clearTutorImages } from "@/lib/tutor-images";
 
 // Usunięcie konta (wymóg Google Play i RODO): konto na serwerze razem ze wszystkimi danymi ucznia,
 // a potem wszystko z tego urządzenia. Motyw (zwykły localStorage) zostaje – to nie są dane osobowe.
@@ -31,6 +32,8 @@ export async function deleteAccountAndData(): Promise<void> {
     }
   }
   await Preferences.clear();
+  // zdjęcia z rozmów z korepetytorem leżą poza Preferences (IndexedDB); tekst rozmów skasowało już clear()
+  await clearTutorImages().catch(() => {});
   try {
     window.localStorage.removeItem(PROGRESS_FALLBACK_KEY);
     window.sessionStorage.clear();

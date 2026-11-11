@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import Countdown from "@/components/layout/Countdown";
 import GlowBackground from "@/components/layout/GlowBackground";
 import Icon, { type IconName } from "@/components/ui/Icon";
@@ -13,6 +13,7 @@ import { useAppSettings } from "@/lib/app-settings";
 import { startPurchases } from "@/lib/purchases";
 import { streak, useProgress } from "@/lib/progress";
 import { onReminderTap, syncReminders } from "@/lib/reminders";
+import { useTutorUnread } from "@/lib/tutor-unread";
 
 interface NavItem {
   href: string;
@@ -132,6 +133,12 @@ function TopBar({ active }: { active: string }) {
   );
 }
 
+// Po hydratacji (pierwszy ekran jest już w HTML) kolejne ekrany wjeżdżają z animacją.
+const neverChanges = () => () => {};
+function useHydrated(): boolean {
+  return useSyncExternalStore(neverChanges, () => true, () => false);
+}
+
 /** Przypomnienia o planie: przeliczane po każdej zmianie postępu; dotknięcie powiadomienia otwiera plan. */
 function useReminders() {
   const progress = useProgress();
@@ -150,6 +157,9 @@ function useReminders() {
 export default function AppShell({ children }: { children: ReactNode }) {
   const active = useActiveHref();
   const tab = bottomTab(active);
+  // korepetytor odpowiedział, gdy uczeń był na innym ekranie – kropka na zakładce, dopóki tam nie zajrzy
+  const tutorUnread = useTutorUnread();
+  const hydrated = useHydrated();
   useReminders();
   const pathname = usePathname().replace(/(.)\/$/, "$1");
 
@@ -186,6 +196,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
                 )}
                 <Icon name={item.icon} className="relative h-5 w-5" />
                 <span className="relative">{item.label}</span>
+                {item.href === "/korepetytor" && tutorUnread && <UnreadDot className="relative ml-auto" />}
               </Link>
             ))}
           </nav>
@@ -201,21 +212,21 @@ export default function AppShell({ children }: { children: ReactNode }) {
           </div>
           <TopBar active={active} />
           {/*
-            Każdy widok wjeżdża z lekkim uniesieniem i rozjaśnieniem. Bez animacji wyjścia: w App Routerze
-            stary widok podmienia się od razu, więc „znikanie” pokazałoby już nową treść.
-            initial={false} – pierwsze wejście do aplikacji bez animacji (treść widoczna od razu w HTML).
+            Każdy widok wjeżdża z lekkim uniesieniem i rozjaśnieniem (klucz = ścieżka, więc nowy ekran montuje się
+            raz). Bez AnimatePresence i animacji wyjścia: w App Routerze stary widok podmienia się od razu, a
+            AnimatePresence przez jedną klatkę trzymał stary kontener z już nową treścią – każdy ekran montował się
+            wtedy dwa razy (pilnuje tego e2e/shell.spec.ts).
+            Pierwsze wejście do aplikacji bez animacji: treść jest widoczna od razu w HTML.
           */}
-          <AnimatePresence initial={false}>
-            <motion.div
-              key={pathname}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              // krótko jak w systemowych przejściach Androida/iOS – przy szybkim przełączaniu zakładek nic nie „muli”
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {children}
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            key={pathname}
+            initial={hydrated ? { opacity: 0, y: 8 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            // krótko jak w systemowych przejściach Androida/iOS – przy szybkim przełączaniu zakładek nic nie „muli”
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {children}
+          </motion.div>
         </div>
 
         <nav
@@ -242,6 +253,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
                       />
                     )}
                     <Icon name={item.icon} className="relative h-6 w-6" />
+                    {item.href === "/korepetytor" && tutorUnread && <UnreadDot className="absolute right-2.5 top-0" />}
                   </span>
                   {item.label}
                 </Link>
@@ -252,6 +264,15 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
       </div>
     </MotionConfig>
+  );
+}
+
+/** Złota kropka „nowa odpowiedź korepetytora” przy zakładce (dla czytników ekranu – tekst). */
+function UnreadDot({ className }: { className: string }) {
+  return (
+    <span className={`h-2.5 w-2.5 rounded-full bg-brand ring-2 ring-card ${className}`}>
+      <span className="sr-only">– nowa odpowiedź</span>
+    </span>
   );
 }
 

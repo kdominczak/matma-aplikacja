@@ -24,6 +24,8 @@ export interface ChatMessage {
   context?: string;
   /** Opis załączników do dymka czatu. */
   files?: { name: string; detail: string }[];
+  /** Zdjęcia tej wiadomości, których nie ma już w zapytaniu (limit obrazów albo skasowane z urządzenia) – model dostaje notkę. */
+  hiddenImages?: number;
 }
 
 type ContentPart = { type: "text"; text: string } | { type: "image_url"; image_url: { url: string } };
@@ -79,9 +81,10 @@ ${m.context}` : m.content;
     const images = m.images ?? [];
     const shown = images.slice(0, Math.max(0, budget));
     budget -= shown.length;
-    if (shown.length < images.length) text += `
+    const hidden = images.length - shown.length + (m.hiddenImages ?? 0);
+    if (hidden > 0) text += `
 
-[${images.length - shown.length} wcześniej załączone zdjęcie(-a) – już niewidoczne]`;
+[${hidden} wcześniej załączone zdjęcie(-a) – już niewidoczne]`;
     out.unshift(
       shown.length
         ? { role: m.role, content: [{ type: "text", text }, ...shown.map((url) => ({ type: "image_url" as const, image_url: { url } }))] }
@@ -262,29 +265,7 @@ export async function gradeSolution(
   return parseGrading(text, task);
 }
 
-// ── Przekazanie zadania do ekranu korepetytora (np. z „Dopytaj korepetytora”) ──
-
-const DRAFT_KEY = "tutor-draft";
-
-export function setTutorDraft(text: string) {
-  try {
-    sessionStorage.setItem(DRAFT_KEY, text);
-  } catch {
-    // brak storage – korepetytor otworzy się po prostu pusty
-  }
-}
-
-export function takeTutorDraft(): string {
-  try {
-    const draft = sessionStorage.getItem(DRAFT_KEY) ?? "";
-    sessionStorage.removeItem(DRAFT_KEY);
-    return draft;
-  } catch {
-    return "";
-  }
-}
-
-/** Treść zadania gotowa do wklejenia w czat. */
+/** Treść zadania gotowa do wklejenia w czat (przekazanie do korepetytora: `startTutorChat` w tutor-chats.ts). */
 export function questionAsText(question: QuizQuestion, chosen?: OptionKey): string {
   const options = displayedOptions(question).map((o) => `${o.label}. ${o.text}`).join("\n");
   const answer = chosen

@@ -9,10 +9,11 @@ import BottomSheet from "@/components/ui/BottomSheet";
 import Icon from "@/components/ui/Icon";
 import MathText from "@/components/ui/MathText";
 import RichText from "@/components/ui/RichText";
-import { questionAsText, setTutorDraft, streamAi, toAiQuestion } from "@/lib/ai";
+import { questionAsText, streamAi, toAiQuestion } from "@/lib/ai";
 import { AI_ENABLED } from "@/lib/ai-config";
 import { displayKey } from "@/lib/options";
 import { AccountRequiredError, AiLimitError } from "@/lib/premium";
+import { startTutorChat } from "@/lib/tutor-chats";
 import type { OptionKey, QuizQuestion } from "@/types/quiz";
 
 type Props = {
@@ -43,7 +44,8 @@ export default function ExplainSheet({ question, chosen, onClose }: Props) {
   }, [question, chosen]);
 
   function askTutor() {
-    setTutorDraft(questionAsText(question, chosen));
+    // nowa rozmowa z treścią zadania w polu wiadomości; poprzednia rozmowa zostaje w historii
+    startTutorChat(questionAsText(question, chosen));
     router.push("/korepetytor");
   }
 
