@@ -1,0 +1,14 @@
+# Nagłówki strony na Cloudflare Pages (plik trafia do out/_headers przy buildzie; w aplikacji na telefonie nic nie robi).
+# Bezpieczeństwo: tylko HTTPS, bez osadzania strony w cudzych ramkach, bez zgadywania typów plików, oszczędny Referer.
+# Kamera – tylko dla tej strony (zdjęcie zadania); mikrofon i lokalizacja – wyłączone.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+# Pliki z hashem w nazwie (JS, CSS, czcionki) nigdy się nie zmieniają – przeglądarka trzyma je rok.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

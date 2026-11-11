@@ -167,7 +167,10 @@ function BuySection() {
           )}
 
           {store.status === "unsupported" && (
-            <p className="text-center text-sm text-muted">Premium kupisz w aplikacji Matma na Androida (Google Play).</p>
+            // strona internetowa: płatności webowe jeszcze nie działają (docs/wdrozenie-web.md) – Premium daje na razie kod
+            <p className="text-center text-sm text-muted">
+              Zakup Premium przez stronę uruchomimy wkrótce. Do tego czasu odblokujesz je kodem polecenia od znajomego albo kodem podarunkowym.
+            </p>
           )}
           {store.status === "error" && (
             <p className="text-center text-sm text-muted">

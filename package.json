@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:web": "node scripts/check-web-env.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
@@ -19,6 +20,7 @@
     "db:push:prod": "supabase db push --remote",
     "blueprint:coverage": "tsx --tsconfig tsconfig.json scripts/blueprint-coverage.ts",
     "screens": "playwright test e2e/screens.spec.ts",
+    "og:image": "tsx --tsconfig tsconfig.json scripts/og-image.ts",
     "exams:freeze": "tsx --tsconfig tsconfig.json scripts/freeze-mock-exams.ts",
     "grading:eval": "tsx --tsconfig tsconfig.json scripts/grading-eval/run.ts",
     "tutor:eval": "tsx --tsconfig tsconfig.json scripts/tutor-eval/run.ts",

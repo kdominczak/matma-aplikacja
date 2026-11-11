@@ -169,6 +169,8 @@ Projekt testowy (staging) może zostać na Free (2 aktywne projekty za darmo).
 
 ## 4. Strona WWW – Cloudflare Pages 🔧
 
+> **Od 11.11.2026: web-first** – najpierw strona, Google Play później. Aktualna procedura (build `npm run build:web` ze sprawdzeniem zmiennych, `NEXT_PUBLIC_APP_URL`, nagłówki, mapa strony, podgląd linków, lista kontrolna): `docs/wdrozenie-web.md`. Poniżej – pierwotny zarys.
+
 Eksport: `npm run build` → `out/` (dziś **1131 plików, 25 MB**; limit Pages na planie darmowym: 20 000 plików, 25 MiB na plik, 500 buildów/mies.). `trailingSlash: true` – Pages serwuje `x/index.html` pod `/x/`.
 
 1. **Projekt:** Workers & Pages → Pages → połącz z repo (albo `npx wrangler pages deploy out`). Build command `npm run build`, output `out`, zmienna `NODE_VERSION` zgodna z lokalną.
@@ -214,6 +216,8 @@ Zasady sprawdzone ręcznie według listy z `enmerasoftware/ai-design-check` (sam
 ---
 
 ## 6. Kolejność prac do stycznia
+
+> **Zmiana 11.11.2026:** strategia web-first – test zamknięty w Google Play i iOS odkładamy do czasu, aż strona zbierze ruch przed maturą. Strona: `docs/wdrozenie-web.md`. Zakup Premium na stronie wymaga płatności webowych (p. 1.4) – do tego czasu Premium daje kod.
 
 1. Commit i testy na fizycznych telefonach (dwa urządzenia, w tym słabsze).
 2. **Test zamknięty Google Play – start natychmiast** (14 dni + przegląd).

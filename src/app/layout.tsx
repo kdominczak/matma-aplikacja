@@ -10,9 +10,30 @@ import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin", "latin-ext"] });
 
+/** Publiczny adres strony (Cloudflare Pages, docs/wdrozenie-web.md) – podstawa adresów w podglądach linków. */
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
+const DESCRIPTION =
+  "Matura z matematyki: zadania z każdego działu, arkusze CKE z kluczem, szacowany wynik na tle progu i korepetytor AI. Poziom podstawowy i rozszerzony.";
+
 export const metadata: Metadata = {
   title: "Matma – matura z matematyki",
-  description: "Krótkie, codzienne lekcje do matury z matematyki.",
+  description: DESCRIPTION,
+  applicationName: "Matma",
+  ...(APP_URL
+    ? {
+        // podgląd linku (Messenger, Discord, WhatsApp) – także linku-wyzwania z kartą wyniku
+        metadataBase: new URL(APP_URL),
+        openGraph: {
+          type: "website",
+          locale: "pl_PL",
+          siteName: "Matma",
+          title: "Matma – matura z matematyki",
+          description: DESCRIPTION,
+          images: [{ url: "/og.png", width: 1200, height: 630, alt: "Matma – matura z matematyki" }],
+        },
+        twitter: { card: "summary_large_image", title: "Matma – matura z matematyki", description: DESCRIPTION, images: ["/og.png"] },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {
