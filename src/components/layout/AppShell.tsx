@@ -31,6 +31,7 @@ const NAV: NavItem[] = [
   { href: "/arkusze", label: "Arkusze", icon: "file", primary: true, description: "Próbne matury, losowe arkusze i archiwum CKE" },
   { href: "/korepetytor", label: "Korepetytor", icon: "sparkles", primary: true, description: "Wklej zadanie i rozwiąż je z AI" },
   { href: "/profil", label: "Profil", icon: "user", primary: true, description: "Zdjęcie, statystyki i postępy" },
+  { href: "/raport", label: "Raport maturalny", icon: "chart", primary: false, description: "Szacowany wynik i gdzie są Twoje punkty" },
   { href: "/opanowane", label: "Opanowane działy", icon: "checkCircle", primary: false, description: "Które działy masz już opanowane" },
   { href: "/ustawienia", label: "Ustawienia", icon: "settings", primary: false, description: "Cel, motyw, korepetytor AI, dane" },
 ];
@@ -42,10 +43,10 @@ function useActiveHref() {
   return NAV.find((item) => item.href !== "/" && pathname.startsWith(item.href))?.href ?? "/";
 }
 
-/** Zakładka dolnego paska (telefon): Wzory są częścią „Zadań”, opanowane działy i ustawienia – „Profilu”. */
+/** Zakładka dolnego paska (telefon): Wzory są częścią „Zadań”, raport, opanowane działy i ustawienia – „Profilu”. */
 function bottomTab(active: string): string {
   if (active === "/wzory") return "/zadania";
-  if (active === "/opanowane" || active === "/ustawienia" || active === "/premium") return "/profil";
+  if (active === "/opanowane" || active === "/raport" || active === "/ustawienia" || active === "/premium") return "/profil";
   return active;
 }
 

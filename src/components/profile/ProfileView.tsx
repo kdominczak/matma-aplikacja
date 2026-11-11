@@ -5,7 +5,6 @@ import Link from "next/link";
 import StudyTimeCard from "@/components/home/StudyTimeCard";
 import WeekStreak from "@/components/home/WeekStreak";
 import { Page, PageHeader, ProfileAvatar, useDisplayName } from "@/components/layout/AppShell";
-import EstimateChart from "@/components/progress/EstimateChart";
 import EmptyState from "@/components/ui/EmptyState";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import { PageSkeleton } from "@/components/ui/Skeleton";
@@ -14,21 +13,18 @@ import { useAccount } from "@/lib/account";
 import { AI_ENABLED } from "@/lib/ai-config";
 import { prepareAvatar, saveAppSettings, useAppSettings } from "@/lib/app-settings";
 import { ckeProgress } from "@/lib/cke-progress";
-import { answersToEstimate, currentEstimate } from "@/lib/estimate";
+import { answersToEstimate, currentRange, estimatePoints } from "@/lib/estimate";
 import { useExamAttempts } from "@/lib/exam";
 import { LEVEL_POINTS } from "@/lib/exam-weights";
-import { LEVEL_LONG, levelTarget } from "@/lib/level";
-import LevelSwitch, { useActiveLevel } from "@/components/progress/LevelSwitch";
-import CountUp from "@/components/ui/CountUp";
+import { useActiveLevel } from "@/components/progress/LevelSwitch";
 import { longestPlanStreak } from "@/lib/planner";
 import { plural } from "@/lib/plural";
 import { formatPremiumUntil, isPremium, REFERRAL_DAYS, usePremium } from "@/lib/premium";
 import { streak, useProgress, weekSolved } from "@/lib/progress";
+import { topicPoints } from "@/lib/report";
 import { topicMasteryRows } from "@/lib/topic-progress";
 import { MasteryRows } from "@/components/progress/MasteredTopics";
-import { goalPoints } from "@/lib/goal";
 import type { Progress } from "@/types/progress";
-import type { Level } from "@/types/topic";
 import { CKE_SHEETS } from "@/data/cke";
 
 /** Roczniki arkuszy CKE w aplikacji, np. „2021–2026”. */
@@ -49,6 +45,7 @@ export default function ProfileView() {
       />
 
       <ProfileCard progress={progress} />
+      <ReportCard progress={progress} />
       <SecureAccountNudge />
       <QuickLinks progress={progress} />
       <PremiumStrip />
@@ -70,87 +67,34 @@ export default function ProfileView() {
         <CkeProgressCard progress={progress} />
       </Section>
 
-      <Section title="Szacowany wynik">
-        <EstimateSection progress={progress} />
-      </Section>
     </Page>
   );
 }
 
-/** Szacowany wynik z wykresem – dla poziomu z przełącznika (przy obu maturach). */
-function EstimateSection({ progress }: { progress: Progress }) {
-  const { level } = useActiveLevel(progress);
-  const value = currentEstimate(progress, level);
-  const max = LEVEL_POINTS[level];
-  return (
-        <section className="card p-5 lg:p-6">
-          <LevelSwitch progress={progress} className="mb-4 sm:max-w-sm" />
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <p className="text-sm text-muted">
-              {LEVEL_LONG[level]} – ze skuteczności we wszystkich zadaniach i wagi działów na maturze
-            </p>
-            {answersToEstimate(progress) > 0 ? (
-              <p className="text-sm font-bold text-brand">
-                Zbieramy dane – jeszcze {answersToEstimate(progress)} {plural(answersToEstimate(progress), "zadanie", "zadania", "zadań")}
-              </p>
-            ) : (
-              <p className="font-display text-3xl font-extrabold tracking-tight text-brand tabular-nums">
-                <CountUp value={Math.round((value / 100) * max)} />
-                <span className="text-base font-bold text-muted">
-                  /{max} pkt · {value}%
-                </span>
-              </p>
-            )}
-          </div>
-          {answersToEstimate(progress) === 0 && <PassBar estimate={value} level={level} goal={levelTarget(progress, level)} />}
-          <div className="mt-4">
-            <EstimateChart progress={progress} level={level} />
-          </div>
-        </section>
-  );
-}
-
-/** Próg zdania matury podstawowej (rozszerzona nie ma progu – liczy się do rekrutacji). */
-const PASS_PERCENT = 30;
-
 /**
- * Szacowany wynik na tle progu zdania i celu ucznia – zamiast rankingu: porównanie z tym, co naprawdę się liczy.
+ * Wejście do raportu maturalnego (/raport): przedział wyniku i dział, w którym jest najwięcej punktów do zdobycia.
+ * Sam wynik z wykresem, progiem i rozpisaniem na działy jest w raporcie – tu go nie powtarzamy.
  */
-function PassBar({ estimate, level, goal }: { estimate: number; level: Level; goal: number }) {
-  const max = LEVEL_POINTS[level];
-  const points = Math.round((estimate / 100) * max);
-  const pass = level === "podstawowy";
-  const passPoints = Math.ceil((PASS_PERCENT / 100) * max);
-  const goalPts = goalPoints(goal, level);
-  const status = pass
-    ? points >= passPoints
-      ? `Nad progiem zdania o ${points - passPoints} pkt`
-      : `Do progu zdania brakuje ${passPoints - points} pkt`
-    : "Matura rozszerzona nie ma progu zdania – liczy się wynik do rekrutacji";
-  const goalLine = points >= goalPts ? "cel osiągnięty" : `do celu ${goalPts} pkt brakuje ${goalPts - points} pkt`;
+function ReportCard({ progress }: { progress: Progress }) {
+  const { level } = useActiveLevel(progress);
+  const missing = answersToEstimate(progress);
+  const range = currentRange(progress, level);
+  const [low, high] = [estimatePoints(range.low, level), estimatePoints(range.high, level)];
+  const next = topicPoints(progress, level)[0];
   return (
-    <div className="mt-4 flex flex-col gap-2">
-      <div className="relative h-3 rounded-full bg-subtle" aria-hidden>
-        <span className="bar-grow absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${Math.min(estimate, 100)}%` }} />
-        {pass && <span className="absolute -inset-y-1 w-0.5 rounded-full bg-ink" style={{ left: `${PASS_PERCENT}%` }} />}
-        <span className="absolute -inset-y-1 w-0.5 rounded-full bg-good" style={{ left: `${Math.min((goalPts / max) * 100, 100)}%` }} />
-      </div>
-      <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-        {pass && (
-          <span className="flex items-center gap-1.5">
-            <span className="h-3 w-0.5 rounded-full bg-ink" aria-hidden />
-            próg {PASS_PERCENT}% ({passPoints} pkt)
-          </span>
-        )}
-        <span className="flex items-center gap-1.5">
-          <span className="h-3 w-0.5 rounded-full bg-good" aria-hidden />
-          Twój cel: {goalPts} pkt
+    <Link href="/raport" className="card card-hover press flex items-center gap-4 p-5 hover:border-brand/60 dark:hover:border-brand/40">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+        <Icon name="chart" className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-extrabold text-ink">Raport maturalny</span>
+        <span className="block text-sm text-muted">
+          {missing > 0 ? `Zbieramy dane – jeszcze ${missing} ${plural(missing, "zadanie", "zadania", "zadań")}` : `${high > low ? `${low}–${high}` : low} z ${LEVEL_POINTS[level]} pkt`}
+          {next ? ` · najwięcej zyskasz: ${next.topic.title}` : ""}
         </span>
-      </p>
-      <p className="text-sm font-bold text-ink">
-        {status} · {goalLine}.
-      </p>
-    </div>
+      </span>
+      <Icon name="chevron" className="h-5 w-5 shrink-0 text-faint" />
+    </Link>
   );
 }
 
@@ -336,6 +280,14 @@ function NameEditor() {
 
 // ── Statystyki ──
 
+/** Szacowany wynik matury podstawowej w punktach: „7–33” (pewne – w zasięgu). */
+function estimateLabel(progress: Progress): string {
+  const range = currentRange(progress);
+  const low = estimatePoints(range.low);
+  const high = estimatePoints(range.high);
+  return high > low ? `${low}–${high}` : String(low);
+}
+
 /** Trzy liczby, które uczeń chce zobaczyć od razu: seria, rozwiązane zadania i szacowany wynik. */
 function HeroStats({ progress }: { progress: Progress }) {
   const days = streak(progress);
@@ -344,8 +296,8 @@ function HeroStats({ progress }: { progress: Progress }) {
     { icon: "checkCircle", value: String(progress.stats.correct), label: "poprawne odp.", tone: "text-emerald-300" },
     {
       icon: "target",
-      value: answersToEstimate(progress) > 0 ? "–" : `${Math.round((currentEstimate(progress) / 100) * LEVEL_POINTS.podstawowy)}/${LEVEL_POINTS.podstawowy}`,
-      label: "szacowany wynik",
+      value: answersToEstimate(progress) > 0 ? "–" : estimateLabel(progress),
+      label: "szacowany wynik (pkt)",
       tone: "text-sky-300",
     },
   ];

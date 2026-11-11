@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { estimateHistory } from "@/lib/estimate";
+import { estimateHistory, estimatePoints } from "@/lib/estimate";
 import { useTheme } from "@/lib/theme";
 import { levelTarget } from "@/lib/level";
 import { LEVEL_POINTS } from "@/lib/exam-weights";
@@ -24,19 +24,40 @@ const CHART_COLORS = {
   dark: { line: "#d4af37", grid: "#232b3b", axis: "#8b94a7", surface: "#111827", target: "#5b6476" },
 };
 
-/** Szacowany wynik matury dzień po dniu, z linią celu – w punktach, tak jak cel i wynik na ekranie głównym. */
+/**
+ * Szacowany wynik matury dzień po dniu, z linią celu – w punktach, tak jak cel i wynik na ekranie głównym.
+ * Linia to pewne punkty, jaśniejsze pasmo nad nią – to, co w zasięgu (przedział z src/lib/estimate.ts).
+ */
 export default function EstimateChart({ progress, level = "podstawowy" }: { progress: Progress; level?: Level }) {
   const { isDark } = useTheme();
   const colors = isDark ? CHART_COLORS.dark : CHART_COLORS.light;
   const max = LEVEL_POINTS[level];
-  const data = estimateHistory(progress, level).map((point) => ({ ...point, percent: point.value, value: Math.round((point.value / 100) * max) }));
+  const data = estimateHistory(progress, level).map((point) => {
+    const value = estimatePoints(point.value, level);
+    const reach = estimatePoints(point.high, level);
+    return { day: point.day, label: point.label, value, reach, band: [value, reach] as [number, number] };
+  });
   const target = goalPoints(levelTarget(progress, level), level);
   const ticks = Array.from({ length: Math.floor(max / 10) + 1 }, (_, i) => i * 10);
   const lastIndex = data.length - 1;
 
   return (
     <figure>
-      <div className="h-64 w-full sm:h-72" role="img" aria-label={`Szacowany wynik: obecnie ${data[lastIndex].value} z ${max} pkt`}>
+      {/* dwa oznaczenia na wykresie (linia i pasmo) – legenda mówi, co jest czym; kolor niesie znaczek, nie tekst */}
+      <figcaption className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-muted">
+        <span className="flex items-center gap-1.5">
+          <span className="h-0.5 w-4 rounded-full bg-brand" aria-hidden />
+          pewne punkty
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2.5 w-4 rounded-sm bg-brand/25" aria-hidden />w zasięgu
+        </span>
+      </figcaption>
+      <div
+        className="h-64 w-full sm:h-72"
+        role="img"
+        aria-label={`Szacowany wynik: obecnie pewne ${data[lastIndex].value}, w zasięgu ${data[lastIndex].reach} z ${max} pkt`}
+      >
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 24, right: 44, bottom: 0, left: -12 }}>
             <defs>
@@ -75,13 +96,14 @@ export default function EstimateChart({ progress, level = "podstawowy" }: { prog
                 return (
                   <div className="rounded-xl border border-line bg-card px-3 py-2 text-sm shadow-card">
                     <p className="text-xs font-semibold text-muted">{point.label}</p>
-                    <p className="font-extrabold text-ink">
-                      {point.value}/{max} pkt · {point.percent}%
-                    </p>
+                    <p className="font-extrabold text-ink">pewne {point.value} pkt</p>
+                    <p className="text-xs font-semibold text-muted">w zasięgu {point.reach} pkt</p>
                   </div>
                 );
               }}
             />
+            {/* pasmo „w zasięgu”: od pewnych punktów do górnej granicy – rozmyte tło, nie druga linia */}
+            <Area type="monotone" dataKey="band" stroke="none" fill={colors.line} fillOpacity={0.14} isAnimationActive={false} activeDot={false} />
             <Area
               type="monotone"
               dataKey="value"
@@ -114,16 +136,16 @@ export default function EstimateChart({ progress, level = "podstawowy" }: { prog
           <thead>
             <tr className="text-xs uppercase text-muted">
               <th className="py-1 font-bold">Dzień</th>
-              <th className="py-1 text-right font-bold">Szacowany wynik</th>
+              <th className="py-1 text-right font-bold">Pewne</th>
+              <th className="py-1 text-right font-bold">W zasięgu</th>
             </tr>
           </thead>
           <tbody>
             {data.map((point) => (
               <tr key={point.day} className="border-t border-line">
                 <td className="py-1">{point.label}</td>
-                <td className="py-1 text-right font-semibold text-ink">
-                  {point.value}/{max} pkt · {point.percent}%
-                </td>
+                <td className="py-1 text-right font-semibold text-ink tabular-nums">{point.value} pkt</td>
+                <td className="py-1 text-right tabular-nums">{point.reach} pkt</td>
               </tr>
             ))}
           </tbody>

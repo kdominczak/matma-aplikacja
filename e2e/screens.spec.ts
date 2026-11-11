@@ -26,6 +26,7 @@ const SCREENS: [string, string][] = [
   ["bledy", "/bledy/"],
   ["korepetytor", "/korepetytor/"],
   ["opanowane", "/opanowane/"],
+  ["raport", "/raport/"],
   ["profil", "/profil/"],
   ["ustawienia", "/ustawienia/"],
   ["premium", "/premium/"],
@@ -40,7 +41,7 @@ const DEVICES = {
 } as const;
 
 /** Ekrany, na których stan „nowy uczeń” wygląda inaczej (puste stany). */
-const FRESH_SCREENS = new Set(["glowna", "lekcje", "plan", "bledy", "profil", "opanowane", "arkusze"]);
+const FRESH_SCREENS = new Set(["glowna", "lekcje", "plan", "bledy", "profil", "opanowane", "arkusze", "raport"]);
 
 async function prepare(page: Page, progress: object, theme: Theme, attempts: object[] = []) {
   await page.route(/supabase\.co|groq\.com/, (route) => route.abort());

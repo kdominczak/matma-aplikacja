@@ -45,6 +45,90 @@ export function topicMastery(input: MasteryInput, topic: Topic): number {
   return Math.min(1, mastery);
 }
 
+// ── „W zasięgu”: górna granica szacowanego wyniku ──
+// Ostrożny szacunek (`expectedScore`) liczy tylko to, co uczeń pokazał w aplikacji: dział niećwiczony daje 0.
+// To dolna granica, nie prognoza – uczeń z 70% skuteczności w ośmiu działach nie zdobędzie zera w pozostałych.
+// Górna granica odpowiada na pytanie „ile jest w zasięgu przy mojej obecnej skuteczności”.
+
+/** Przedział ufności 80% (10.–90. percentyl rozkładu normalnego). */
+const REACH_Z = 1.2816;
+/**
+ * Poziom trudności, na którym uczeń nie ma jeszcze odpowiedzi w żadnym dziale: zakładamy ¾ skuteczności z poziomu
+ * o stopień łatwiejszego (trudniejsze zadania idą gorzej). To założenie, nie pomiar – znika z pierwszymi odpowiedziami.
+ */
+const HARDER_STEP = 0.75;
+
+/**
+ * Górna granica przedziału ufności Wilsona dla skuteczności `correct/answered`. Przy kilku odpowiedziach szeroka
+ * (4/5 → 0,94), z liczbą zadań zbiega do zwykłej skuteczności (40/50 → 0,86) – tak jak pewność.
+ */
+export function wilsonUpper(answered: number, correct: number, z = REACH_Z): number {
+  if (answered <= 0) return 0;
+  const p = correct / answered;
+  const z2 = z * z;
+  const center = p + z2 / (2 * answered);
+  const margin = z * Math.sqrt((p * (1 - p)) / answered + z2 / (4 * answered * answered));
+  return Math.min(1, (center + margin) / (1 + z2 / answered));
+}
+
+/**
+ * Skuteczność ucznia na każdym poziomie trudności, zebrana ze wszystkich podanych działów. Tyle zakładamy tam,
+ * gdzie jeszcze nie ćwiczył („gdyby nowe działy szły tak jak dotychczasowe”). Poziom bez odpowiedzi dziedziczy
+ * z łatwiejszego z obniżką `HARDER_STEP`; gdy dane są tylko z trudniejszych – bierze najbliższy trudniejszy.
+ */
+export function pooledAccuracy(input: MasteryInput, topics: Topic[]): Record<Difficulty, number> {
+  const totals = DIFFICULTIES.map(({ id }) => {
+    let answered = 0;
+    let correct = 0;
+    for (const topic of topics) {
+      const stat = levelStat(input, topic.id, id);
+      answered += stat.answered;
+      correct += stat.correct;
+    }
+    return { answered, correct };
+  });
+  const known = totals.map((t) => (t.answered >= MIN_ANSWERS ? smoothedAccuracy(t.answered, t.correct) : null));
+  const all = totals.reduce((sum, t) => ({ answered: sum.answered + t.answered, correct: sum.correct + t.correct }), { answered: 0, correct: 0 });
+  // za mało odpowiedzi na każdym poziomie z osobna – łączna skuteczność, liczona jak z poziomu podstawowego
+  const overall = all.answered > 0 ? smoothedAccuracy(all.answered, all.correct) : 0;
+
+  const out = {} as Record<Difficulty, number>;
+  DIFFICULTIES.forEach(({ id }, index) => {
+    const own = known[index];
+    if (own !== null) {
+      out[id] = own;
+      return;
+    }
+    for (let easier = index - 1; easier >= 0; easier--) {
+      const base = known[easier];
+      if (base !== null) {
+        out[id] = base * HARDER_STEP ** (index - easier);
+        return;
+      }
+    }
+    const harder = known.slice(index + 1).find((value) => value !== null);
+    out[id] = harder ?? overall * HARDER_STEP ** index;
+  });
+  return out;
+}
+
+/**
+ * „W zasięgu”: odsetek punktów z działu (0–1) w scenariuszu optymistycznym, ale opartym na wynikach ucznia.
+ * Poziom ćwiczony – górna granica przedziału ufności jego skuteczności; poziom niećwiczony – skuteczność ucznia
+ * z innych działów na tym poziomie (`pooledAccuracy`). Nigdy mniej niż ostrożny `expectedScore`.
+ */
+export function reachScore(input: MasteryInput, topic: Topic, pooled: Record<Difficulty, number>): number {
+  let score = 0;
+  for (const { id } of DIFFICULTIES) {
+    const { answered, correct } = levelStat(input, topic.id, id);
+    const fromStats = answered === 0 ? pooled[id] : wilsonUpper(answered, correct);
+    const passed = input.tests[testKey(topic.id, id)];
+    const fromTest = passed && !passed.fromPlacement ? passed.correct / passed.total : 0;
+    score += LEVEL_WEIGHT[id] * Math.max(fromStats, fromTest);
+  }
+  return Math.min(1, score);
+}
+
 /**
  * Oczekiwany odsetek punktów z działu na maturze (0–1) – do szacowanego wyniku.
  * Na każdym poziomie: ostrożna skuteczność `correct / (answered + EVIDENCE)`; bez odpowiedzi – 0
