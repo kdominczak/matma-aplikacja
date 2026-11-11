@@ -221,6 +221,19 @@ function splitChain(tex: string, suffix = ""): string {
   return `\\begin{aligned}${lines.join(" \\\\ ")}\\end{aligned}`;
 }
 
+/**
+ * Ile ułamków ma w liczniku albo mianowniku inny ułamek (na każdej głębokości) – do pomiaru, czy model trzyma się
+ * zasady „bez ułamków piętrowych” (scripts/tutor-eval).
+ */
+export function nestedFractionCount(tex: string): number {
+  let count = 0;
+  for (let i = tex.indexOf("\\"); i !== -1; i = tex.indexOf("\\", i + 1)) {
+    const fraction = fractionAt(tex, i);
+    if (fraction && (FRACTION.test(fraction.numerator) || FRACTION.test(fraction.denominator))) count++;
+  }
+  return count;
+}
+
 /** Czy wzór z linijki tekstu to długi rachunek, który lepiej pokazać w osobnym bloku (linia pod linią). */
 export function isLongCalculation(tex: string): boolean {
   return chainParts(tex.trim()) !== null;

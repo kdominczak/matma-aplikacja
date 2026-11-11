@@ -21,6 +21,7 @@
     "screens": "playwright test e2e/screens.spec.ts",
     "exams:freeze": "tsx --tsconfig tsconfig.json scripts/freeze-mock-exams.ts",
     "grading:eval": "tsx --tsconfig tsconfig.json scripts/grading-eval/run.ts",
+    "tutor:eval": "tsx --tsconfig tsconfig.json scripts/tutor-eval/run.ts",
     "auth:emails": "tsx --env-file-if-exists=.env.smtp.local --tsconfig tsconfig.json scripts/auth-emails/run.ts"
   },
   "dependencies": {
