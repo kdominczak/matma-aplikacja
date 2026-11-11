@@ -15,9 +15,9 @@ export default function PrivacyPage() {
       <article className="card flex flex-col gap-7 p-6">
         <Section title="W skrócie">
           <ul>
-            <li>Możesz korzystać z aplikacji bez konta – wtedy wszystko zostaje na Twoim telefonie.</li>
-            <li>Nie pokazujemy reklam, nie śledzimy Cię między aplikacjami i nie sprzedajemy danych.</li>
-            <li>Nic o Tobie nie jest publiczne – imię i zdjęcie w profilu zostają na Twoim telefonie.</li>
+            <li>Możesz korzystać z aplikacji bez konta – wtedy wszystko zostaje na Twoim urządzeniu (w aplikacji albo w pamięci przeglądarki).</li>
+            <li>Nie pokazujemy reklam, nie śledzimy Cię między aplikacjami ani stronami, nie używamy plików cookie do śledzenia i nie sprzedajemy danych.</li>
+            <li>Nic o Tobie nie jest publiczne – imię i zdjęcie w profilu zostają na Twoim urządzeniu.</li>
             <li>
               Konto i wszystkie dane usuniesz sam w Ustawieniach albo mailowo –{" "}
               <Link href="/usun-konto" className="font-bold text-brand underline">
@@ -45,8 +45,10 @@ export default function PrivacyPage() {
         <Section title="Jakie dane i po co">
           <p>
             <strong className="text-ink">Na urządzeniu (zawsze):</strong> postęp nauki, wyniki zadań i arkuszy, Pudełko porażek, ustawienia, imię i zdjęcie
-            z profilu{AI_ENABLED ? ", a także historia Twoich rozmów z korepetytorem AI razem z dołączonymi zdjęciami" : ""}. Te dane nie opuszczają telefonu,
-            dopóki nie założysz konta{AI_ENABLED ? " (historia rozmów z korepetytorem zostaje na telefonie także wtedy)" : ""}.
+            z profilu{AI_ENABLED ? ", a także historia Twoich rozmów z korepetytorem AI razem z dołączonymi zdjęciami" : ""}. Te dane nie opuszczają
+            urządzenia, dopóki nie założysz konta{AI_ENABLED ? " (historia rozmów z korepetytorem zostaje na urządzeniu także wtedy)" : ""}. W wersji
+            internetowej leżą w pamięci Twojej przeglądarki (localStorage i IndexedDB) – to zapis niezbędny do działania aplikacji, a nie pliki cookie
+            do śledzenia. Wyczyszczenie danych strony w przeglądarce je usuwa.
           </p>
           {AI_ENABLED && (
             <p>
@@ -93,6 +95,11 @@ export default function PrivacyPage() {
               – sama treść może je zawierać, więc nie nazywamy jej anonimową.
             </li>
             <li>
+              <strong className="text-ink">Cloudflare (USA)</strong> – hosting wersji internetowej. Przy wejściu na stronę przetwarza Twój adres IP
+              i podstawowe dane techniczne zapytania (np. rodzaj przeglądarki), żeby dostarczyć stronę i chronić ją przed atakami. Treści z aplikacji
+              (postęp, rozmowy z korepetytorem) nie przechodzą przez Cloudflare – są na Twoim urządzeniu albo w Supabase.
+            </li>
+            <li>
               <strong className="text-ink">Google Play</strong> – przyjmuje płatność za Premium (według własnej polityki prywatności Google).
             </li>
             <li>
@@ -108,7 +115,7 @@ export default function PrivacyPage() {
 
         <Section title="Przekazywanie danych poza Europejski Obszar Gospodarczy">
           <p>
-            Groq i RevenueCat to firmy z USA, więc dane opisane wyżej mogą trafić poza EOG. Podstawa przekazania:{" "}
+            Groq, RevenueCat i Cloudflare to firmy z USA, więc dane opisane wyżej mogą trafić poza EOG. Podstawa przekazania:{" "}
             {LEGAL.transferBasis || <Missing what="podstawa przekazania danych do USA (art. 44–46 RODO)" />}. Kopię zabezpieczeń możesz otrzymać,
             pisząc na <ContactEmail email={LEGAL.contactEmail} />.
           </p>

@@ -14,17 +14,19 @@ export const LEGAL = {
   /** Region serwerów Supabase (Project Settings → General: eu-west-1). */
   serverRegion: "Irlandia (UE)",
   /**
-   * Podstawa przekazania danych do USA (Groq, RevenueCat) – art. 44–46 RODO, np. „standardowe klauzule umowne zatwierdzone przez
-   * Komisję Europejską, zawarte w umowach powierzenia z dostawcami” albo „decyzja o odpowiednim stopniu ochrony (EU-US Data Privacy
-   * Framework)”. Wpisz po sprawdzeniu umów (DPA) obu dostawców – pusta wartość jest widoczna na stronie jako brak.
+   * Podstawa przekazania danych do USA (Groq, RevenueCat, Cloudflare) – art. 44–46 RODO. Sprawdzone 11.11.2026 w opublikowanych
+   * umowach powierzenia (DPA), które są częścią warunków usług: Groq – standardowe klauzule umowne (SCC, decyzja 2021/914, moduł 2/3),
+   * RevenueCat – SCC (moduł 2/3), Cloudflare – SCC oraz certyfikacja EU-U.S. Data Privacy Framework. Nowy dostawca spoza EOG albo zmiana
+   * DPA = sprawdzić ponownie. Pusta wartość jest widoczna na stronie jako brak.
    */
-  transferBasis: "",
+  transferBasis:
+    "standardowe klauzule umowne przyjęte przez Komisję Europejską (decyzja wykonawcza Komisji (UE) 2021/914, art. 46 ust. 2 lit. c RODO), zawarte w umowach powierzenia przetwarzania danych, które są częścią warunków świadczenia usług tych firm; Cloudflare dodatkowo uczestniczy w programie EU-U.S. Data Privacy Framework, objętym decyzją Komisji Europejskiej stwierdzającą odpowiedni stopień ochrony danych (art. 45 RODO)",
   /** Po ilu dniach znikają automatyczne kopie zapasowe bazy (Supabase – zależnie od planu, maks. 7 dni). */
   backupRetentionDays: 7,
   /** Na odpowiedź na wniosek mailowy RODO daje miesiąc – obiecujemy tyle samo. */
   requestDays: 30,
   /** Data ostatniej zmiany polityki (RRRR-MM-DD). */
-  updatedAt: "2026-10-31",
+  updatedAt: "2026-11-11",
   /** Data ostatniej zmiany regulaminu (RRRR-MM-DD). Zmiana regulaminu = nowa data + informacja w aplikacji z wyprzedzeniem. */
   termsUpdatedAt: "2026-10-31",
   /** Ile dni mamy na odpowiedź na reklamację (ustawa o prawach konsumenta: 14 dni). */
