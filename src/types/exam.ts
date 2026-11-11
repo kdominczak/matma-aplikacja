@@ -95,6 +95,8 @@ export interface ExamSession {
    * Brak (starsze sesje) = czas od `startedAt`, najwyżej czas egzaminu.
    */
   elapsedMs?: number;
+  /** Wynik znajomego do pobicia (procenty) – arkusz otwarty z linku-wyzwania (src/lib/challenge.ts). */
+  challenge?: number;
 }
 
 /**

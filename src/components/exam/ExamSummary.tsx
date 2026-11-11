@@ -10,6 +10,7 @@ import CkeNotice from "@/components/legal/CkeNotice";
 import CountUp from "@/components/ui/CountUp";
 import { examSource } from "@/data/exams";
 import { findQuestion, type PracticeTask } from "@/data/topics";
+import { challengeOutcome } from "@/lib/challenge";
 import { formatDuration, formatPicks, PASS_PERCENT, taskFigure, taskNumber, taskPrompt, useExamAttempts } from "@/lib/exam";
 import { hapticTap } from "@/lib/haptics";
 import { displayKey } from "@/lib/options";
@@ -19,6 +20,8 @@ import type { OptionKey } from "@/types/quiz";
 
 // wyjaśnienie AI tylko na żądanie – nie obciąża ekranu wyniku
 const ExplainSheet = dynamic(() => import("@/components/quiz/ExplainSheet"), { ssr: false });
+// karta wyniku (rysowanie na canvasie, udostępnianie) też dopiero po stuknięciu
+const ShareResultSheet = dynamic(() => import("@/components/exam/ShareResult"), { ssr: false });
 
 type Filter = "all" | "wrong" | "skipped";
 
@@ -29,13 +32,18 @@ const STATUS = {
   skipped: { icon: "more", label: "Bez odpowiedzi", style: "bg-subtle text-muted" },
 } as const;
 
-/** Podsumowanie arkusza: wynik, czas, lista zadań z omówieniem i dodawanie błędów do Pudełka porażek. */
-export default function ExamSummary({ exam, attempt, onRetry }: { exam: ExamSheet; attempt: ExamAttempt; onRetry: () => void }) {
+/**
+ * Podsumowanie arkusza: wynik, czas, lista zadań z omówieniem i dodawanie błędów do Pudełka porażek.
+ * `challenge` – wynik znajomego do pobicia (arkusz otwarty z linku-wyzwania); stąd też idzie karta wyniku do udostępnienia.
+ */
+export default function ExamSummary({ exam, attempt, challenge, onRetry }: { exam: ExamSheet; attempt: ExamAttempt; challenge?: number; onRetry: () => void }) {
   const history = useExamAttempts();
   const [filter, setFilter] = useState<Filter>("all");
   const [open, setOpen] = useState<string | null>(null);
   const [explain, setExplain] = useState<{ task: PracticeTask & { kind: "closed" }; chosen: OptionKey } | null>(null);
   const [added, setAdded] = useState<number | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const duel = challenge === undefined ? null : challengeOutcome(attempt.percent, challenge);
 
   const passed = attempt.percent >= PASS_PERCENT;
   const count = (status: ExamTaskResult["status"]) => attempt.results.filter((r) => r.status === status).length;
@@ -93,6 +101,22 @@ export default function ExamSummary({ exam, attempt, onRetry }: { exam: ExamShee
             ) : (
               <p className="relative mt-4 text-sm text-white/70">Twój najlepszy wynik w tym arkuszu: {best.percent}%.</p>
             ))}
+          {duel && (
+            <p className={`relative mt-4 flex items-start gap-2 text-sm font-bold ${duel.won ? "text-good" : "text-white/80"}`}>
+              <Icon name="target" className="mt-0.5 h-4 w-4 shrink-0" />
+              {duel.text}
+            </p>
+          )}
+          <button
+            onClick={() => {
+              hapticTap();
+              setSharing(true);
+            }}
+            className="press relative mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-brand/50 bg-brand/10 px-5 font-bold text-brand hover:bg-brand/15 sm:w-auto"
+          >
+            <Icon name="share" className="h-5 w-5" />
+            Udostępnij wynik
+          </button>
         </section>
 
         {boxable.length > 0 && (
@@ -288,6 +312,7 @@ export default function ExamSummary({ exam, attempt, onRetry }: { exam: ExamShee
         </div>
       </div>
 
+      {sharing && <ShareResultSheet exam={exam} attempt={attempt} onClose={() => setSharing(false)} />}
       {explain && <ExplainSheet question={explain.task.question} chosen={explain.chosen} onClose={() => setExplain(null)} />}
     </div>
   );

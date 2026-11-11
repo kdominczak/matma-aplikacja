@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import ChoiceAnswer from "@/components/exam/ChoiceAnswer";
 import ExamAssessment from "@/components/exam/ExamAssessment";
@@ -22,9 +22,11 @@ import CkeNotice from "@/components/legal/CkeNotice";
 import { formulaGroup, topicsOfLevel } from "@/data/topics";
 import { clearSession, finishExam, formatDuration, isAnswered, loadSession, needsAssessment, saveAttempt, saveSession, scoreExam, sessionElapsedMs, taskFigure, taskNumber, taskPrompt } from "@/lib/exam";
 import { readIntervals } from "@/lib/calc";
+import { parseChallenge, shareText } from "@/lib/challenge";
 import { hapticTap } from "@/lib/haptics";
 import { displayedOptions } from "@/lib/options";
 import { saveExamResult } from "@/lib/progress";
+import { share } from "@/lib/share";
 import { useScratchNotes } from "@/lib/scratch-notes";
 import { soundSelect } from "@/lib/sounds";
 import type { ExamAttempt, ExamSession, ExamSheet, ExamTask, ExamTaskResult } from "@/types/exam";
@@ -42,7 +44,13 @@ type Phase =
   | { name: "intro" }
   | { name: "running"; session: ExamSession }
   | { name: "checking"; session: ExamSession; results: ExamTaskResult[] }
-  | { name: "done"; attempt: ExamAttempt };
+  | { name: "done"; attempt: ExamAttempt; challenge?: number };
+
+/** Wynik znajomego do pobicia z adresu (`?wyzwanie=62`) – czytany w przeglądarce, bo statyczny eksport nie zna parametrów. */
+const neverChanges = () => () => {};
+function useChallenge(): number | null {
+  return parseChallenge(useSyncExternalStore(neverChanges, () => window.location.search, () => ""));
+}
 
 /** Czy po „Zakończ” jest co oceniać krokami (zadania otwarte bez poprawnego wyniku końcowego). */
 function hasPendingAssessment(exam: ExamSheet, results: ExamTaskResult[]): boolean {
@@ -67,6 +75,7 @@ async function completeAttempt(exam: ExamSheet, session: ExamSession, results: E
 export default function ExamRunner({ examId }: { examId: string }) {
   const exam = getExam(examId);
   const [phase, setPhase] = useState<Phase>({ name: "loading" });
+  const challenge = useChallenge();
 
   useEffect(() => {
     let active = true;
@@ -94,8 +103,9 @@ export default function ExamRunner({ examId }: { examId: string }) {
     return (
       <ExamIntro
         exam={exam}
+        challenge={challenge}
         onStart={() => {
-          const session: ExamSession = { examId, startedAt: Date.now(), current: 0, answers: {}, flagged: [] };
+          const session: ExamSession = { examId, startedAt: Date.now(), current: 0, answers: {}, flagged: [], ...(challenge !== null ? { challenge } : {}) };
           void saveSession(session);
           setPhase({ name: "running", session });
         }}
@@ -103,14 +113,16 @@ export default function ExamRunner({ examId }: { examId: string }) {
     );
   }
   if (phase.name === "done") {
-    return <ExamSummary exam={exam} attempt={phase.attempt} onRetry={() => setPhase({ name: "intro" })} />;
+    return <ExamSummary exam={exam} attempt={phase.attempt} challenge={phase.challenge} onRetry={() => setPhase({ name: "intro" })} />;
   }
   if (phase.name === "checking") {
     return (
       <ExamAssessment
         exam={exam}
         results={phase.results}
-        onDone={(results) => void completeAttempt(exam, phase.session, results).then((attempt) => setPhase({ name: "done", attempt }))}
+        onDone={(results) =>
+          void completeAttempt(exam, phase.session, results).then((attempt) => setPhase({ name: "done", attempt, challenge: phase.session.challenge }))
+        }
       />
     );
   }
@@ -120,13 +132,13 @@ export default function ExamRunner({ examId }: { examId: string }) {
       initial={phase.session}
       onFinished={(session, results) => {
         if (hasPendingAssessment(exam, results)) setPhase({ name: "checking", session, results });
-        else void completeAttempt(exam, session, results).then((attempt) => setPhase({ name: "done", attempt }));
+        else void completeAttempt(exam, session, results).then((attempt) => setPhase({ name: "done", attempt, challenge: session.challenge }));
       }}
     />
   );
 }
 
-function ExamIntro({ exam, onStart }: { exam: ExamSheet; onStart: () => void }) {
+function ExamIntro({ exam, challenge, onStart }: { exam: ExamSheet; challenge: number | null; onStart: () => void }) {
   const closed = exam.tasks.filter((t) => t.kind === "closed").length;
   return (
     <div className="flex min-h-dvh items-center justify-center bg-surface px-4 py-[max(1.5rem,env(safe-area-inset-top))]">
@@ -144,6 +156,21 @@ function ExamIntro({ exam, onStart }: { exam: ExamSheet; onStart: () => void }) 
           <Icon name="file" className="mt-px h-3.5 w-3.5 shrink-0" />
           {examSource(exam)}
         </p>
+
+        {challenge !== null && (
+          // arkusz otwarty z linku od znajomego: wynik do pobicia (deklaracja znajomego – nigdzie się nie zapisuje)
+          <div className="mt-5 flex items-start gap-3 rounded-2xl border border-brand/40 bg-brand-soft p-4" role="note">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-on-brand">
+              <Icon name="target" className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-extrabold text-ink">Wyzwanie od znajomego</p>
+              <p className="text-sm text-body">
+                Wynik do pobicia: <strong className="font-extrabold text-ink">{challenge}%</strong>. Ten sam arkusz, te same zadania, ten sam czas.
+              </p>
+            </div>
+          </div>
+        )}
 
         <dl className="mt-6 grid grid-cols-3 gap-2 text-center">
           {[
@@ -174,7 +201,7 @@ function ExamIntro({ exam, onStart }: { exam: ExamSheet; onStart: () => void }) 
           </li>
         </ul>
 
-        {exam.kind === "losowy" && exam.code && <ShareCode code={exam.code} />}
+        {exam.kind === "losowy" && exam.code && <ShareCode exam={exam} code={exam.code} />}
         {exam.relaxations && exam.relaxations.length > 0 && <Relaxations exam={exam} />}
 
         <button
@@ -635,24 +662,16 @@ function ExamTimer({ elapsed, durationMin, onTimeUp }: { elapsed: () => number; 
   );
 }
 
-/** Kod arkusza losowego – znajomy z tym kodem dostanie dokładnie ten sam arkusz. */
-function ShareCode({ code }: { code: string }) {
+/** Kod arkusza losowego – znajomy z tym kodem (albo z linku w wiadomości) dostanie dokładnie ten sam arkusz. */
+function ShareCode({ exam, code }: { exam: ExamSheet; code: string }) {
   const [copied, setCopied] = useState(false);
-  const text = `Rozwiąż ze mną arkusz maturalny w aplikacji Matma – kod: ${code.toUpperCase()}`;
 
-  async function share() {
+  async function shareCode() {
     hapticTap();
-    try {
-      if (navigator.share) {
-        await navigator.share({ text });
-        return;
-      }
-      await navigator.clipboard.writeText(code.toUpperCase());
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // anulowane udostępnianie albo brak schowka – kod i tak jest widoczny
-    }
+    // w aplikacji systemowe okno udostępniania, w przeglądarce Web Share; gdzie ich nie ma – tekst trafia do schowka
+    if ((await share({ text: shareText(exam), title: "Udostępnij arkusz" })) !== "copied") return;
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   }
 
   return (
@@ -661,7 +680,7 @@ function ShareCode({ code }: { code: string }) {
         <p className="text-xs font-bold uppercase tracking-wide text-muted">Kod arkusza</p>
         <p className="font-mono text-xl font-extrabold tracking-widest text-ink select-all">{code.toUpperCase()}</p>
       </div>
-      <button onClick={() => void share()} className="min-h-11 shrink-0 rounded-xl px-3 text-sm font-bold text-brand">
+      <button onClick={() => void shareCode()} className="min-h-11 shrink-0 rounded-xl px-3 text-sm font-bold text-brand">
         {copied ? "Skopiowano" : "Udostępnij"}
       </button>
     </div>
