@@ -1,6 +1,7 @@
 // Sprawdzenie zmiennych przed buildem wersji internetowej (Cloudflare Pages: polecenie budowania `npm run build:web`).
 // Zmienne NEXT_PUBLIC_* trafiają do kodu przy buildzie – brak albo literówka wychodzi dopiero u ucznia, dlatego build
 // strony bez nich się nie zaczyna. Wczytuje .env* tak jak Next.js (@next/env), więc lokalnie działa też .env.production.local.
+import { readFileSync } from "node:fs";
 import nextEnv from "@next/env";
 
 nextEnv.loadEnvConfig(process.cwd(), false);
@@ -37,6 +38,14 @@ if (process.env.NEXT_PUBLIC_SUPABASE_URL && !/^https:\/\/[a-z0-9]+\.supabase\.co
 if (process.env.NEXT_PUBLIC_REVENUECAT_ANDROID_KEY) warnings.push("NEXT_PUBLIC_REVENUECAT_ANDROID_KEY jest ustawiony – na stronie i tak nie działa (zakupy tylko w aplikacji na Androida); można go usunąć z ustawień strony.");
 if (!process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID) warnings.push("Brak NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID – na stronie nie będzie logowania przez Google (zostaje e-mail).");
 if (process.env.GROQ_API_KEY) warnings.push("GROQ_API_KEY jest w zmiennych buildu – nie jest tu potrzebny (klucz Groq jest tylko w sekretach Supabase). Usuń go z ustawień strony.");
+
+const webPayments = process.env.NEXT_PUBLIC_WEB_PAYMENTS ?? "";
+if (webPayments && webPayments !== "stripe") errors.push(`NEXT_PUBLIC_WEB_PAYMENTS „${webPayments}” – dozwolona wartość to „stripe” (albo brak zmiennej = bez sprzedaży na stronie).`);
+if (webPayments === "stripe") {
+  // sprzedaż na stronie wymaga sprzedawcy w regulaminie (dane z src/data/legal.ts) – bez niego umowa nie wskazuje, z kim ją zawierasz
+  const legal = readFileSync("src/data/legal.ts", "utf8");
+  if (/\bseller:\s*""/.test(legal)) errors.push("NEXT_PUBLIC_WEB_PAYMENTS=stripe, ale w src/data/legal.ts brak sprzedawcy (`seller`) – uzupełnij go przed włączeniem płatności (docs/platnosci-stripe.md).");
+}
 
 for (const warning of warnings) console.warn(`⚠ ${warning}`);
 if (errors.length) {

@@ -128,6 +128,11 @@ export function usePremium(): PremiumState {
   return useSyncExternalStore(subscribe, () => state, () => INITIAL);
 }
 
+/** Bieżący stan poza Reactem (np. czekanie na Premium po płatności na stronie). */
+export function premiumSnapshot(): PremiumState {
+  return state;
+}
+
 /** Czy Premium jest aktywne w tej chwili (data z serwera). */
 export function isPremium(s: PremiumState, now = Date.now()): boolean {
   return Boolean(s.premiumUntil && s.premiumUntil.getTime() > now);

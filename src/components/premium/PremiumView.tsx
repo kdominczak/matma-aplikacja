@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { Page, PageHeader } from "@/components/layout/AppShell";
 import CkeNotice from "@/components/legal/CkeNotice";
@@ -12,9 +12,18 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { useAccount } from "@/lib/account";
 import { trackFunnel } from "@/lib/funnel";
 import { hapticSuccess, hapticTap } from "@/lib/haptics";
-import { AI_FREE_DAILY_LIMIT, AI_PREMIUM_DAILY_LIMIT, formatPremiumUntil, GRADING_DAILY_LIMIT, isPremium, usePremium } from "@/lib/premium";
+import {
+  AI_FREE_DAILY_LIMIT,
+  AI_PREMIUM_DAILY_LIMIT,
+  formatPremiumUntil,
+  GRADING_DAILY_LIMIT,
+  isPremium,
+  premiumSnapshot,
+  usePremium,
+} from "@/lib/premium";
 import {
   buyPlan,
+  formatSeasonEnd,
   manageSubscription,
   PLAN_INFO,
   reloadOffers,
@@ -23,6 +32,20 @@ import {
   type Offer,
   type PlanId,
 } from "@/lib/purchases";
+import {
+  checkoutErrorMessage,
+  checkoutReturn,
+  createCheckout,
+  formatPln,
+  rememberCheckout,
+  takeCheckoutBefore,
+  waitForWebPremium,
+  WEB_PLAN_IDS,
+  WEB_PLANS,
+  webCheckoutEnabled,
+  type WebPlanId,
+} from "@/lib/web-checkout";
+import { seasonEnd } from "../../../supabase/functions/_shared/purchase";
 
 // Tylko to, co działa dziś.
 const BENEFITS: { icon: IconName; title: string; text: string }[] = [
@@ -42,6 +65,8 @@ export default function PremiumView() {
   const active = isPremium(premium);
 
   useEffect(() => void trackFunnel("premium_view"), []);
+  // płatność na stronie tylko w przeglądarce (w aplikacji na Androida – Google Play); przy renderze statycznym: false
+  const web = useSyncExternalStore(neverChanges, webCheckoutEnabled, () => false);
 
   return (
     <Page width="reading">
@@ -79,7 +104,7 @@ export default function PremiumView() {
         </ul>
       </section>
 
-      <BuySection />
+      {web ? <WebBuySection /> : <BuySection />}
 
       <ReferralCard />
 
@@ -97,6 +122,8 @@ export default function PremiumView() {
     </Page>
   );
 }
+
+const neverChanges = () => () => {};
 
 function BuySection() {
   const store = usePurchases();
@@ -226,6 +253,155 @@ function BuySection() {
           )}
         </div>
       )}
+    </section>
+  );
+}
+
+/** Opis planów na stronie (płatności jednorazowe przez Stripe – nic się samo nie odnawia). */
+const WEB_PLAN_INFO: Record<WebPlanId, { title: string; note: (now: Date) => string }> = {
+  pass: { title: "Pakiet maturalny", note: (now) => `jednorazowo, ważny do ${formatSeasonEnd(now)}` },
+  days30: { title: "Premium na 30 dni", note: () => "jednorazowo, bez odnawiania; dolicza się do aktywnego Premium" },
+};
+
+/**
+ * Zakup na stronie internetowej: konto z e-mailem → zgoda → strona płatności Stripe (BLIK, Przelewy24, karta) → powrót
+ * na /premium/?platnosc=ok, gdzie czekamy, aż serwer (po webhooku) pokaże Premium. docs/platnosci-stripe.md
+ */
+function WebBuySection() {
+  const account = useAccount();
+  const premium = usePremium();
+  const hasEmail = account.status === "email";
+  // pakiet do matury nic nie da, jeśli Premium i tak trwa do końca sezonu
+  const passCovered = Boolean(premium.premiumUntil && premium.premiumUntil.getTime() >= seasonEnd(new Date()).getTime());
+  const plans = WEB_PLAN_IDS.filter((id) => !(id === "pass" && passCovered));
+  const [choice, setChoice] = useState<WebPlanId>("pass");
+  const plan = plans.includes(choice) ? choice : plans[0];
+  const [consent, setConsent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  // wynik powrotu ze Stripe – nad planami, żeby uczeń zobaczył go od razu
+  const [returned, setReturned] = useState<{ tone: "ok" | "error" | "wait"; text: string } | null>(null);
+
+  // powrót ze strony płatności
+  useEffect(() => {
+    const result = checkoutReturn(window.location.search);
+    if (!result) return;
+    window.history.replaceState(window.history.state, "", window.location.pathname);
+    let cancelled = false;
+    void (async () => {
+      document.getElementById("plans-title")?.scrollIntoView({ block: "start" });
+      if (result === "cancelled") {
+        setReturned({ tone: "error", text: "Płatność przerwana – nic nie zostało pobrane. Możesz spróbować ponownie." });
+        return;
+      }
+      setReturned({ tone: "wait", text: "Sprawdzam płatność…" });
+      const confirmed = await waitForWebPremium(() => premiumSnapshot().premiumUntil, takeCheckoutBefore());
+      if (cancelled) return;
+      if (confirmed) hapticSuccess();
+      setReturned(
+        confirmed
+          ? { tone: "ok", text: "Dziękujemy! Premium jest aktywne. Potwierdzenie płatności przyjdzie na Twój e-mail." }
+          : {
+              tone: "wait",
+              text: "Płatność przyjęta – czekamy na potwierdzenie z banku. Premium włączy się samo w ciągu kilku minut (odśwież stronę). Jeśli nie – napisz do nas.",
+            },
+      );
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function pay() {
+    hapticTap();
+    void trackFunnel("buy_start");
+    setBusy(true);
+    setError(null);
+    const result = await createCheckout(plan, consent);
+    if ("url" in result) {
+      rememberCheckout(premium.premiumUntil);
+      window.location.assign(result.url);
+      return; // przycisk zostaje zajęty do przejścia na stronę płatności
+    }
+    setBusy(false);
+    setError(checkoutErrorMessage(result.error));
+  }
+
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="plans-title">
+      <h2 id="plans-title" className="text-xl font-extrabold text-ink">
+        Kup Premium
+      </h2>
+
+      {returned && (
+        <p
+          role={returned.tone === "error" ? "alert" : "status"}
+          className={`card p-4 text-sm font-semibold ${returned.tone === "error" ? "text-bad" : returned.tone === "ok" ? "text-good" : "text-body"}`}
+        >
+          {returned.text}
+        </p>
+      )}
+
+      {passCovered && premium.premiumUntil && (
+        <p className="card p-4 text-sm text-body">
+          Premium masz do {formatPremiumUntil(premium.premiumUntil)} – do matury nic nie musisz dokupować. Możesz je przedłużyć o 30 dni.
+        </p>
+      )}
+
+      <div role="radiogroup" aria-label="Wybierz plan" className="grid gap-3 sm:grid-cols-2">
+        {plans.map((id) => (
+          <button
+            key={id}
+            role="radio"
+            aria-checked={plan === id}
+            onClick={() => setChoice(id)}
+            className={`card flex flex-col gap-1 p-5 text-left transition-colors ${plan === id ? "border-brand ring-2 ring-brand/30" : "hover:border-brand/60 dark:hover:border-brand/40"}`}
+          >
+            {id === "pass" && <span className="text-xs font-extrabold uppercase tracking-widest text-brand">Najlepszy wybór</span>}
+            <span className="font-extrabold text-ink">{WEB_PLAN_INFO[id].title}</span>
+            <span className="text-3xl font-extrabold tracking-tight text-ink tabular-nums">{formatPln(WEB_PLANS[id].amount)}</span>
+            <span className="text-sm text-muted">{WEB_PLAN_INFO[id].note(new Date())}</span>
+          </button>
+        ))}
+      </div>
+
+      {!hasEmail && account.status !== "loading" && (
+        <EmailGate>
+          <h3 className="flex items-center gap-2 font-extrabold text-ink">
+            <Icon name="lock" className="h-5 w-5 text-brand" />
+            Najpierw konto z e-mailem
+          </h3>
+          <div className="mt-2">
+            <AccountCard
+              embedded
+              intro="Premium przypiszemy do Twojego e-maila – zalogujesz się nim na każdym urządzeniu i nic nie przepadnie. Wpisz adres, wyślemy 6-cyfrowy kod."
+            />
+          </div>
+        </EmailGate>
+      )}
+
+      {hasEmail && <PurchaseConsent checked={consent} onChange={setConsent} />}
+
+      {hasEmail && (
+        <button
+          onClick={() => void pay()}
+          disabled={busy || !consent}
+          className="btn-shine min-h-12 rounded-2xl bg-cta font-bold text-on-cta active:bg-cta-dark disabled:bg-subtle disabled:text-faint"
+        >
+          {busy ? "Otwieram płatność…" : `Zapłać ${formatPln(WEB_PLANS[plan].amount)}`}
+        </button>
+      )}
+
+      {error && (
+        <p role="alert" className="text-center text-sm font-semibold text-bad">
+          {error}
+        </p>
+      )}
+
+      <p className="text-center text-xs text-muted">
+        BLIK, Przelewy24 albo karta – płatność obsługuje Stripe; nie widzimy danych karty ani konta bankowego. Płacisz jednorazowo, nic się samo nie
+        odnawia. Podana cena jest ceną końcową.
+      </p>
     </section>
   );
 }
