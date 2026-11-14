@@ -8,7 +8,8 @@ import { formatDay } from "@/lib/stats";
 export const metadata = { title: `Regulamin – ${LEGAL.appName}` };
 
 // Regulamin świadczenia usług drogą elektroniczną (art. 8 u.ś.u.d.e.) i sprzedaży Premium (ustawa o prawach konsumenta).
-// Projekt do przejrzenia przez prawnika przed publikacją w sklepie. Limity i tekst zgody pochodzą z tych samych stałych,
+// Projekt do przejrzenia przez prawnika przed publikacją w sklepie; sprzedaż na stronie (Stripe, działalność nierejestrowana) – § 1 ust. 3,
+// § 7 ust. 2–5, opis w docs/platnosci-stripe.md. Limity i tekst zgody pochodzą z tych samych stałych,
 // których używa aplikacja (src/lib/limits.ts, src/data/legal.ts) – nie przepisuj liczb ręcznie.
 // Zmiana treści = nowa data `LEGAL.termsUpdatedAt` i informacja w aplikacji co najmniej 14 dni wcześniej (§ 13).
 
@@ -23,8 +24,8 @@ export default function TermsPage() {
           <ul>
             <li>{app} to aplikacja do samodzielnej nauki matematyki przed maturą. Lekcje, zadania i arkusze są za darmo.</li>
             <li>
-              Premium (płatne przez Google Play) podnosi limit korepetytora AI i odblokowuje ocenę rozwiązań ze zdjęcia. Subskrypcję anulujesz w Google
-              Play w każdej chwili.
+              Premium podnosi limit korepetytora AI i odblokowuje ocenę rozwiązań ze zdjęcia. W aplikacji na Androida płacisz przez Google Play
+              (subskrypcję anulujesz tam w każdej chwili), na stronie internetowej – jednorazowo BLIK-iem, Przelewy24 albo kartą, bez odnawiania.
             </li>
             <li>Premium zaczyna działać od razu po zakupie – dlatego, za Twoją zgodą, nie przysługuje prawo odstąpienia od umowy (§ 8).</li>
             <li>AI może się pomylić, a szacowany wynik to prognoza, nie obietnica. {CKE_DISCLAIMER}</li>
@@ -40,6 +41,11 @@ export default function TermsPage() {
             <li>
               Usługodawcą jest: {LEGAL.controller || <Missing what="imiona i nazwiska lub firma" />}, adres do korespondencji:{" "}
               {LEGAL.address || <Missing what="adres do korespondencji" />}, e-mail: <ContactEmail email={LEGAL.contactEmail} />.
+            </li>
+            <li>
+              Sprzedawcą Premium kupowanego na stronie internetowej (§ 7 ust. 2) jest {LEGAL.seller || <Missing what="imię i nazwisko sprzedawcy" />}
+              – osoba fizyczna prowadząca działalność nierejestrowaną (art. 5 ustawy – Prawo przedsiębiorców), adres i e-mail jak wyżej. Przy zakupie
+              w aplikacji na Androida sprzedawcą jest Google (Google Play).
             </li>
             <li>
               Regulamin jest dostępny bezpłatnie w Aplikacji (Ustawienia → Regulamin i na ekranie Premium) w formie, którą można zapisać i wydrukować.
@@ -130,19 +136,30 @@ export default function TermsPage() {
         <Section title="§ 7. Premium – pakiety i płatność">
           <ol>
             <li>
-              Dostępne są: <strong className="text-ink">Pakiet maturalny</strong> – płatny jednorazowo, ważny do 31 maja (zakup od czerwca do grudnia – do
-              31 maja następnego roku, zakup od stycznia do maja – do 31 maja tego roku; dokładna data jest podana przed zakupem) oraz{" "}
-              <strong className="text-ink">Premium miesięcznie</strong> – subskrypcja odnawiana automatycznie co miesiąc, dopóki jej nie anulujesz.
+              W aplikacji na Androida dostępne są: <strong className="text-ink">Pakiet maturalny</strong> – płatny jednorazowo, ważny do 31 maja (zakup od
+              czerwca do grudnia – do 31 maja następnego roku, zakup od stycznia do maja – do 31 maja tego roku; dokładna data jest podana przed zakupem)
+              oraz <strong className="text-ink">Premium miesięcznie</strong> – subskrypcja odnawiana automatycznie co miesiąc, dopóki jej nie anulujesz.
             </li>
             <li>
-              Ceny (z podatkiem VAT) są podane w Aplikacji przed zakupem. Płatność przyjmuje Google Play – stosuje się do niej także regulamin Google Play.
-              Nie otrzymujemy danych Twojej karty.
+              Na stronie internetowej dostępne są: <strong className="text-ink">Pakiet maturalny</strong> – płatny jednorazowo, ważny do 31 maja na tych
+              samych zasadach, oraz <strong className="text-ink">Premium na 30 dni</strong> – płatne jednorazowo, bez odnawiania; 30 dni liczy się od końca
+              aktywnego Premium, a gdy go nie ma – od zakupu. Płatności na stronie nic się samo nie odnawia.
+            </li>
+            <li>
+              Ceny są podane przed zakupem. W aplikacji płatność przyjmuje Google Play (ceny z podatkiem VAT) – stosuje się do niej także regulamin Google
+              Play. Na stronie płatność (BLIK, Przelewy24, karta) obsługuje Stripe Payments Europe, Ltd. (Irlandia); ceny są cenami końcowymi –{" "}
+              {LEGAL.sellerVatNote.charAt(0).toLowerCase() + LEGAL.sellerVatNote.slice(1)} Nie otrzymujemy danych Twojej karty ani konta bankowego.
+            </li>
+            <li>
+              Umowa zostaje zawarta z chwilą opłacenia zamówienia. Premium zaczyna działać, gdy operator płatności potwierdzi płatność – zwykle w kilka
+              sekund, przy niektórych przelewach do kilku godzin. Potwierdzenie zakupu (z treścią zgody z ust. 6) dostajesz e-mailem; na prośbę wysłaną
+              na <ContactEmail email={LEGAL.contactEmail} subject={`${app} – rachunek`} /> wystawimy rachunek.
             </li>
             <li>
               Zakup wymaga Konta z e-mailem. Premium jest przypisane do Konta i działa po zalogowaniu na innym urządzeniu; zakup przywrócisz przyciskiem
               „Przywróć zakupy”.
             </li>
-            <li>Przed zakupem zaznaczasz zgodę: „{PURCHASE_CONSENT_TEXT}” oraz akceptujesz Regulamin.</li>
+            <li>Przed zakupem (w aplikacji i na stronie) zaznaczasz zgodę: „{PURCHASE_CONSENT_TEXT}” oraz akceptujesz Regulamin.</li>
             <li>
               Subskrypcję anulujesz w Google Play (Płatności i subskrypcje) w każdej chwili – Premium działa do końca opłaconego okresu. Usunięcie Konta
               lub Aplikacji nie anuluje subskrypcji w Google Play.
@@ -168,15 +185,16 @@ export default function TermsPage() {
             <li>
               Prawo odstąpienia nie przysługuje, jeśli dostarczanie treści cyfrowych rozpoczęło się za Twoją wyraźną i uprzednią zgodą, po
               poinformowaniu Cię o utracie tego prawa (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta). Zgodę wyrażasz, zaznaczając pole przed
-              zakupem (§ 7 ust. 4). Bez tej zgody zakup nie jest możliwy.
+              zakupem (§ 7 ust. 6). Bez tej zgody zakup nie jest możliwy.
             </li>
             <li>
-              Potwierdzenie zakupu wysyła Google Play na adres e-mail Twojego konta Google. Na prośbę przesłaną na{" "}
+              Potwierdzenie zakupu w aplikacji wysyła Google Play na adres e-mail Twojego konta Google, a zakupu na stronie – operator płatności Stripe na
+              e-mail Konta (z treścią zgody). Na prośbę przesłaną na{" "}
               <ContactEmail email={LEGAL.contactEmail} subject={`${app} – potwierdzenie zakupu`} /> prześlemy także potwierdzenie treści zgody.
             </li>
             <li>
               Jeśli prawo odstąpienia Ci przysługuje, wystarczy wysłać na ten adres oświadczenie, np.: „Odstępuję od umowy zakupu Premium w aplikacji{" "}
-              {app} zawartej dnia … (e-mail Konta: …)”. Pieniądze zwrócimy w ciągu 14 dni tą samą drogą, którą przyszła płatność (przez Google Play).
+              {app} zawartej dnia … (e-mail Konta: …)”. Pieniądze zwrócimy w ciągu 14 dni tą samą drogą, którą przyszła płatność (przez Google Play albo przez Stripe na stronie).
             </li>
             <li>Niezależnie od tego Google Play może zwrócić płatność według własnych zasad zwrotów.</li>
           </ol>
@@ -192,7 +210,10 @@ export default function TermsPage() {
               Odpowiemy w ciągu {LEGAL.complaintDays} dni. Konsumentowi przysługują uprawnienia z ustawy o prawach konsumenta (rozdział 5b): doprowadzenie
               usługi do zgodności z umową, obniżenie ceny albo odstąpienie od umowy.
             </li>
-            <li>Sprawy samej płatności (np. podwójne obciążenie) rozpatruje Google Play.</li>
+            <li>
+              Sprawy samej płatności (np. podwójne obciążenie) przy zakupie w aplikacji rozpatruje Google Play, a przy zakupie na stronie – my (napisz na
+              adres wyżej); nienależną płatność zwrócimy tą samą metodą.
+            </li>
           </ol>
         </Section>
 
@@ -232,7 +253,8 @@ export default function TermsPage() {
               <Link href="/usun-konto" className="font-bold text-brand underline">
                 mailowo
               </Link>
-              ) lub odinstalować Aplikację. Usunięcie Konta kasuje też okres Premium – anuluj wcześniej subskrypcję w Google Play.
+              ) lub odinstalować Aplikację. Usunięcie Konta kasuje też okres Premium – anuluj wcześniej subskrypcję w Google Play. Dane o płatnościach na
+              stronie (kwota, data, identyfikator płatności) przechowujemy dalej bez powiązania z Kontem, tak długo, jak wymagają tego przepisy podatkowe.
             </li>
             <li>
               Możemy rozwiązać umowę (zablokować Konto) przy poważnym lub powtarzającym się naruszeniu § 5 – z 14-dniowym wypowiedzeniem, a natychmiast

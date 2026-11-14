@@ -63,7 +63,9 @@ export default function PrivacyPage() {
           <p>
             <strong className="text-ink">Zakup Premium (jeśli kupisz):</strong> zakup wymaga konta z e-mailem, żeby Premium nie przepadło po zmianie
             telefonu. Zapisujemy rodzaj pakietu, datę końca Premium i historię zdarzeń zakupu (zakup, odnowienie, zwrot). Danych karty ani płatności
-            nie dostajemy – płatność obsługuje Google Play.
+            nie dostajemy – w aplikacji płatność obsługuje Google Play, na stronie internetowej Stripe. Przy zakupie na stronie zapisujemy też kwotę,
+            datę płatności, jej identyfikator w Stripe i chwilę zaznaczenia zgody na natychmiastowy dostęp. Podstawą jest umowa (art. 6 ust. 1 lit. b
+            RODO), a przechowywanie danych o płatności po jej wykonaniu – obowiązek z przepisów podatkowych (art. 6 ust. 1 lit. c RODO).
           </p>
           <p>
             <strong className="text-ink">Dawny ranking:</strong> aplikacja nie ma już rankingu. Jeśli Twoje konto było w nim wcześniej, nick, zdjęcie
@@ -100,7 +102,14 @@ export default function PrivacyPage() {
               (postęp, rozmowy z korepetytorem) nie przechodzą przez Cloudflare – są na Twoim urządzeniu albo w Supabase.
             </li>
             <li>
-              <strong className="text-ink">Google Play</strong> – przyjmuje płatność za Premium (według własnej polityki prywatności Google).
+              <strong className="text-ink">Google Play</strong> – przyjmuje płatność za Premium w aplikacji na Androida (według własnej polityki
+              prywatności Google).
+            </li>
+            <li>
+              <strong className="text-ink">Stripe (Stripe Payments Europe, Ltd., Irlandia)</strong> – przyjmuje płatność za Premium na stronie internetowej
+              (BLIK, Przelewy24, karta). Przekazujemy mu identyfikator Twojego konta i e-mail (na potwierdzenie płatności); dane karty, konta bankowego
+              i płatnika podajesz bezpośrednio Stripe, który przetwarza je jako odrębny administrator – także w celu zapobiegania oszustwom i spełnienia
+              obowiązków prawnych (polityka prywatności Stripe: stripe.com/pl/privacy). Stripe może przekazywać dane do Stripe, Inc. w USA.
             </li>
             <li>
               <strong className="text-ink">Google (logowanie, jeśli wybierzesz „Kontynuuj z Google”)</strong> – potwierdza Twoją tożsamość i przekazuje
@@ -115,7 +124,7 @@ export default function PrivacyPage() {
 
         <Section title="Przekazywanie danych poza Europejski Obszar Gospodarczy">
           <p>
-            Groq, RevenueCat i Cloudflare to firmy z USA, więc dane opisane wyżej mogą trafić poza EOG. Podstawa przekazania:{" "}
+            Groq, RevenueCat i Cloudflare to firmy z USA (Stripe – z grupy z siedzibą w USA), więc dane opisane wyżej mogą trafić poza EOG. Podstawa przekazania:{" "}
             {LEGAL.transferBasis || <Missing what="podstawa przekazania danych do USA (art. 44–46 RODO)" />}. Kopię zabezpieczeń możesz otrzymać,
             pisząc na <ContactEmail email={LEGAL.contactEmail} />.
           </p>
@@ -129,6 +138,11 @@ export default function PrivacyPage() {
           <p>
             Usunięcie konta kasuje też okres Premium i historię zakupów u nas, ale nie anuluje subskrypcji w Google Play – anuluj ją w Google Play
             (Płatności i subskrypcje), żeby nie została pobrana kolejna opłata.
+          </p>
+          <p>
+            Wyjątek: dane o płatnościach na stronie (kwota, data, identyfikator płatności w Stripe, rodzaj pakietu) przechowujemy po usunięciu konta –
+            już bez powiązania z kontem i bez e-maila – przez 5 lat od końca roku, w którym minął termin zapłaty podatku (ordynacja podatkowa). To
+            dowód sprzedaży do rozliczenia podatku.
           </p>
         </Section>
 

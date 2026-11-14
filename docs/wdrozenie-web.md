@@ -24,6 +24,7 @@ Workers & Pages → Create → Pages → **Connect to Git** → to repozytorium.
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://nnpgwnxfqsjsdgtitobe.supabase.co` | projekt testowy `https://hewatagpzhxhuoaqckih.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | klucz anon produkcji | klucz anon projektu testowego |
 | `NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID` | klient OAuth „Web” (bez niego – tylko e-mail) | jak w Production |
+| `NEXT_PUBLIC_WEB_PAYMENTS` | `stripe`, gdy sprzedaż na stronie jest gotowa (`docs/platnosci-stripe.md`); bez niej – „wkrótce” i kody | jak w Production (podgląd płaci w trybie testowym projektu testowego) |
 
 Nie dodawaj: `GROQ_API_KEY` (klucz Groq jest tylko w sekretach Supabase) ani `NEXT_PUBLIC_REVENUECAT_ANDROID_KEY` (na stronie zakupy nie działają). Zmienne `NEXT_PUBLIC_*` wchodzą do kodu przy buildzie – po zmianie: Deployments → Retry deployment.
 
@@ -67,7 +68,7 @@ npx supabase functions deploy ai                                        # produk
 
 ## 8. Ograniczenia wersji internetowej (11.11.2026)
 
-- **Zakup Premium** działa tylko w aplikacji na Androida (Google Play + RevenueCat). Na stronie ekran Premium mówi, że zakup przez stronę będzie wkrótce, a do tego czasu Premium odblokowuje kod polecenia albo podarunkowy (partie: `supabase/admin/kody.sql` – np. przedsprzedaż). Płatności webowe (Stripe: karta, BLIK, Przelewy24) – `docs/blueprint-styczen.md` 1.4, dopiero po prawniku i księgowej.
+- **Zakup Premium na stronie** (14.11.2026): Stripe Checkout – BLIK, Przelewy24, karta, płatności jednorazowe; sprzedawca – osoba z działalnością nierejestrowaną. Kod gotowy, włączenie: `docs/platnosci-stripe.md` (konto Stripe, sekrety, webhook, `NEXT_PUBLIC_WEB_PAYMENTS=stripe`, sprzedawca w `LEGAL.seller`). Do tego czasu ekran Premium mówi „wkrótce” i kieruje do kodów (`supabase/admin/kody.sql`).
 - **Przypomnienia** (powiadomienia lokalne) działają tylko w aplikacji.
 - **Dane bez konta** leżą w pamięci przeglądarki – wyczyszczenie danych strony je kasuje; ekran ustawień zachęca do konta (kopia w chmurze).
 - **Udostępnianie karty wyniku**: w przeglądarkach telefonów systemowe okno (Web Share z obrazem), na komputerze link do schowka i „Zapisz obraz”.

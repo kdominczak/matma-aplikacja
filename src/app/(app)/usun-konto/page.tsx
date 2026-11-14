@@ -71,6 +71,10 @@ export default function DeleteAccountPage() {
             Nie zatrzymujemy żadnych danych po usunięciu konta. Jedynie automatyczne kopie zapasowe bazy u dostawcy (Supabase, {LEGAL.serverRegion || <Missing what="region" />}
             ) mogą zawierać dane jeszcze przez najwyżej {LEGAL.backupRetentionDays} dni – potem wygasają same.
           </p>
+          <p>
+            Wyjątek: jeśli kupiłeś(-aś) Premium na stronie internetowej, zostaje zapis samej płatności (kwota, data, identyfikator płatności w Stripe)
+            – bez powiązania z kontem i bez e-maila. Wymagają tego przepisy podatkowe (dowód sprzedaży, 5 lat).
+          </p>
         </Section>
 
         <Section title="Usunięcie części danych (bez usuwania konta)">

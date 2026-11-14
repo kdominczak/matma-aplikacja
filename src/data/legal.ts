@@ -9,12 +9,20 @@ export const LEGAL = {
   controller: "Kacper Domińczak i Oskar Piskulak",
   /** Adres do korespondencji administratora (RODO, art. 13). */
   address: "ul. Prosta 12/4, 00-850 Warszawa",
+  /**
+   * Sprzedawca Premium na stronie internetowej (płatności Stripe) – JEDNA osoba fizyczna prowadząca działalność nierejestrowaną
+   * (art. 5 Prawa przedsiębiorców), ta, na którą założone jest konto Stripe: imię i nazwisko. Pusta wartość = brak na stronie
+   * regulaminu, a `npm run build:web` z NEXT_PUBLIC_WEB_PAYMENTS=stripe się nie zacznie. Po rejestracji firmy: firma i NIP.
+   */
+  seller: "",
+  /** Informacja podatkowa przy cenach na stronie (działalność nierejestrowana: zwolnienie z VAT, art. 113 ust. 1 ustawy o VAT). */
+  sellerVatNote: "Sprzedawca korzysta ze zwolnienia z VAT (art. 113 ust. 1 ustawy o VAT) – podana cena jest ceną końcową.",
   /** E-mail do spraw danych osobowych (wnioski o dostęp, usunięcie, sprzeciw). */
   contactEmail: "matma.aplikacja@gmail.com",
   /** Region serwerów Supabase (Project Settings → General: eu-west-1). */
   serverRegion: "Irlandia (UE)",
   /**
-   * Podstawa przekazania danych do USA (Groq, RevenueCat, Cloudflare) – art. 44–46 RODO. Sprawdzone 11.11.2026 w opublikowanych
+   * Podstawa przekazania danych do USA (Groq, RevenueCat, Cloudflare; Stripe przekazuje dane do Stripe, Inc. w USA na tej samej podstawie) – art. 44–46 RODO. Sprawdzone 11.11.2026 w opublikowanych
    * umowach powierzenia (DPA), które są częścią warunków usług: Groq – standardowe klauzule umowne (SCC, decyzja 2021/914, moduł 2/3),
    * RevenueCat – SCC (moduł 2/3), Cloudflare – SCC oraz certyfikacja EU-U.S. Data Privacy Framework. Nowy dostawca spoza EOG albo zmiana
    * DPA = sprawdzić ponownie. Pusta wartość jest widoczna na stronie jako brak.
@@ -26,9 +34,9 @@ export const LEGAL = {
   /** Na odpowiedź na wniosek mailowy RODO daje miesiąc – obiecujemy tyle samo. */
   requestDays: 30,
   /** Data ostatniej zmiany polityki (RRRR-MM-DD). */
-  updatedAt: "2026-11-11",
+  updatedAt: "2026-11-14",
   /** Data ostatniej zmiany regulaminu (RRRR-MM-DD). Zmiana regulaminu = nowa data + informacja w aplikacji z wyprzedzeniem. */
-  termsUpdatedAt: "2026-10-31",
+  termsUpdatedAt: "2026-11-14",
   /** Ile dni mamy na odpowiedź na reklamację (ustawa o prawach konsumenta: 14 dni). */
   complaintDays: 14,
 };

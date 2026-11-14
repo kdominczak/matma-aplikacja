@@ -44,7 +44,9 @@ To nie jest „dopisanie iOS w `purchases.ts`”. W repo nie ma katalogu `ios/`.
 
 **Rekomendacja:** iOS po starcie Androida i strony. Na styczeń nierealny bez Maca i bez ~2 tygodni na przegląd i poprawki.
 
-### 1.4 Płatności webowe (PC) – 🔧 projekt
+### 1.4 Płatności webowe (PC) – ✅ kod (14.11.2026), 🔧 konto Stripe
+
+> **Zrobione inaczej niż w szkicu poniżej:** zamiast kolumny `web_until` – tabela `web_payments` (wiersz na płatność), bo zwrot ma odebrać jedną płatność, a suma przychodu pilnuje limitu działalności nierejestrowanej. Sprzedawca: osoba fizyczna z działalnością nierejestrowaną (decyzja z 14.11.2026, bez prawnika i księgowej). Pakiety: maturalny i 30 dni, oba jednorazowe. Całość, obowiązki podatkowe i uruchomienie: `docs/platnosci-stripe.md`.
 
 **Najpierw polityka sklepów (to jest mina, nie technika):**
 - W aplikacji z Google Play cyfrowe Premium **musi** iść przez Play Billing. Nie wolno w aplikacji na Androida pokazywać przycisku ani linku do tańszej płatności na stronie (anti-steering), chyba że dołączymy do programów płatności alternatywnych/ofert zewnętrznych dla EOG – z ich opłatami i wymogami. **Decyzja: na Androidzie żadnych linków do płatności webowej.**
