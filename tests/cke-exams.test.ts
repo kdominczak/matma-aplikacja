@@ -342,3 +342,20 @@ describe("matura podstawowa maj 2017 (formuła 2015) – klucz wersji I", () => 
     expect(accepts("34", "√209/12")).toBe("correct");
   });
 });
+
+describe("matura podstawowa maj 2016 (formuła 2015) – klucz wersji I", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2016-maj")!;
+
+  it("zadania zamknięte 1–25 i wyniki otwartych", () => {
+    const key = exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("");
+    expect(key).toBe("ADAACCDDADBBAADBCDBCBCDBC");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("26", "8; 4")).toBe("correct");
+    expect(accepts("27", "0 < x < 2")).toBe("correct");
+    expect(accepts("28", "4; 3; -5")).toBe("correct");
+    expect(accepts("31", "10^2,2")).toBe("correct");
+    expect(accepts("32", "78; 76; 26")).toBe("correct");
+    expect(accepts("33", "9√30; 1/√10")).toBe("correct");
+    expect(accepts("34", "1/801")).toBe("correct");
+  });
+});
