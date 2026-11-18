@@ -2,6 +2,7 @@
 // Pokazywane tylko w zakładce „Zadania” (ckeTasksOfTopic) – w trybie arkusza zadania są jak na maturze, bez pomocy.
 // Klucz: id zadania (`cke-<rok>-maj[-r]-<numer>`). Pułapka – tylko przy zadaniach zamkniętych (karta po błędnej odpowiedzi).
 
+import { HELP_2015_MAJ } from "@/data/cke/matura-2015-maj";
 import { HELP_2016_MAJ } from "@/data/cke/matura-2016-maj";
 import { HELP_2017_MAJ } from "@/data/cke/matura-2017-maj";
 import { HELP_2018_MAJ } from "@/data/cke/matura-2018-maj";
@@ -16,6 +17,7 @@ export type CkeHelp = { hints: string[]; trap?: string };
 const h = (hints: string[], trap?: string): CkeHelp => (trap ? { hints, trap } : { hints });
 
 export const CKE_HELP: Record<string, CkeHelp> = {
+  ...HELP_2015_MAJ,
   ...HELP_2016_MAJ,
   ...HELP_2017_MAJ,
   ...HELP_2018_MAJ,
