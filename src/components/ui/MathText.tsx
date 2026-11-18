@@ -8,15 +8,36 @@ type Props = {
 };
 
 const PUNCTUATION = /^[.,;:!?)]+/;
-const isMath = (part: string) => part.startsWith("$") && part.endsWith("$") && part.length > 2;
+const isBlock = (part: string) => part.startsWith("$$") && part.endsWith("$$") && part.length > 4;
+const isMath = (part: string) => !isBlock(part) && part.startsWith("$") && part.endsWith("$") && part.length > 2;
 
-/** Renderuje tekst z wstawkami LaTeX w $...$ (np. "Oblicz $\\sqrt{2}$"). Znak nowej linii łamie wiersz (np. zdania w zadaniach P/F). */
+/** Pogrubienie `**słowo**` (jak w arkuszach CKE: „**malejący**”, „**odwrotnie**”) – poza wzorami. */
+function withBold(text: string, key: number) {
+  const pieces = text.split(/\*\*([^*]+)\*\*/g);
+  if (pieces.length === 1) return <span key={key}>{text}</span>;
+  return (
+    <span key={key}>
+      {pieces.map((piece, i) => (i % 2 === 1 ? <strong key={i} className="font-bold text-ink">{piece}</strong> : piece))}
+    </span>
+  );
+}
+
+/**
+ * Renderuje tekst z wstawkami LaTeX w $...$ (np. "Oblicz $\\sqrt{2}$") i wzorami w osobnym wierszu w $$...$$
+ * (wyśrodkowane, pełny rozmiar – nierówność do rozwiązania, układ równań, tabela z `array`).
+ * Znak nowej linii łamie wiersz (np. zdania w zadaniach P/F).
+ */
 export default function MathText({ text, className, display = false }: Props) {
-  const parts = text.split(/(\$[^$]+\$)/g);
+  const parts = text.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
 
   return (
     <span className={`whitespace-pre-line ${className ?? ""}`}>
       {parts.map((part, i) => {
+        if (isBlock(part)) {
+          const html = katex.renderToString(part.slice(2, -2), { throwOnError: false, displayMode: true });
+          // blok wzoru: własny wiersz, przewijany w poziomie na wąskim ekranie zamiast wychodzić poza kartę
+          return <span key={i} className="my-1 block max-w-full overflow-x-auto overflow-y-hidden" dangerouslySetInnerHTML={{ __html: html }} />;
+        }
         if (isMath(part)) {
           const tex = part.slice(1, -1);
           const html = katex.renderToString(display ? `\\displaystyle ${tex}` : tex, {
@@ -28,12 +49,16 @@ export default function MathText({ text, className, display = false }: Props) {
           return (
             <span key={i}>
               <span dangerouslySetInnerHTML={{ __html: html }} />
-              {glued ? `\u2060${glued}` : null}
+              {glued ? `⁠${glued}` : null}
             </span>
           );
         }
         const glued = isMath(parts[i - 1] ?? "") ? part.match(PUNCTUATION)?.[0] : undefined;
-        return <span key={i}>{glued ? part.slice(glued.length) : part}</span>;
+        // pusty wiersz tuż przy bloku wzoru dawałby podwójny odstęp – blok ma już własny margines
+        let rest = glued ? part.slice(glued.length) : part;
+        if (isBlock(parts[i - 1] ?? "")) rest = rest.replace(/^\n+/, "");
+        if (isBlock(parts[i + 1] ?? "")) rest = rest.replace(/\n+$/, "");
+        return withBold(rest, i);
       })}
     </span>
   );

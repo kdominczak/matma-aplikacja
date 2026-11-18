@@ -1,4 +1,4 @@
-import { examHref, examKindLabel, examMaxPoints } from "@/data/exams";
+import { ckeSessionLabel, examHref, examKindLabel, examMaxPoints } from "@/data/exams";
 import { LEGAL } from "@/data/legal";
 import { PASS_PERCENT } from "@/lib/exam";
 import type { ExamAttempt, ExamSheet } from "@/types/exam";
@@ -113,7 +113,9 @@ export function resultCard(exam: ExamSheet, attempt: ExamAttempt, origin: string
   const passPoints = Math.ceil((PASS_PERCENT / 100) * maxPoints);
   const kicker =
     exam.kind === "cke"
-      ? `Matura CKE · ${exam.session ?? "maj"} ${exam.year ?? ""}`.trimEnd()
+      ? exam.series
+        ? `CKE · ${ckeSessionLabel(exam)}`
+        : `Matura CKE · ${exam.session ?? "maj"} ${exam.year ?? ""}`.trimEnd()
       : exam.kind === "losowy"
         ? `Arkusz losowy${exam.layoutYear ? ` · układ matury ${exam.layoutYear}` : ""}`
         : exam.title;

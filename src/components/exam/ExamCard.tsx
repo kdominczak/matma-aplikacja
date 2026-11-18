@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
-import { examCode, examHref, examKindLabel, examMaxPoints, examSource } from "@/data/exams";
+import { examCode, examHref, examKindLabel, examMaxPoints, examSource, isFormula2015 } from "@/data/exams";
 import { hapticTap } from "@/lib/haptics";
 import { LEVEL_LONG } from "@/lib/level";
 import type { ExamAttempt, ExamSession, ExamSheet } from "@/types/exam";
@@ -19,7 +19,7 @@ export default function ExamCard({ exam, attempts, session }: { exam: ExamSheet;
   const official = exam.kind === "cke";
   const best = attempts.reduce<ExamAttempt | null>((top, a) => (!top || a.percent > top.percent ? a : top), null);
   const answered = session ? Object.keys(session.answers).length : 0;
-  const formula = official && exam.year !== undefined && exam.year <= 2022 ? "formuła 2015" : null;
+  const formula = isFormula2015(exam) ? "formuła 2015" : null;
 
   return (
     <Link

@@ -17,7 +17,7 @@ import FunctionPlot from "@/components/ui/FunctionPlot";
 import Icon from "@/components/ui/Icon";
 import { revealAboveKeyboard } from "@/lib/keyboard";
 import MathText from "@/components/ui/MathText";
-import { examKindLabel, examMaxPoints, examSource, getExam, taskSource } from "@/data/exams";
+import { examKindLabel, examMaxPoints, examSource, getExam, isFormula2015, taskSource } from "@/data/exams";
 import CkeNotice from "@/components/legal/CkeNotice";
 import { formulaGroup, topicsOfLevel } from "@/data/topics";
 import { clearSession, finishExam, formatDuration, isAnswered, loadSession, needsAssessment, saveAttempt, saveSession, scoreExam, sessionElapsedMs, taskFigure, taskNumber, taskPrompt } from "@/lib/exam";
@@ -151,7 +151,7 @@ function ExamIntro({ exam, challenge, onStart }: { exam: ExamSheet; challenge: n
         </p>
         <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-ink">{exam.title}</h1>
         {/* arkusz CKE: rodzaj i poziom są już w nagłówku, a źródło niżej – z opisu zostaje tylko inna formuła */}
-        {exam.kind !== "cke" ? <p className="mt-1 text-muted">{exam.subtitle}</p> : exam.year !== undefined && exam.year <= 2022 ? <p className="mt-1 text-muted">Formuła 2015</p> : null}
+        {exam.kind !== "cke" ? <p className="mt-1 text-muted">{exam.subtitle}</p> : isFormula2015(exam) ? <p className="mt-1 text-muted">Formuła 2015</p> : null}
         <p className="mt-2 flex items-start gap-1.5 text-xs font-semibold text-muted">
           <Icon name="file" className="mt-px h-3.5 w-3.5 shrink-0" />
           {examSource(exam)}

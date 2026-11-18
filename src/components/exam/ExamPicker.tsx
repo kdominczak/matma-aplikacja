@@ -5,7 +5,7 @@ import Icon from "@/components/ui/Icon";
 import ExamCard from "@/components/exam/ExamCard";
 import { EXAM_YEARS } from "@/data/cke-sheets";
 import RandomExamCard from "@/components/exam/RandomExamCard";
-import { EXAMS } from "@/data/exams";
+import { EXAMS, isFormula2015 } from "@/data/exams";
 import { examStats, loadSession, useExamAttempts } from "@/lib/exam";
 import type { ExamAttempt, ExamSession } from "@/types/exam";
 import type { Level } from "@/types/topic";
@@ -48,8 +48,11 @@ export default function ExamPicker({ level, children }: { level: Level; children
     (a, b) => Number(Boolean(sessions[b.id])) - Number(Boolean(sessions[a.id])),
   );
   // arkusze formuły 2015 (do 2022) osobno – inny czas i zakres, uczeń nie powinien ich mylić z dzisiejszą maturą
-  const isOlder = (exam: (typeof exams)[number]) => exam.kind === "cke" && (exam.year ?? 9999) <= 2022 && !sessions[exam.id];
-  const current = exams.filter((exam) => !isOlder(exam));
+  const isOlder = (exam: (typeof exams)[number]) => isFormula2015(exam) && !sessions[exam.id];
+  // próbne, pokazowe i diagnostyczne CKE – osobno, żeby lista prawdziwych matur zaczynała się od nich
+  const isExtra = (exam: (typeof exams)[number]) => exam.kind === "cke" && Boolean(exam.series) && !isOlder(exam) && !sessions[exam.id];
+  const current = exams.filter((exam) => !isOlder(exam) && !isExtra(exam));
+  const extra = exams.filter(isExtra);
   const older = exams.filter(isOlder);
   // roczniki CKE (formuła 2023), których jeszcze nie ma w aplikacji – na razie tylko jako PDF niżej
   const pendingYears = EXAM_YEARS.filter((y) => y.formula === "2023" && !EXAMS.some((e) => e.level === level && e.year === y.year)).map((y) => y.year);
@@ -88,6 +91,24 @@ export default function ExamPicker({ level, children }: { level: Level; children
       </div>
 
       {children}
+
+      {extra.length > 0 && (
+        <section className="mt-2 flex flex-col gap-3" aria-labelledby="extra-exams-title">
+          <div>
+            <h3 id="extra-exams-title" className="text-lg font-extrabold text-ink">
+              Próbne i pokazowe arkusze CKE
+            </h3>
+            <p className="text-sm text-muted">
+              Oficjalne arkusze CKE spoza sesji – próbna matura, arkusze pokazowe i diagnostyczne. Ten sam układ i punktacja co na prawdziwej maturze.
+            </p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {extra.map((exam) => (
+              <ExamCard key={exam.id} exam={exam} session={sessions[exam.id]} attempts={attempts?.filter((a) => a.examId === exam.id) ?? []} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {older.length > 0 && (
         <section className="mt-2 flex flex-col gap-3" aria-labelledby="older-exams-title">

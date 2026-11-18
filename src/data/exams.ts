@@ -118,8 +118,8 @@ export function examKindLabel(exam: Pick<ExamSheet, "kind">): string {
  * Źródło zadań arkusza – widoczne przy arkuszu i przy każdym zadaniu. Zadania CKE zawsze ze wskazaniem sesji
  * i roku (podstawa korzystania z nich: materiały urzędowe, art. 4 pr. aut.); pozostałe to zadania autorskie aplikacji.
  */
-export function examSource(exam: Pick<ExamSheet, "kind" | "year" | "session" | "layoutYear">): string {
-  if (exam.kind === "cke") return `Zadania z arkusza CKE, matura ${exam.session ?? "maj"} ${exam.year ?? ""}`.trimEnd();
+export function examSource(exam: Pick<ExamSheet, "kind" | "year" | "session" | "layoutYear" | "series">): string {
+  if (exam.kind === "cke") return `Zadania z arkusza CKE, ${ckeSessionLabel(exam)}`;
   const layout = exam.layoutYear ? ` w układzie matury ${exam.layoutYear}` : "";
   return `Zadania autorskie aplikacji ${LEGAL.appName}${layout} – nie pochodzą z arkuszy CKE`;
 }
@@ -135,8 +135,29 @@ export function examCode(exam: Pick<ExamSheet, "kind" | "pdf">): string | null {
 }
 
 /** Krótkie źródło przy pojedynczym zadaniu arkusza CKE (null – zadanie autorskie, bez dopisku). */
-export function taskSource(exam: Pick<ExamSheet, "kind" | "year" | "session">): string | null {
-  return exam.kind === "cke" ? `Zadanie z arkusza CKE, ${exam.session ?? "maj"} ${exam.year ?? ""}`.trimEnd() : null;
+export function taskSource(exam: Pick<ExamSheet, "kind" | "year" | "session" | "series">): string | null {
+  if (exam.kind !== "cke") return null;
+  return exam.series ? `Zadanie z arkusza CKE, ${ckeSessionLabel(exam)}` : `Zadanie z arkusza CKE, ${exam.session ?? "maj"} ${exam.year ?? ""}`.trimEnd();
+}
+
+const SERIES_LABEL: Record<NonNullable<ExamSheet["series"]>, string> = {
+  probna: "próbna matura",
+  pokazowa: "arkusz pokazowy",
+  diagnostyczna: "arkusz diagnostyczny",
+};
+
+/** „matura maj 2024”, „próbna matura marzec 2026”, „arkusz pokazowy marzec 2022”. */
+export function ckeSessionLabel(exam: Pick<ExamSheet, "year" | "session" | "series">): string {
+  return `${exam.series ? SERIES_LABEL[exam.series] : "matura"} ${exam.session ?? "maj"} ${exam.year ?? ""}`.trimEnd();
+}
+
+/**
+ * Arkusz CKE w formule 2015 (starsza podstawa: 170 min na poziomie podstawowym, zamknięte tylko ABCD).
+ * Domyślnie z roku (do 2022), jawnie przez `formula` – matura maj 2023 była w obu formułach.
+ */
+export function isFormula2015(exam: Pick<ExamSheet, "kind" | "year" | "formula">): boolean {
+  if (exam.kind !== "cke") return false;
+  return exam.formula ? exam.formula === "2015" : (exam.year ?? 9999) <= 2022;
 }
 
 export function examMaxPoints(exam: ExamSheet): number {

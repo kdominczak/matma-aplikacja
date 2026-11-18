@@ -54,8 +54,18 @@ export interface ExamSheet {
   title: string;
   subtitle: string;
   year?: number;
-  /** Sesja egzaminu CKE (tylko `kind: "cke"`) – do oznaczenia źródła: „Zadanie z arkusza CKE, matura maj 2024”. */
-  session?: "maj" | "czerwiec" | "sierpień";
+  /**
+   * Sesja egzaminu CKE (tylko `kind: "cke"`) – do oznaczenia źródła: „Zadanie z arkusza CKE, matura maj 2024”.
+   * Arkusze spoza sesji (`series`) – miesiąc publikacji: „próbna matura CKE, marzec 2026”.
+   */
+  session?: "maj" | "czerwiec" | "sierpień" | "styczeń" | "marzec" | "wrzesień" | "grudzień";
+  /** Arkusz CKE spoza egzaminu: próbna matura, arkusz pokazowy albo diagnostyczny (brak = prawdziwa matura). */
+  series?: "probna" | "pokazowa" | "diagnostyczna";
+  /**
+   * Formuła egzaminu (tylko `kind: "cke"`). Domyślnie z roku: do 2022 – formuła 2015. Jawnie, gdy rok nie wystarcza
+   * (np. matura maj 2023 w formule 2015 dla absolwentów starszej podstawy) – `isFormula2015`.
+   */
+  formula?: "2015" | "2023";
   level: Level;
   /** Numery zadań jak w arkuszu CKE (np. „12.1”, „14.2”) – domyślnie 1, 2, 3… (`taskNumber`). */
   numbers?: string[];

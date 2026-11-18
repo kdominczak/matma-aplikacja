@@ -1,7 +1,7 @@
 // Wszystkie arkusze CKE: punktacja jak w arkuszu, numery bez powtórzeń, wynik z klucza zaliczany, dowód bez wyniku.
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { EXAMS, examCode, examMaxPoints } from "@/data/exams";
+import { EXAMS, examCode, examMaxPoints, isFormula2015 } from "@/data/exams";
 import { matchesAnswer } from "@/lib/calc";
 import { scoreTask, taskNumber } from "@/lib/exam";
 
@@ -10,15 +10,20 @@ const CKE = EXAMS.filter((e) => e.kind === "cke");
  * Matura podstawowa: formuła 2015 do 2020 – 50 pkt, w 2021–2022 – 45 pkt (okrojone wymagania), 46 pkt w latach 2023–2024,
  * od 2025 – 50; rozszerzona – 50.
  */
-const maxPoints = (level: string, year: number) =>
-  level !== "podstawowy" || year <= 2020 || year >= 2025 ? 50 : year <= 2022 ? 45 : 46;
-/** Formuła 2015 (do 2022): 170 min na poziomie podstawowym; od 2023 – 180. */
-const duration = (level: string, year: number) => (level === "podstawowy" && year <= 2022 ? 170 : 180);
+const maxPoints = (exam: (typeof CKE)[number]) => {
+  const year = exam.year!;
+  if (exam.level !== "podstawowy") return 50;
+  if (isFormula2015(exam)) return year === 2021 || year === 2022 ? 45 : 50;
+  // formuła 2023: arkusze z lat 2023–2024 (także pokazowe i diagnostyczne z 2022) – 46 pkt, od 2025 – 50
+  return year >= 2025 ? 50 : 46;
+};
+/** Formuła 2015: 170 min na poziomie podstawowym; formuła 2023 – 180. */
+const duration = (exam: (typeof CKE)[number]) => (exam.level === "podstawowy" && isFormula2015(exam) ? 170 : 180);
 
 describe.each(CKE.map((e) => [e.id, e] as const))("arkusz CKE %s", (_, exam) => {
   it("punkty, czas, numery i id jak w arkuszu", () => {
-    expect(examMaxPoints(exam)).toBe(maxPoints(exam.level, exam.year!));
-    expect(exam.durationMin).toBe(duration(exam.level, exam.year!));
+    expect(examMaxPoints(exam)).toBe(maxPoints(exam));
+    expect(exam.durationMin).toBe(duration(exam));
     const numbers = exam.tasks.map((_, i) => taskNumber(exam, i));
     expect(new Set(numbers).size).toBe(numbers.length);
     expect(exam.numbers).toHaveLength(exam.tasks.length);
@@ -198,5 +203,27 @@ describe("kod arkusza CKE na karcie", () => {
     expect(code("cke-2025-maj")).toBe("MMAP-P0-100-A-2505");
     expect(code("cke-2026-maj-r")).toBe("MMAP-R0-100-A-2605");
     for (const exam of EXAMS.filter((e) => e.kind !== "cke")) expect(examCode(exam)).toBeNull();
+  });
+});
+
+describe("próbna matura CKE marzec 2026 – klucz z „Zasad oceniania”", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2026-marzec-probna")!;
+
+  it("zamknięte i P/F, wyniki otwartych, oznaczenie źródła", () => {
+    expect(exam.series).toBe("probna");
+    const key = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : [])));
+    expect(key).toEqual({
+      "1": "D", "2": "B", "3": "B", "4": "A", "6": "C", "7": "C", "9": "A", "10": "C", "11.1": "C", "13": "B", "15": "C",
+      "16": "A", "18": "C", "19": "A", "20": "C", "22": "B", "23": "D", "25": "B", "27": "A", "28": "A", "29": "D", "30": "C",
+      "31": "B", "32.1": "C", "32.2": "A",
+    });
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("8", "x < -6 lub x > 4")).toBe("correct");
+    expect(accepts("11.3.2", "(2; 3>")).toBe("correct");
+    expect(accepts("12", "54")).toBe("correct");
+    expect(accepts("14", "3; -3")).toBe("correct");
+    expect(accepts("17", "-√6")).toBe("correct");
+    expect(accepts("24", "-1; 3; 25")).toBe("correct");
+    expect(accepts("26", "96√3")).toBe("correct");
   });
 });
