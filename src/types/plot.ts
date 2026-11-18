@@ -23,4 +23,6 @@ export interface Plot {
    * (np. [4, 20] – oś czasu co 4 doby i masy co 20 mg; dane w jednostkach układu: t / 4, M / 20).
    */
   scale?: [x: number, y: number];
+  /** Powiększenie podpisów (`labels`) – np. oś liczbowa w lekcji, której szeroki zakres zmniejsza cały rysunek. */
+  fontScale?: number;
 }

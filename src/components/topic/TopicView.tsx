@@ -94,7 +94,9 @@ export default function TopicView({ topicId }: { topicId: string }) {
                 {content.theory.map((section, i) => (
                   <article key={section.title} className="card p-5 lg:p-7">
                     <p className="text-xs font-extrabold uppercase tracking-widest text-brand">Krok {i + 1}</p>
-                    <h2 className="mt-1 text-xl font-extrabold text-ink">{section.title}</h2>
+                    <h2 className="mt-1 text-xl font-extrabold text-ink">
+                      <MathText text={section.title} />
+                    </h2>
                     <div className="mt-3 flex flex-col gap-3 leading-relaxed text-body lg:text-[17px]">
                       {section.body.split("\n\n").map((paragraph, j) => (
                         <p key={j}>

@@ -3,24 +3,192 @@ import type { TopicContent } from "@/types/topic";
 const content: TopicContent = {
   theory: [
     {
-      title: "Trzy najważniejsze wzory",
+      title: "Kwadrat sumy – skąd bierze się $2ab$",
       body:
-        "$(a + b)^2 = a^2 + 2ab + b^2$\n\n$(a - b)^2 = a^2 - 2ab + b^2$\n\n$a^2 - b^2 = (a - b)(a + b)$\n\nNajczęstszy błąd: $(a + b)^2 \\neq a^2 + b^2$. Nie zapominaj o podwojonym iloczynie $2ab$.",
+        "$(a + b)^2$ to $(a + b)(a + b)$. Gdy wymnożysz każdy wyraz z każdym, dostaniesz cztery iloczyny: $a^2$, $ab$, $ab$ i $b^2$. Stąd:\n\n" +
+        "$$(a + b)^2 = a^2 + 2ab + b^2$$\n\n" +
+        "Na rysunku: kwadrat o boku $a + b$ składa się z kwadratu $a^2$, kwadratu $b^2$ i **dwóch** prostokątów $ab$. " +
+        "Te prostokąty to właśnie $2ab$ – część, o której najczęściej się zapomina.\n\n" +
+        "Najczęstszy błąd na maturze: $(a + b)^2 = a^2 + b^2$. To nieprawda – brakuje środka.",
+      plot: {
+        axes: false,
+        fontScale: 1.3,
+        x: [-0.8, 6],
+        y: [-0.8, 5.6],
+        lines: [
+          [
+            [0, 0],
+            [5, 0],
+            [5, 5],
+            [0, 5],
+            [0, 0],
+          ],
+          [
+            [3, 0],
+            [3, 5],
+          ],
+          [
+            [0, 3],
+            [5, 3],
+          ],
+        ],
+        labels: [
+          { at: [1.5, 1.35], text: "a²" },
+          { at: [4, 1.35], text: "ab" },
+          { at: [1.5, 3.85], text: "ab" },
+          { at: [4, 3.85], text: "b²" },
+          { at: [1.5, -0.55], text: "a" },
+          { at: [4, -0.55], text: "b" },
+          { at: [-0.4, 1.4], text: "a" },
+          { at: [-0.4, 3.9], text: "b" },
+        ],
+      },
+      example: {
+        prompt: "Rozwiń $(x + 4)^2$ i $(2x + 5)^2$.",
+        solution:
+          "$(x + 4)^2 = x^2 + 2 \\cdot x \\cdot 4 + 4^2$\n" +
+          "$= x^2 + 8x + 16$.\n" +
+          "$(2x + 5)^2 = (2x)^2 + 2 \\cdot 2x \\cdot 5 + 5^2$\n" +
+          "$= 4x^2 + 20x + 25$.",
+      },
+      check: {
+        id: "wsm-t1",
+        prompt: "Wyrażenie $(x + 3)^2$ jest równe:",
+        options: { A: "$x^2 + 6x + 9$", B: "$x^2 + 9$", C: "$x^2 + 3x + 9$", D: "$x^2 + 6x + 6$" },
+        correct: "A",
+        explanation: "$(x + 3)^2 = x^2 + 2 \\cdot 3 \\cdot x + 3^2 = x^2 + 6x + 9$.",
+        trap: "$x^2 + 9$ – zgubiony podwojony iloczyn $2 \\cdot 3x = 6x$.",
+      },
+    },
+    {
+      title: "Kwadrat różnicy",
+      body:
+        "Dla różnicy wzór jest prawie taki sam – zmienia się tylko znak środkowego wyrazu:\n\n" +
+        "$$(a - b)^2 = a^2 - 2ab + b^2$$\n\n" +
+        "Ostatni wyraz $b^2$ jest **zawsze z plusem** – kwadrat liczby nigdy nie jest ujemny.\n\n" +
+        "Gdy w nawiasie jest liczba z „przyczepionym” czynnikiem (np. $3x$), podnoś do kwadratu cały wyraz: $(3x)^2 = 9x^2$, a nie $3x^2$.",
+      example: {
+        prompt: "Rozwiń $(3x - 2)^2$.",
+        solution:
+          "$a = 3x$, $b = 2$.\n" +
+          "$(3x)^2 - 2 \\cdot 3x \\cdot 2 + 2^2$\n" +
+          "$= 9x^2 - 12x + 4$.",
+      },
+      check: {
+        id: "wsm-t2",
+        prompt: "Wyrażenie $(2a - 3)^2$ jest równe:",
+        options: { A: "$4a^2 - 12a + 9$", B: "$4a^2 - 9$", C: "$4a^2 - 6a + 9$", D: "$4a^2 - 12a - 9$" },
+        correct: "A",
+        explanation: "$(2a)^2 - 2 \\cdot 2a \\cdot 3 + 3^2 = 4a^2 - 12a + 9$.",
+        trap: "Na końcu jest $+9$, nie $-9$: $(-3)^2 = 9$.",
+      },
+    },
+    {
+      title: "Różnica kwadratów",
+      body:
+        "Gdy mnożysz sumę przez różnicę tych samych liczb, środkowe wyrazy się znoszą ($+ab$ i $-ab$):\n\n" +
+        "$$(a - b)(a + b) = a^2 - b^2$$\n\n" +
+        "To jeden z najbardziej przydatnych wzorów. Pozwala liczyć w pamięci: $51 \\cdot 49 = (50 + 1)(50 - 1) = 2500 - 1 = 2499$.\n\n" +
+        "Uwaga: $a^2 + b^2$ (suma kwadratów) **nie** rozkłada się w ten sposób.",
+      example: {
+        prompt: "Oblicz bez kalkulatora $103 \\cdot 97$.",
+        solution: "$103 \\cdot 97 = (100 + 3)(100 - 3)$\n$= 100^2 - 3^2 = 10\\,000 - 9 = 9991$.",
+      },
+      check: {
+        id: "wsm-t3",
+        prompt: "Iloczyn $102 \\cdot 98$ jest równy:",
+        options: { A: "$9996$", B: "$10\\,004$", C: "$9604$", D: "$10\\,000$" },
+        correct: "A",
+        explanation: "$102 \\cdot 98 = (100 + 2)(100 - 2) = 10\\,000 - 4 = 9996$.",
+        trap: "Wynik to $a^2 - b^2$ – odejmujesz $2^2 = 4$, a nie dodajesz.",
+      },
     },
     {
       title: "Wzory z pierwiastkami",
       body:
-        "Wzory działają też, gdy $a$ lub $b$ to pierwiastki: $(\\sqrt{3} - 1)^2 = 3 - 2\\sqrt{3} + 1 = 4 - 2\\sqrt{3}$.\n\nRóżnica kwadratów pozwala usunąć niewymierność z mianownika – mnożymy licznik i mianownik przez „sprzężenie”.",
+        "Wzory działają dla dowolnych liczb, także pierwiastków. Wystarczy pamiętać, że $(\\sqrt{3})^2 = 3$:\n\n" +
+        "• $(\\sqrt{3} - 1)^2 = 3 - 2\\sqrt{3} + 1 = 4 - 2\\sqrt{3}$,\n\n" +
+        "• $(\\sqrt{5} - \\sqrt{2})(\\sqrt{5} + \\sqrt{2}) = 5 - 2 = 3$.\n\n" +
+        "Różnica kwadratów z pierwiastkami daje liczbę **bez pierwiastka** – z tego korzysta się przy usuwaniu niewymierności z mianownika (następny krok).",
       example: {
-        prompt: "Usuń niewymierność z mianownika: $\\frac{1}{\\sqrt{2} - 1}$.",
-        solution:
-          "$\\frac{1}{\\sqrt{2} - 1} \\cdot \\frac{\\sqrt{2} + 1}{\\sqrt{2} + 1} = \\frac{\\sqrt{2} + 1}{2 - 1} = \\sqrt{2} + 1$.",
+        prompt: "Oblicz $(2\\sqrt{3} + 1)^2$.",
+        solution: "$(2\\sqrt{3})^2 + 2 \\cdot 2\\sqrt{3} \\cdot 1 + 1^2$\n$= 12 + 4\\sqrt{3} + 1 = 13 + 4\\sqrt{3}$.",
+      },
+      check: {
+        id: "wsm-t4",
+        prompt: "Liczba $(\\sqrt{7} + 2)(\\sqrt{7} - 2)$ jest równa:",
+        options: { A: "$3$", B: "$11$", C: "$5$", D: "$7 - 2\\sqrt{7}$" },
+        correct: "A",
+        explanation: "Różnica kwadratów: $(\\sqrt{7})^2 - 2^2 = 7 - 4 = 3$.",
+        trap: "$11$ to $7 + 4$ – w różnicy kwadratów jest minus.",
       },
     },
     {
-      title: "Rozkład na czynniki",
+      title: "Usuwanie niewymierności z mianownika",
       body:
-        "Wzory czytamy też od prawej do lewej: $x^2 - 9 = (x - 3)(x + 3)$, $x^2 + 6x + 9 = (x + 3)^2$.\n\nTo podstawa upraszczania wyrażeń wymiernych i rozwiązywania równań bez delty.",
+        "Wynik w postaci $\\frac{1}{\\sqrt{2} - 1}$ zwykle trzeba zapisać bez pierwiastka w mianowniku. Mnożymy licznik i mianownik przez **sprzężenie** – to samo wyrażenie z przeciwnym znakiem w środku:\n\n" +
+        "• przy $\\sqrt{2} - 1$ mnożymy przez $\\sqrt{2} + 1$,\n\n" +
+        "• przy samym $\\sqrt{3}$ wystarczy pomnożyć przez $\\sqrt{3}$.\n\n" +
+        "W mianowniku powstaje różnica kwadratów, a ona „zjada” pierwiastek. Mnożenie licznika i mianownika przez tę samą liczbę nie zmienia wartości ułamka.",
+      example: {
+        prompt: "Usuń niewymierność z mianownika: $\\frac{1}{\\sqrt{2} - 1}$.",
+        solution:
+          "$\\frac{1}{\\sqrt{2} - 1} \\cdot \\frac{\\sqrt{2} + 1}{\\sqrt{2} + 1}$\n" +
+          "Mianownik: $(\\sqrt{2})^2 - 1^2 = 2 - 1 = 1$.\n" +
+          "Wynik: $\\sqrt{2} + 1$.",
+      },
+      check: {
+        id: "wsm-t5",
+        prompt: "Liczba $\\frac{2}{\\sqrt{3} + 1}$ jest równa:",
+        options: { A: "$\\sqrt{3} - 1$", B: "$\\sqrt{3} + 1$", C: "$\\frac{\\sqrt{3} - 1}{2}$", D: "$2\\sqrt{3} - 2$" },
+        correct: "A",
+        explanation: "$\\frac{2(\\sqrt{3} - 1)}{(\\sqrt{3} + 1)(\\sqrt{3} - 1)} = \\frac{2(\\sqrt{3} - 1)}{3 - 1} = \\sqrt{3} - 1$.",
+        trap: "$2\\sqrt{3} - 2$ to sam licznik – zapomniany mianownik $3 - 1 = 2$.",
+      },
+    },
+    {
+      title: "Wzory od tyłu – rozkład na czynniki",
+      body:
+        "Te same wzory czytane od prawej do lewej zamieniają sumę w iloczyn:\n\n" +
+        "• $x^2 - 9 = (x - 3)(x + 3)$,\n\n" +
+        "• $x^2 + 6x + 9 = (x + 3)^2$,\n\n" +
+        "• $4x^2 - 4x + 1 = (2x - 1)^2$.\n\n" +
+        "Jak rozpoznać kwadrat? Pierwszy i ostatni wyraz są kwadratami ($x^2$ i $9 = 3^2$), a środkowy to $2 \\cdot x \\cdot 3$. " +
+        "Iloczyn przydaje się w równaniach: iloczyn jest zerem, gdy któryś czynnik jest zerem – bez liczenia delty.",
+      example: {
+        prompt: "Rozwiąż równanie $x^2 - 10x + 25 = 0$.",
+        solution: "$x^2 - 10x + 25 = (x - 5)^2$, bo $10x = 2 \\cdot x \\cdot 5$.\n$(x - 5)^2 = 0$, więc $x = 5$.",
+      },
+      check: {
+        id: "wsm-t6",
+        prompt: "Wyrażenie $x^2 - 6x + 9$ jest równe:",
+        options: { A: "$(x - 3)^2$", B: "$(x + 3)^2$", C: "$(x - 3)(x + 3)$", D: "$(x - 9)^2$" },
+        correct: "A",
+        explanation: "$(x - 3)^2 = x^2 - 2 \\cdot 3x + 9 = x^2 - 6x + 9$.",
+        trap: "$(x - 3)(x + 3) = x^2 - 9$ – to różnica kwadratów, bez wyrazu z $x$.",
+      },
+    },
+    {
+      title: "Dwa triki do zadań „wykaż”",
+      body:
+        "• Kwadrat dowolnej liczby jest nieujemny: $(a - b)^2 \\ge 0$. Po rozwinięciu: $a^2 - 2ab + b^2 \\ge 0$, czyli $a^2 + b^2 \\ge 2ab$. " +
+        "Tak dowodzi się większości nierówności na maturze – przenieś wszystko na jedną stronę i zwiń w kwadrat.\n\n" +
+        "• Różnica kwadratów sumy i różnicy: $(a + b)^2 - (a - b)^2 = 4ab$ – kwadraty i $b^2$ się skracają.",
+      example: {
+        prompt: "Wykaż, że dla każdej liczby rzeczywistej $x$ prawdziwa jest nierówność $x^2 + 9 \\ge 6x$.",
+        solution:
+          "Przenosimy wszystko na lewą stronę: $x^2 - 6x + 9 \\ge 0$.\n" +
+          "Lewa strona to $(x - 3)^2$.\n" +
+          "Kwadrat liczby jest nieujemny, więc nierówność jest prawdziwa dla każdego $x$.",
+      },
+      check: {
+        id: "wsm-t7",
+        prompt: "Wyrażenie $(x + 3)^2 - (x - 3)^2$ jest równe:",
+        options: { A: "$12x$", B: "$18$", C: "$0$", D: "$6x$" },
+        correct: "A",
+        explanation: "$(x^2 + 6x + 9) - (x^2 - 6x + 9) = 12x$.",
+        trap: "Odejmując nawias, zmieniasz znaki wszystkich wyrazów: $-(-6x) = +6x$.",
+      },
     },
   ],
   formulas: [

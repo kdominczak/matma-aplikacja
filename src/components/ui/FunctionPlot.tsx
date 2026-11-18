@@ -138,7 +138,7 @@ export default function FunctionPlot({ plot }: { plot: Plot }) {
         />
       ))}
       {plot.labels && (
-        <g className="fill-ink" fontSize={12}>
+        <g className="fill-ink" fontSize={12 * (plot.fontScale ?? 1)}>
           {plot.labels.map(({ at: [x, y], text, anchor = "middle" }, i) => (
             <text key={i} x={px(x)} y={py(y) + 4} textAnchor={anchor} fontStyle={/^[A-Za-z]$/.test(text) ? "italic" : undefined}>
               {text}
