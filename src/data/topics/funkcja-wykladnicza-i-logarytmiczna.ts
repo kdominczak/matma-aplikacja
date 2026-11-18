@@ -20,6 +20,14 @@ const content: TopicContent = {
         guides: [sample((x) => 0.5 ** x, -2.95, 3)],
         dots: [{ at: [0, 1] }],
       },
+      check: {
+        id: "wl-t1",
+        prompt: "Która funkcja jest malejąca?",
+        options: { A: "$f(x) = \\left(\\frac{1}{3}\\right)^x$", B: "$f(x) = 3^x$", C: "$f(x) = \\left(\\frac{3}{2}\\right)^x$", D: "$f(x) = 10^x$" },
+        correct: "A",
+        explanation: "Funkcja wykładnicza maleje, gdy podstawa jest między $0$ a $1$ – tu $\\frac{1}{3}$.",
+        trap: "$\\frac{3}{2}$ to ułamek, ale większy od $1$ – funkcja rośnie.",
+      },
     },
     {
       title: "Wartości i podstawa z punktu",
@@ -29,6 +37,14 @@ const content: TopicContent = {
       example: {
         prompt: "Wykres funkcji $f(x) = a^x$ przechodzi przez punkt $\\left(3, \\frac{1}{8}\\right)$. Wyznacz $a$ i opisz monotoniczność.",
         solution: "$a^3 = \\frac{1}{8}$, więc $a = \\frac{1}{2}$.\nPodstawa jest między $0$ a $1$ – funkcja jest malejąca.",
+      },
+      check: {
+        id: "wl-t2",
+        prompt: "Wykres funkcji $f(x) = a^x$ przechodzi przez punkt $(2, 9)$. Wtedy $a$ jest równe:",
+        options: { A: "$3$", B: "$\\frac{9}{2}$", C: "$81$", D: "$\\frac{1}{3}$" },
+        correct: "A",
+        explanation: "$a^2 = 9$ i $a > 0$, więc $a = 3$.",
+        trap: "$\\frac{9}{2}$ – podzielone przez wykładnik zamiast wyciągnięty pierwiastek.",
       },
     },
     {
@@ -41,6 +57,14 @@ const content: TopicContent = {
         solution:
           "$3^{x - 1} = 3^3 \\Rightarrow x - 1 = 3 \\Rightarrow x = 4$.\n" +
           "$9^x = (3^2)^x = 3^{2x}$, więc $2x = x + 3 \\Rightarrow x = 3$.",
+      },
+      check: {
+        id: "wl-t3",
+        prompt: "Rozwiązaniem równania $2^{x + 1} = \\frac{1}{8}$ jest:",
+        options: { A: "$x = -4$", B: "$x = -2$", C: "$x = 4$", D: "$x = -3$" },
+        correct: "A",
+        explanation: "$\\frac{1}{8} = 2^{-3}$, więc $x + 1 = -3$ i $x = -4$.",
+        trap: "$-3$ to wykładnik całej potęgi $x + 1$, a nie samo $x$.",
       },
     },
     {
@@ -58,6 +82,14 @@ const content: TopicContent = {
         guides: [sample((x) => 2 ** x, -2, 2.3)],
         dots: [{ at: [1, 0] }],
       },
+      check: {
+        id: "wl-t4",
+        prompt: "Do wykresu funkcji $f(x) = \\log_3 x$ należy punkt:",
+        options: { A: "$(9, 2)$", B: "$(2, 9)$", C: "$(0, 1)$", D: "$(3, 0)$" },
+        correct: "A",
+        explanation: "$\\log_3 9 = 2$, więc punkt $(9, 2)$ leży na wykresie.",
+        trap: "$(2, 9)$ leży na wykresie $y = 3^x$ – logarytm zamienia współrzędne miejscami.",
+      },
     },
     {
       title: "Dziedzina i miejsce zerowe logarytmu",
@@ -70,6 +102,34 @@ const content: TopicContent = {
           "Dziedzina: $x + 4 > 0 \\Rightarrow x > -4$.\n" +
           "Miejsce zerowe: $x + 4 = 1 \\Rightarrow x = -3$.\n" +
           "$f(4) = \\log_2 8 = 3$.",
+      },
+      check: {
+        id: "wl-t5",
+        prompt: "Dziedziną funkcji $f(x) = \\log (5 - x)$ jest:",
+        options: { A: "$(-\\infty, 5)$", B: "$(5, +\\infty)$", C: "$(-\\infty, 5\\rangle$", D: "$(-5, +\\infty)$" },
+        correct: "A",
+        explanation: "$5 - x > 0$, czyli $x < 5$.",
+        trap: "Liczba logarytmowana musi być dodatnia – zero też jest wykluczone, stąd nawias otwarty.",
+      },
+    },
+    {
+      title: "Wzrost i rozpad wykładniczy",
+      body:
+        "Funkcja wykładnicza opisuje wszystko, co w równych odstępach czasu mnoży się przez tę samą liczbę.\n\n" +
+        "• **Rozpad** (np. pierwiastka promieniotwórczego): co okres połowicznego rozpadu $T$ masa maleje o połowę: $m(t) = m_0 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{t}{T}}$.\n\n" +
+        "• **Wzrost** (bakterie, lokata): co okres liczba mnoży się przez stały czynnik, np. podwaja: $N(t) = N_0 \\cdot 2^{\\frac{t}{T}}$.\n\n" +
+        "Najpierw policz, ile pełnych okresów minęło – to wykładnik.",
+      example: {
+        prompt: "Okres połowicznego rozpadu izotopu to $8$ dni. Ile zostanie z $64$ mg po $24$ dniach?",
+        solution: "$24 : 8 = 3$ okresy.\n$64 \\cdot \\left(\\frac{1}{2}\\right)^3 = 64 \\cdot \\frac{1}{8} = 8$ mg.",
+      },
+      check: {
+        id: "wl-t6",
+        prompt: "Okres połowicznego rozpadu substancji to $5$ lat. Z $80$ g po $15$ latach zostanie:",
+        options: { A: "$10$ g", B: "$20$ g", C: "$40$ g", D: "$5$ g" },
+        correct: "A",
+        explanation: "$15 : 5 = 3$ okresy: $80 \\to 40 \\to 20 \\to 10$ g.",
+        trap: "Masa nie maleje o stałą liczbę gramów, tylko o połowę w każdym okresie.",
       },
     },
   ],

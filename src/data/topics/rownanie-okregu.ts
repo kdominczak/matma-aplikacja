@@ -30,6 +30,14 @@ const content: TopicContent = {
         prompt: "Podaj środek i promień okręgu $(x + 3)^2 + (y - 2)^2 = 49$.",
         solution: "$x + 3 = x - (-3)$, więc $S = (-3, 2)$.\n$r^2 = 49$, więc $r = 7$.",
       },
+      check: {
+        id: "ro-t1",
+        prompt: "Okrąg o równaniu $(x - 2)^2 + (y + 5)^2 = 9$ ma:",
+        options: { A: "środek $(2, -5)$ i promień $3$", B: "środek $(-2, 5)$ i promień $3$", C: "środek $(2, -5)$ i promień $9$", D: "środek $(-2, 5)$ i promień $9$" },
+        correct: "A",
+        explanation: "Znaki z nawiasów się odwracają: $S = (2, -5)$, a $r = \\sqrt{9} = 3$.",
+        trap: "Po prawej stronie jest $r^2$, nie $r$ – promień to $3$.",
+      },
     },
     {
       title: "Równanie ze środka i promienia",
@@ -39,6 +47,14 @@ const content: TopicContent = {
       example: {
         prompt: "Zapisz równanie okręgu o środku $S = (-2, 3)$ i promieniu $4$.",
         solution: "$(x - (-2))^2 + (y - 3)^2 = 4^2$, czyli $(x + 2)^2 + (y - 3)^2 = 16$.",
+      },
+      check: {
+        id: "ro-t2",
+        prompt: "Okrąg o środku $S = (-1, 4)$ i promieniu $\\sqrt{5}$ ma równanie:",
+        options: { A: "$(x + 1)^2 + (y - 4)^2 = 5$", B: "$(x - 1)^2 + (y + 4)^2 = 5$", C: "$(x + 1)^2 + (y - 4)^2 = \\sqrt{5}$", D: "$(x + 1)^2 + (y - 4)^2 = 25$" },
+        correct: "A",
+        explanation: "$(x - (-1))^2 + (y - 4)^2 = (\\sqrt{5})^2 = 5$.",
+        trap: "Po prawej stronie promień do kwadratu: $(\\sqrt{5})^2 = 5$.",
       },
     },
     {
@@ -50,6 +66,14 @@ const content: TopicContent = {
       example: {
         prompt: "Odcinek o końcach $A = (1, 2)$ i $B = (7, 10)$ jest średnicą okręgu. Wyznacz równanie okręgu.",
         solution: "Środek: $S = (4, 6)$.\n$|AB| = \\sqrt{36 + 64} = 10$, więc $r = 5$.\nRównanie: $(x - 4)^2 + (y - 6)^2 = 25$.",
+      },
+      check: {
+        id: "ro-t3",
+        prompt: "Odcinek o końcach $A = (-2, 1)$ i $B = (4, 9)$ jest średnicą okręgu. Promień tego okręgu jest równy:",
+        options: { A: "$5$", B: "$10$", C: "$25$", D: "$\\sqrt{10}$" },
+        correct: "A",
+        explanation: "$|AB| = \\sqrt{6^2 + 8^2} = 10$, a promień to połowa średnicy: $5$.",
+        trap: "$10$ to długość średnicy, a nie promienia.",
       },
     },
     {
@@ -63,6 +87,14 @@ const content: TopicContent = {
         prompt: "Okrąg ma równanie $(x - 1)^2 + (y + 2)^2 = 25$. Gdzie leżą punkty $P = (4, 2)$ i $Q = (2, 0)$?",
         solution: "$P$: $9 + 16 = 25$ – na okręgu.\n$Q$: $1 + 4 = 5 < 25$ – wewnątrz koła.",
       },
+      check: {
+        id: "ro-t4",
+        prompt: "Punkt $P = (3, -4)$ względem okręgu $x^2 + y^2 = 25$ leży:",
+        options: { A: "na okręgu", B: "wewnątrz koła, ale nie w środku", C: "na zewnątrz koła", D: "w środku okręgu" },
+        correct: "A",
+        explanation: "$3^2 + (-4)^2 = 9 + 16 = 25 = r^2$ – punkt leży na okręgu.",
+        trap: "$(-4)^2 = 16$, a nie $-16$.",
+      },
     },
     {
       title: "Okrąg styczny do osi układu",
@@ -73,6 +105,37 @@ const content: TopicContent = {
       example: {
         prompt: "Okrąg o środku $S = (3, -5)$ jest styczny do osi $Oy$. Wyznacz jego równanie.",
         solution: "Odległość od osi $Oy$: $r = |3| = 3$.\nRównanie: $(x - 3)^2 + (y + 5)^2 = 9$.",
+      },
+      check: {
+        id: "ro-t5",
+        prompt: "Okrąg o środku $S = (-4, 3)$ jest styczny do osi $Ox$. Jego promień jest równy:",
+        options: { A: "$3$", B: "$4$", C: "$5$", D: "$7$" },
+        correct: "A",
+        explanation: "Odległość od osi $Ox$ mierzy się w pionie: $r = |3| = 3$.",
+        trap: "$4$ to odległość od osi $Oy$; $5$ – od początku układu.",
+      },
+    },
+    {
+      title: "Postać ogólna – uzupełnij do kwadratów",
+      body:
+        "Czasem okrąg jest zapisany po wymnożeniu nawiasów: $x^2 + y^2 - 6x + 4y - 3 = 0$. Żeby odczytać środek i promień, wróć do postaci z kwadratami – „uzupełnij do pełnego kwadratu”:\n\n" +
+        "• $x^2 - 6x = (x - 3)^2 - 9$ (połowa współczynnika przy $x$ to $3$, odejmujesz jej kwadrat),\n\n" +
+        "• $y^2 + 4y = (y + 2)^2 - 4$.\n\n" +
+        "Skrót: środek to $\\left(-\\frac{D}{2}, -\\frac{E}{2}\\right)$ dla $x^2 + y^2 + Dx + Ey + F = 0$. Równanie opisuje okrąg tylko wtedy, gdy po prawej wyjdzie liczba dodatnia.",
+      example: {
+        prompt: "Wyznacz środek i promień okręgu $x^2 + y^2 - 6x + 4y - 3 = 0$.",
+        solution:
+          "$(x - 3)^2 - 9 + (y + 2)^2 - 4 - 3 = 0$\n" +
+          "$(x - 3)^2 + (y + 2)^2 = 16$\n" +
+          "Środek $(3, -2)$, promień $4$.",
+      },
+      check: {
+        id: "ro-t6",
+        prompt: "Okrąg $x^2 + y^2 + 2x - 8y + 8 = 0$ ma:",
+        options: { A: "środek $(-1, 4)$ i promień $3$", B: "środek $(1, -4)$ i promień $3$", C: "środek $(-1, 4)$ i promień $9$", D: "środek $(2, -8)$ i promień $\\sqrt{8}$" },
+        correct: "A",
+        explanation: "$(x + 1)^2 - 1 + (y - 4)^2 - 16 + 8 = 0$, czyli $(x + 1)^2 + (y - 4)^2 = 9$.",
+        trap: "Środek to POŁOWA współczynników ze zmienionym znakiem: $\\left(-\\frac{2}{2}, \\frac{8}{2}\\right)$.",
       },
     },
   ],

@@ -18,6 +18,14 @@ const content: TopicContent = {
         guides: [sample((x) => x * x, -2.6, 2.6)],
         dots: [{ at: [0, 0] }, { at: [0, 2] }],
       },
+      check: {
+        id: "pw-t1",
+        prompt: "Wykres funkcji $g(x) = x^2 - 4$ powstaje z wykresu $f(x) = x^2$ przez przesunięcie:",
+        options: { A: "o $4$ jednostki w dół", B: "o $4$ jednostki w górę", C: "o $4$ jednostki w prawo", D: "o $4$ jednostki w lewo" },
+        correct: "A",
+        explanation: "Odjęcie $4$ od wartości funkcji obniża każdy punkt o $4$.",
+        trap: "Liczba dopisana „na zewnątrz” przesuwa w pionie, zgodnie ze znakiem.",
+      },
     },
     {
       title: "Przesunięcie w poziomie",
@@ -37,6 +45,14 @@ const content: TopicContent = {
         prompt: "Jak powstaje wykres funkcji $y = (x + 4)^2$ z wykresu $y = x^2$?",
         solution: "$(x + 4)^2 = f(x - (-4))$, więc $p = -4$: przesunięcie o $4$ jednostki w lewo.",
       },
+      check: {
+        id: "pw-t2",
+        prompt: "Wykres funkcji $y = (x - 3)^2$ powstaje z wykresu $y = x^2$ przez przesunięcie:",
+        options: { A: "o $3$ jednostki w prawo", B: "o $3$ jednostki w lewo", C: "o $3$ jednostki w dół", D: "o $3$ jednostki w górę" },
+        correct: "A",
+        explanation: "$f(x - 3)$ to przesunięcie w prawo o $3$ – wierzchołek wędruje z $(0, 0)$ do $(3, 0)$.",
+        trap: "Minus w środku nawiasu oznacza ruch w PRAWO – odwrotnie do znaku.",
+      },
     },
     {
       title: "Przesunięcie o wektor [p, q]",
@@ -47,6 +63,14 @@ const content: TopicContent = {
       example: {
         prompt: "Wykres $y = x^2$ przesunięto o wektor $[3, -2]$. Podaj wzór i wierzchołek nowej paraboli.",
         solution: "$y = (x - 3)^2 - 2$.\nWierzchołek: $(3, -2)$.",
+      },
+      check: {
+        id: "pw-t3",
+        prompt: "Wykres funkcji $y = x^2$ przesunięto o wektor $[-2, 5]$. Otrzymano wykres funkcji:",
+        options: { A: "$y = (x + 2)^2 + 5$", B: "$y = (x - 2)^2 + 5$", C: "$y = (x + 5)^2 - 2$", D: "$y = (x + 2)^2 - 5$" },
+        correct: "A",
+        explanation: "$p = -2$, $q = 5$: $y = (x - (-2))^2 + 5 = (x + 2)^2 + 5$.",
+        trap: "$(x - 2)^2$ to przesunięcie w prawo – a $p = -2$ oznacza ruch w lewo.",
       },
     },
     {
@@ -59,6 +83,14 @@ const content: TopicContent = {
         prompt: "Funkcja $f(x) = 2^x$. Zapisz wzory funkcji $-f(x)$ i $f(-x)$.",
         solution: "$-f(x) = -2^x$ – wykres pod osią $Ox$.\n$f(-x) = 2^{-x} = \\left(\\frac{1}{2}\\right)^x$ – funkcja malejąca.",
       },
+      check: {
+        id: "pw-t4",
+        prompt: "Funkcja $f(x) = x^2 - 2x$. Wzór funkcji $g(x) = f(-x)$ to:",
+        options: { A: "$g(x) = x^2 + 2x$", B: "$g(x) = -x^2 + 2x$", C: "$g(x) = -x^2 - 2x$", D: "$g(x) = x^2 - 2x$" },
+        correct: "A",
+        explanation: "$f(-x) = (-x)^2 - 2 \\cdot (-x) = x^2 + 2x$.",
+        trap: "$-x^2 + 2x$ to $-f(x)$ – odbicie względem osi $Ox$, a nie $Oy$.",
+      },
     },
     {
       title: "Punkty i miejsca zerowe po przekształceniu",
@@ -70,6 +102,46 @@ const content: TopicContent = {
       example: {
         prompt: "Funkcja $f$ ma miejsca zerowe $-1$ i $3$. Podaj miejsca zerowe funkcji $g(x) = f(x - 2)$ i $h(x) = f(-x)$.",
         solution: "$g$: przesunięcie o $2$ w prawo – miejsca zerowe $1$ i $5$.\n$h$: odbicie względem $Oy$ – miejsca zerowe $1$ i $-3$.",
+      },
+      check: {
+        id: "pw-t5",
+        prompt: "Punkt $(2, 5)$ należy do wykresu funkcji $f$. Do wykresu funkcji $g(x) = f(x - 3) + 1$ należy punkt:",
+        options: { A: "$(5, 6)$", B: "$(-1, 6)$", C: "$(5, 4)$", D: "$(-1, 4)$" },
+        correct: "A",
+        explanation: "Przesunięcie o wektor $[3, 1]$: $(2 + 3, 5 + 1) = (5, 6)$.",
+        trap: "$(-1, 6)$ – przesunięcie w poziomie w złą stronę.",
+      },
+    },
+    {
+      title: "Asymptota i zbiór wartości po przesunięciu",
+      body:
+        "Przesunięcie w pionie przenosi też poziomą „barierę”, do której wykres się zbliża. Wykres $y = 2^x$ zbliża się do osi $Ox$ ($y = 0$), ale jej nie dotyka – zbiór wartości to $(0, +\\infty)$.\n\n" +
+        "Po przesunięciu w dół o $3$ ($y = 2^x - 3$) barierą jest prosta $y = -3$, a zbiór wartości to $(-3, +\\infty)$.\n\n" +
+        "Przesunięcie w poziomie nie zmienia zbioru wartości – zmienia tylko to, gdzie leżą punkty. Na rysunku: przerywana $y = 2^x$ i ciągła $y = 2^x - 3$.",
+      plot: {
+        x: [-4, 3],
+        y: [-4, 5],
+        lines: [sample((x) => 2 ** x - 3, -4, 2.95)],
+        guides: [
+          sample((x) => 2 ** x, -4, 2.3),
+          [
+            [-4, -3],
+            [3, -3],
+          ],
+        ],
+        dots: [{ at: [0, -2] }],
+      },
+      example: {
+        prompt: "Podaj zbiór wartości funkcji $f(x) = 3^{x + 1} + 2$ i punkt, w którym jej wykres przecina prosta $x = -1$.",
+        solution: "$3^{x + 1} > 0$, więc $f(x) > 2$: zbiór wartości $(2, +\\infty)$.\n$f(-1) = 3^0 + 2 = 3$, punkt $(-1, 3)$.",
+      },
+      check: {
+        id: "pw-t6",
+        prompt: "Zbiorem wartości funkcji $f(x) = 2^x - 4$ jest:",
+        options: { A: "$(-4, +\\infty)$", B: "$(0, +\\infty)$", C: "$(4, +\\infty)$", D: "$\\langle -4, +\\infty)$" },
+        correct: "A",
+        explanation: "$2^x > 0$, więc $2^x - 4 > -4$; wartości $-4$ funkcja nie osiąga.",
+        trap: "Nawias przy $-4$ jest otwarty – wykres zbliża się do prostej $y = -4$, ale jej nie dotyka.",
       },
     },
   ],

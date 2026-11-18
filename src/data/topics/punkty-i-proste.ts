@@ -32,6 +32,14 @@ const content: TopicContent = {
         prompt: "Oblicz długość odcinka o końcach $A = (-1, 7)$ i $B = (5, -1)$.",
         solution: "Różnice: $5 - (-1) = 6$ i $-1 - 7 = -8$.\n$|AB| = \\sqrt{36 + 64} = 10$.",
       },
+      check: {
+        id: "pp-t1",
+        prompt: "Długość odcinka o końcach $A = (1, 2)$ i $B = (4, 6)$ jest równa:",
+        options: { A: "$5$", B: "$7$", C: "$25$", D: "$\\sqrt{7}$" },
+        correct: "A",
+        explanation: "$|AB| = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.",
+        trap: "$25$ to $|AB|^2$ – na końcu trzeba wyciągnąć pierwiastek.",
+      },
     },
     {
       title: "Środek odcinka",
@@ -42,6 +50,14 @@ const content: TopicContent = {
         prompt: "Wyznacz środek odcinka o końcach $A = (-3, 4)$ i $B = (5, 2)$.",
         solution: "$S = \\left(\\frac{-3 + 5}{2}, \\frac{4 + 2}{2}\\right) = (1, 3)$.",
       },
+      check: {
+        id: "pp-t2",
+        prompt: "Punkt $S = (2, -1)$ jest środkiem odcinka $AB$, a $A = (-1, 3)$. Wtedy punkt $B$ ma współrzędne:",
+        options: { A: "$(5, -5)$", B: "$\\left(\\frac{1}{2}, 1\\right)$", C: "$(-4, 7)$", D: "$(1, 2)$" },
+        correct: "A",
+        explanation: "$x_B = 2 \\cdot 2 - (-1) = 5$, $y_B = 2 \\cdot (-1) - 3 = -5$.",
+        trap: "$\\left(\\frac{1}{2}, 1\\right)$ to środek odcinka $AS$, a nie punkt $B$.",
+      },
     },
     {
       title: "Prosta przez dwa punkty",
@@ -51,6 +67,14 @@ const content: TopicContent = {
       example: {
         prompt: "Wyznacz równanie prostej przechodzącej przez punkty $A = (1, 2)$ i $B = (3, 8)$.",
         solution: "$a = \\frac{8 - 2}{3 - 1} = 3$.\nPunkt $A$: $2 = 3 \\cdot 1 + b$, więc $b = -1$.\nProsta: $y = 3x - 1$.",
+      },
+      check: {
+        id: "pp-t3",
+        prompt: "Prosta przechodząca przez punkty $(0, 3)$ i $(2, 7)$ ma równanie:",
+        options: { A: "$y = 2x + 3$", B: "$y = 3x + 2$", C: "$y = \\frac{1}{2}x + 3$", D: "$y = 2x + 7$" },
+        correct: "A",
+        explanation: "$a = \\frac{7 - 3}{2 - 0} = 2$, a punkt $(0, 3)$ daje od razu $b = 3$.",
+        trap: "$\\frac{1}{2}$ – odwrócony iloraz (zmiana $x$ przez zmianę $y$).",
       },
     },
     {
@@ -63,6 +87,14 @@ const content: TopicContent = {
         prompt: "Wyznacz prostą prostopadłą do $y = 3x + 1$, przechodzącą przez punkt $P = (6, 0)$.",
         solution: "$a = -\\frac{1}{3}$.\n$0 = -\\frac{1}{3} \\cdot 6 + b$, więc $b = 2$.\nProsta: $y = -\\frac{1}{3}x + 2$.",
       },
+      check: {
+        id: "pp-t4",
+        prompt: "Prosta równoległa do prostej $y = -2x + 5$, przechodząca przez punkt $(1, 1)$, ma równanie:",
+        options: { A: "$y = -2x + 3$", B: "$y = \\frac{1}{2}x + \\frac{1}{2}$", C: "$y = -2x + 1$", D: "$y = 2x - 1$" },
+        correct: "A",
+        explanation: "Równoległa: $a = -2$. $1 = -2 \\cdot 1 + b$, więc $b = 3$.",
+        trap: "$y = \\frac{1}{2}x + \\frac{1}{2}$ jest prostopadła, a nie równoległa.",
+      },
     },
     {
       title: "Punkt przecięcia prostych",
@@ -73,6 +105,33 @@ const content: TopicContent = {
       example: {
         prompt: "Wyznacz punkt przecięcia prostych $y = 2x - 1$ i $y = -x + 5$.",
         solution: "$2x - 1 = -x + 5 \\Rightarrow 3x = 6 \\Rightarrow x = 2$.\n$y = 2 \\cdot 2 - 1 = 3$, punkt $(2, 3)$.",
+      },
+      check: {
+        id: "pp-t5",
+        prompt: "Proste $y = x + 1$ i $y = 3x - 5$ przecinają się w punkcie:",
+        options: { A: "$(3, 4)$", B: "$(4, 3)$", C: "$(-3, -2)$", D: "$(2, 3)$" },
+        correct: "A",
+        explanation: "$x + 1 = 3x - 5$, więc $x = 3$ i $y = 4$.",
+        trap: "$(2, 3)$ leży tylko na pierwszej prostej – punkt przecięcia musi spełniać oba równania.",
+      },
+    },
+    {
+      title: "Odległość punktu od prostej",
+      body:
+        "Odległość punktu od prostej to długość najkrótszego odcinka – prostopadłego do tej prostej. Gdy prosta ma postać ogólną $Ax + By + C = 0$, a punkt to $P = (x_0, y_0)$:\n\n" +
+        "$$d = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$$\n\n" +
+        "Prostą $y = ax + b$ najpierw przepisz do postaci ogólnej: $ax - y + b = 0$ (wtedy $A = a$, $B = -1$, $C = b$).",
+      example: {
+        prompt: "Oblicz odległość punktu $P = (1, 2)$ od prostej $3x + 4y - 1 = 0$.",
+        solution: "$d = \\frac{|3 \\cdot 1 + 4 \\cdot 2 - 1|}{\\sqrt{9 + 16}}$\n$= \\frac{10}{5} = 2$.",
+      },
+      check: {
+        id: "pp-t6",
+        prompt: "Odległość początku układu współrzędnych od prostej $6x + 8y - 20 = 0$ jest równa:",
+        options: { A: "$2$", B: "$20$", C: "$10$", D: "$\\frac{1}{2}$" },
+        correct: "A",
+        explanation: "$d = \\frac{|0 + 0 - 20|}{\\sqrt{36 + 64}} = \\frac{20}{10} = 2$.",
+        trap: "$20$ – pominięty mianownik $\\sqrt{A^2 + B^2}$.",
       },
     },
   ],
