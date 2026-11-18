@@ -17,6 +17,7 @@ import { getDifficulty, type PracticeTask } from "@/data/topics";
 import { matchesAnswer } from "@/lib/calc";
 import { hapticError, hapticSuccess } from "@/lib/haptics";
 import { savePracticeTask, useProgress } from "@/lib/progress";
+import { recommendedLevel, taskLevel, type LevelProgress, type TaskLevel } from "@/lib/task-levels";
 import { useScratchNotes } from "@/lib/scratch-notes";
 import type { PracticeRecord } from "@/types/progress";
 import type { FormulaGroup } from "@/types/topic";
@@ -67,6 +68,11 @@ interface Props {
   formulaGroups: FormulaGroup[];
   /** Zadanie otwarte na starcie (np. z `?zadanie=`). */
   startId?: string | null;
+  /**
+   * Poziomy działu (zakładka „Zadania”): wybór poziomu nad listą zadań, postęp na każdym poziomie i wskazówka,
+   * gdy poziom jest opanowany. Bez tego – jedna lista (arkusz poprawek).
+   */
+  levels?: LevelProgress[];
 }
 
 /**
@@ -74,17 +80,29 @@ interface Props {
  * Zadania z działu (`PracticeSession`) i arkusz poprawek z błędów. Wynik zapisuje `savePracticeTask`
  * (poprawna odpowiedź usuwa zadanie z Pudełka porażek).
  */
-export default function TaskSession({ title, exitHref, exitLabel, tasks: sessionTasks, formulaGroups: groups, startId = null }: Props) {
+export default function TaskSession({ title, exitHref, exitLabel, tasks: sessionTasks, formulaGroups: groups, startId = null, levels }: Props) {
   const allTasks = sessionTasks.map((t) => t.task);
   const progress = useProgress();
 
   const [filter, setFilter] = useState<Filter>("all");
-  const [currentId, setCurrentId] = useState(() => allTasks.find((t) => t.id === startId)?.id ?? allTasks[0].id);
+  // poziom na starcie: poziom zadania z `?zadanie=`, inaczej pierwszy nieopanowany
+  // (postęp wczytuje się po otwarciu ekranu – zalecany poziom liczymy na bieżąco, dopóki uczeń sam nie wybierze)
+  const [chosen, setLevel] = useState<TaskLevel | null>(() => {
+    const start = allTasks.find((t) => t.id === startId);
+    return start && levels?.length ? taskLevel(start) : null;
+  });
+  const level: TaskLevel | null = levels?.length ? (chosen ?? recommendedLevel(levels)) : null;
+  const levelTasks = level === null ? allTasks : allTasks.filter((t) => taskLevel(t) === level);
+  const [currentId, setCurrentId] = useState(() => (allTasks.find((t) => t.id === startId) ?? levelTasks[0] ?? allTasks[0]).id);
   const [ui, setUi] = useState<Record<string, TaskUi>>({});
   const [template, setTemplate] = useState<ScratchTemplate>("grid");
   const [panel, setPanel] = useState<"formulas" | "explain" | null>(null);
 
-  const tasks = allTasks.filter((t) => filter === "all" || t.kind === filter);
+  // filtr rodzaju w obrębie poziomu; poziom bez zadań danego rodzaju – cała lista poziomu
+  const byKind = levelTasks.filter((t) => filter === "all" || t.kind === filter);
+  const tasks = byKind.length > 0 ? byKind : levelTasks;
+  const currentLevel = levels?.find((l) => l.level === level);
+  const nextLevel = currentLevel ? levels?.find((l) => l.level > currentLevel.level) : undefined;
   const task = tasks.find((t) => t.id === currentId) ?? tasks[0];
   const [notes, setNotes] = useScratchNotes(task.id);
   const index = tasks.indexOf(task);
@@ -103,6 +121,13 @@ export default function TaskSession({ title, exitHref, exitLabel, tasks: session
     setCurrentId(target.id);
     setPanel(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function pickLevel(next: TaskLevel) {
+    setLevel(next);
+    setFilter("all");
+    const first = allTasks.find((t) => taskLevel(t) === next && status(progress?.practice[t.id]) !== "solved") ?? allTasks.find((t) => taskLevel(t) === next);
+    if (first) go(first);
   }
 
   const entry = sessionTasks.find((t) => t.task.id === task.id)!;
@@ -154,7 +179,8 @@ export default function TaskSession({ title, exitHref, exitLabel, tasks: session
     await save(points, false);
   }
 
-  const level = getDifficulty(task.difficulty);
+  const difficultyLabel = getDifficulty(task.difficulty).label;
+  const taskLevelInfo = levels?.find((l) => l.level === taskLevel(task));
 
   return (
     <div className="flex min-h-dvh animate-fade-in flex-col bg-surface pt-[env(safe-area-inset-top)]">
@@ -180,6 +206,57 @@ export default function TaskSession({ title, exitHref, exitLabel, tasks: session
             </button>
             )}
           </div>
+
+          {levels && levels.length > 1 && (
+            <div role="radiogroup" aria-label="Poziom" className={`mt-3 grid gap-1.5 ${levels.length === 4 ? "grid-cols-4" : levels.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+              {levels.map((l) => {
+                const active = l.level === level;
+                return (
+                  <button
+                    key={l.level}
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => pickLevel(l.level)}
+                    className={`press flex min-h-14 flex-col items-start justify-between gap-1 rounded-xl border px-2.5 py-2 text-left transition-colors ${
+                      active ? "border-brand bg-brand-soft" : "border-line bg-card hover:border-brand/50"
+                    }`}
+                  >
+                    <span className="flex w-full items-center justify-between gap-1 text-[0.65rem] font-extrabold uppercase tracking-wider text-muted">
+                      Poziom {l.level}
+                      {l.state === "mastered" && <Icon name="checkCircle" className="h-3.5 w-3.5 text-good" />}
+                    </span>
+                    <span className={`text-xs font-extrabold leading-tight ${active ? "text-ink" : "text-body"}`}>{l.title}</span>
+                    <span className="h-1 w-full overflow-hidden rounded-full bg-subtle" aria-label={`Rozwiązane ${l.solved} z ${l.total}`}>
+                      <span className={`block h-full rounded-full ${l.state === "mastered" ? "bg-good" : "bg-brand"}`} style={{ width: `${(l.solved / l.total) * 100}%` }} />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {currentLevel && (
+            <p className="mt-2 text-xs text-muted">
+              {currentLevel.state === "mastered" && nextLevel ? (
+                <>
+                  <span className="font-bold text-good">Poziom {currentLevel.level} opanowany.</span>{" "}
+                  <button onClick={() => pickLevel(nextLevel.level)} className="font-bold text-brand underline">
+                    Przejdź do poziomu {nextLevel.level}: {nextLevel.title}
+                  </button>
+                </>
+              ) : currentLevel.state === "mastered" ? (
+                <span className="font-bold text-good">
+                  {levels?.every((l) => l.state === "mastered")
+                    ? "Wszystkie poziomy opanowane – świetna robota. Sprawdź się w arkuszu."
+                    : `Poziom ${currentLevel.level} opanowany.`}
+                </span>
+              ) : (
+                <>
+                  {currentLevel.description} Rozwiązane {currentLevel.solved}/{currentLevel.total}.
+                </>
+              )}
+            </p>
+          )}
 
           <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="flex gap-1 rounded-xl bg-subtle p-0.5" role="radiogroup" aria-label="Rodzaj zadań">
@@ -238,7 +315,7 @@ export default function TaskSession({ title, exitHref, exitLabel, tasks: session
               // zadanie z prawdziwego arkusza – źródło zamiast poziomu trudności (etykieta: „Matura CKE · maj 2024”)
               <span className="rounded-full bg-navy px-2.5 py-1 text-white">{(task.kind === "closed" ? task.question.label : task.task.label).replace("Matura CKE · ", "CKE · ")}</span>
             ) : (
-              <span className="rounded-full bg-subtle px-2.5 py-1 text-muted">{level.label}</span>
+              <span className="rounded-full bg-subtle px-2.5 py-1 text-muted">{taskLevelInfo ? `Poziom ${taskLevelInfo.level} · ${taskLevelInfo.title}` : difficultyLabel}</span>
             )}
             {entry.note && <span className="normal-case tracking-normal text-muted">{entry.note}</span>}
             {status(progress?.practice[task.id]) === "solved" && (

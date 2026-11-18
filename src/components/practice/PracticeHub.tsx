@@ -12,6 +12,7 @@ import { extendedTopics, practiceTasks, topics } from "@/data/topics";
 import { hapticTap } from "@/lib/haptics";
 import { useProgress } from "@/lib/progress";
 import { matchesQuery } from "@/lib/search";
+import { masteredCount, recommendedLevel, topicLevels } from "@/lib/task-levels";
 import type { Progress } from "@/types/progress";
 import type { Category, Topic } from "@/types/topic";
 
@@ -150,10 +151,14 @@ export default function PracticeHub() {
   );
 }
 
+/** Kolor kafelka poziomu: opanowany – sukces, zaczęty – akcent, nie zaczęty – neutralny. */
+const LEVEL_PILL = { mastered: "bg-good text-on-good", progress: "bg-brand-soft text-brand", none: "bg-subtle text-muted" } as const;
+
 function TopicTasksCard({ topic, progress }: { topic: Topic; progress: Progress | null }) {
   const tasks = practiceTasks(topic);
-  const closed = tasks.filter((t) => t.kind === "closed").length;
-  const open = tasks.length - closed;
+  const levels = topicLevels(topic, progress);
+  const now = levels.find((l) => l.level === recommendedLevel(levels));
+  const allMastered = levels.length > 0 && masteredCount(levels) === levels.length;
   const solved = tasks.filter((t) => {
     const record = progress?.practice[t.id];
     return record && record.points === record.maxPoints;
@@ -173,9 +178,22 @@ function TopicTasksCard({ topic, progress }: { topic: Topic; progress: Progress 
         </div>
         <Icon name="chevron" className="h-5 w-5 shrink-0 text-faint transition-transform group-hover:translate-x-0.5" />
       </div>
-      <div className="flex flex-wrap gap-1.5 text-xs font-bold">
-        <span className="rounded-full bg-brand-soft px-2.5 py-1 text-brand">{closed} zamkniętych</span>
-        <span className="rounded-full bg-subtle px-2.5 py-1 text-body">{open} otwarte</span>
+      {/* poziomy 1–4: kolor mówi, co opanowane, a podpis – od którego poziomu zacząć */}
+      <div className="flex items-center gap-1.5">
+        {levels.map((l) => (
+          <span
+            key={l.level}
+            title={`Poziom ${l.level} · ${l.title}: ${l.solved}/${l.total}`}
+            className={`flex h-7 min-w-7 items-center justify-center rounded-lg text-xs font-extrabold ${LEVEL_PILL[l.state]} ${
+              l.level === now?.level && !allMastered ? "ring-2 ring-brand ring-offset-1 ring-offset-card" : ""
+            }`}
+          >
+            {l.state === "mastered" ? <Icon name="check" className="h-3.5 w-3.5" /> : l.level}
+          </span>
+        ))}
+        <span className="ml-1 min-w-0 truncate text-xs font-semibold text-muted">
+          {allMastered ? "Wszystkie poziomy opanowane" : now ? `Teraz: poziom ${now.level} · ${now.title}` : ""}
+        </span>
       </div>
       <div>
         <div className="h-1.5 overflow-hidden rounded-full bg-subtle">
