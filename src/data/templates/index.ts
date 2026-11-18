@@ -100,6 +100,27 @@ import {
   simpleRationalEquation,
   vertexCoordinates,
 } from "@/data/templates/poziom-1-2";
+import {
+  basicCounting,
+  bernoulliSixes,
+  chordLength,
+  circumcircleRadius,
+  coneFromSlant,
+  cubeVolumeSurface,
+  cubicRoots,
+  cuboidDiagonal,
+  digitSumCount,
+  geometricSeriesSum,
+  incircleRadius,
+  oneRootParameter,
+  parallelLinesDistance,
+  sqrtDifferenceLimit,
+  tangentIntercept,
+  trigExactValues,
+  trigQuadraticCount,
+  twoBallsAtOnce,
+  twoSameSignRoots,
+} from "@/data/templates/rozszerzenie-poziomy";
 import { graphSignSet, inconsistentSystem, interceptTriangle, largestAngle, rhombusHeight } from "@/data/templates/poziom-3-cd";
 import { diceSum, divisibleDraw, divisibleOrOpen, gradesMean, statsTrueFalse, urn } from "@/data/templates/prawdopodobienstwo";
 import { agesProblem, intersectLines, solveSystem, ticketsProblem } from "@/data/templates/uklady-rownan";
@@ -334,21 +355,72 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [polyRemainder, OPEN],
       [polyRootParameter, OPEN],
+      [cubicRoots, OPEN],
     ],
   },
-  "rz-parametr": { open: [[quadraticParameter, OPEN]] },
-  "rz-granice": { open: [[sequenceLimit, OPEN]] },
+  "rz-parametr": {
+    open: [
+      [quadraticParameter, OPEN],
+      [oneRootParameter, OPEN],
+      [twoSameSignRoots, OPEN],
+    ],
+  },
+  "rz-granice": {
+    open: [
+      [sequenceLimit, OPEN],
+      [sqrtDifferenceLimit, OPEN],
+      [geometricSeriesSum, OPEN],
+    ],
+  },
   "rz-pochodna": {
     open: [
       [derivativeValue, OPEN],
       [localMinimum, OPEN],
+      [tangentIntercept, OPEN],
     ],
   },
-  "rz-trygonometria": { open: [[doubleAngle, OPEN]] },
-  "rz-planimetria": { open: [[sineLaw, OPEN]] },
-  "rz-geometria-analityczna": { open: [[pointLineDistance, OPEN]] },
-  "rz-kombinatoryka": { open: [[binomialCoefficient, OPEN]] },
-  "rz-prawdopodobienstwo": { open: [[conditionalDice, OPEN]] },
+  "rz-trygonometria": {
+    open: [
+      [doubleAngle, OPEN],
+      [trigExactValues, OPEN],
+      [trigQuadraticCount, OPEN],
+    ],
+  },
+  "rz-planimetria": {
+    open: [
+      [sineLaw, OPEN],
+      [incircleRadius, OPEN],
+      [circumcircleRadius, OPEN],
+    ],
+  },
+  "rz-geometria-analityczna": {
+    open: [
+      [pointLineDistance, OPEN],
+      [parallelLinesDistance, OPEN],
+      [chordLength, OPEN],
+    ],
+  },
+  "rz-stereometria": {
+    open: [
+      [cubeVolumeSurface, OPEN],
+      [cuboidDiagonal, OPEN],
+      [coneFromSlant, OPEN],
+    ],
+  },
+  "rz-kombinatoryka": {
+    open: [
+      [binomialCoefficient, OPEN],
+      [basicCounting, OPEN],
+      [digitSumCount, OPEN],
+    ],
+  },
+  "rz-prawdopodobienstwo": {
+    open: [
+      [conditionalDice, OPEN],
+      [twoBallsAtOnce, OPEN],
+      [bernoulliSixes, OPEN],
+    ],
+  },
 };
 
 const cache = new Map<string, GeneratedTasks>();
