@@ -13,7 +13,8 @@ const CKE = EXAMS.filter((e) => e.kind === "cke");
 const maxPoints = (exam: (typeof CKE)[number]) => {
   const year = exam.year!;
   if (exam.level !== "podstawowy") return 50;
-  if (isFormula2015(exam)) return year === 2021 || year === 2022 ? 45 : 50;
+  // formuła 2015: 2021–2022 – 45 pkt (okrojone wymagania), maj 2023 dla starszej podstawy – 46, wcześniej 50
+  if (isFormula2015(exam)) return year === 2023 ? 46 : year === 2021 || year === 2022 ? 45 : 50;
   // formuła 2023: arkusze z lat 2023–2024 (także pokazowe i diagnostyczne z 2022) – 46 pkt, od 2025 – 50
   return year >= 2025 ? 50 : 46;
 };
@@ -374,5 +375,22 @@ describe("matura podstawowa maj 2015 (formuła 2015) – klucz wersji I", () => 
     expect(accepts("32", "144+384√2")).toBe("correct");
     expect(accepts("33", "5/23")).toBe("correct");
     expect(accepts("34", "11")).toBe("correct");
+  });
+});
+
+describe("matura podstawowa maj 2023 w formule 2015 (46 pkt) – klucz wersji A", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2023-maj-f2015")!;
+
+  it("formuła 2015, zadania zamknięte 1–29 i wyniki otwartych", () => {
+    expect(isFormula2015(exam)).toBe(true);
+    const key = exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("");
+    expect(key).toBe("DAAADCDABCADCADCDABBCADBABCCB");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("30", "-3 < x < 1")).toBe("correct");
+    expect(accepts("31", "750")).toBe("correct");
+    expect(accepts("33", "120")).toBe("correct");
+    expect(accepts("34", "-4/3; -13/3")).toBe("correct");
+    expect(accepts("35", "6/64")).toBe("correct");
+    expect(accepts("36", "24+90√3; 60√3")).toBe("correct");
   });
 });
