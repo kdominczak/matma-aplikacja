@@ -14,6 +14,14 @@ const content: TopicContent = {
         prompt: "Dwa boki trójkąta mają długości $8$ i $5$, a kąt między nimi $150^\\circ$. Oblicz pole trójkąta.",
         solution: "$\\sin 150^\\circ = \\sin 30^\\circ = \\frac{1}{2}$.\n$P = \\frac{1}{2} \\cdot 8 \\cdot 5 \\cdot \\frac{1}{2} = 10$.",
       },
+      check: {
+        id: "tc-t1",
+        prompt: "Dwa boki trójkąta mają długości $6$ i $10$, a kąt między nimi $60^\\circ$. Pole trójkąta jest równe:",
+        options: { A: "$15\\sqrt{3}$", B: "$30\\sqrt{3}$", C: "$15$", D: "$30$" },
+        correct: "A",
+        explanation: "$P = \\frac{1}{2} \\cdot 6 \\cdot 10 \\cdot \\frac{\\sqrt{3}}{2} = 15\\sqrt{3}$.",
+        trap: "$15$ – użyte $\\sin 30^\\circ = \\frac{1}{2}$ zamiast $\\sin 60^\\circ$.",
+      },
     },
     {
       title: "Twierdzenie cosinusów",
@@ -24,6 +32,14 @@ const content: TopicContent = {
       example: {
         prompt: "Dwa boki trójkąta mają długości $4$ i $6$, a kąt między nimi $60^\\circ$. Oblicz trzeci bok.",
         solution: "$c^2 = 16 + 36 - 2 \\cdot 4 \\cdot 6 \\cdot \\frac{1}{2} = 28$.\n$c = \\sqrt{28} = 2\\sqrt{7}$.",
+      },
+      check: {
+        id: "tc-t2",
+        prompt: "Dwa boki trójkąta mają długości $3$ i $5$, a kąt między nimi $120^\\circ$. Trzeci bok ma długość:",
+        options: { A: "$7$", B: "$\\sqrt{19}$", C: "$49$", D: "$\\sqrt{34}$" },
+        correct: "A",
+        explanation: "$c^2 = 9 + 25 - 2 \\cdot 3 \\cdot 5 \\cdot \\left(-\\frac{1}{2}\\right) = 34 + 15 = 49$, $c = 7$.",
+        trap: "$\\sqrt{19}$ – zgubiony minus: $\\cos 120^\\circ = -\\frac{1}{2}$, więc odejmujemy liczbę ujemną.",
       },
     },
     {
@@ -38,6 +54,14 @@ const content: TopicContent = {
           "Największy kąt leży naprzeciw najdłuższego boku ($7$).\n" +
           "$\\cos\\gamma = \\frac{9 + 25 - 49}{2 \\cdot 3 \\cdot 5} = \\frac{-15}{30} = -\\frac{1}{2}$, więc $\\gamma = 120^\\circ$.",
       },
+      check: {
+        id: "tc-t3",
+        prompt: "Trójkąt ma boki $5$, $7$ i $8$. Kąt leżący naprzeciw boku $7$ ma miarę:",
+        options: { A: "$60^\\circ$", B: "$120^\\circ$", C: "$30^\\circ$", D: "$45^\\circ$" },
+        correct: "A",
+        explanation: "$\\cos\\gamma = \\frac{25 + 64 - 49}{2 \\cdot 5 \\cdot 8} = \\frac{40}{80} = \\frac{1}{2}$, więc $\\gamma = 60^\\circ$.",
+        trap: "W liczniku odejmujesz kwadrat boku LEŻĄCEGO NAPRZECIW szukanego kąta.",
+      },
     },
     {
       title: "Ostrokątny, prostokątny czy rozwartokątny?",
@@ -51,6 +75,14 @@ const content: TopicContent = {
         prompt: "Jaki jest trójkąt o bokach $4$, $5$ i $7$?",
         solution: "$7^2 = 49$, a $4^2 + 5^2 = 41$.\n$49 > 41$ – trójkąt jest rozwartokątny.",
       },
+      check: {
+        id: "tc-t4",
+        prompt: "Trójkąt o bokach $6$, $7$ i $10$ jest:",
+        options: { A: "rozwartokątny", B: "ostrokątny", C: "prostokątny", D: "równoramienny" },
+        correct: "A",
+        explanation: "$10^2 = 100 > 36 + 49 = 85$ – największy kąt jest rozwarty.",
+        trap: "Porównuj kwadrat NAJDŁUŻSZEGO boku z sumą kwadratów pozostałych.",
+      },
     },
     {
       title: "Kąt z pola – dwie odpowiedzi",
@@ -61,6 +93,34 @@ const content: TopicContent = {
       example: {
         prompt: "Boki trójkąta mają długości $4$ i $6$, a pole jest równe $6$. Jaki może być kąt między nimi?",
         solution: "$6 = \\frac{1}{2} \\cdot 4 \\cdot 6 \\cdot \\sin\\gamma \\Rightarrow \\sin\\gamma = \\frac{1}{2}$.\n$\\gamma = 30^\\circ$ albo $\\gamma = 150^\\circ$.",
+      },
+      check: {
+        id: "tc-t5",
+        prompt: "Dwa boki trójkąta mają długości $4$ i $5$, a jego pole jest równe $5$. Kąt między tymi bokami może mieć miarę:",
+        options: { A: "$30^\\circ$ lub $150^\\circ$", B: "tylko $30^\\circ$", C: "$60^\\circ$ lub $120^\\circ$", D: "tylko $150^\\circ$" },
+        correct: "A",
+        explanation: "$5 = \\frac{1}{2} \\cdot 4 \\cdot 5 \\cdot \\sin\\gamma$, więc $\\sin\\gamma = \\frac{1}{2}$ – kąt $30^\\circ$ albo $150^\\circ$.",
+        trap: "Sinus ma tę samą wartość dla kąta ostrego i rozwartego – bez dodatkowej informacji są dwie możliwości.",
+      },
+    },
+    {
+      title: "Twierdzenie sinusów",
+      body:
+        "W każdym trójkącie stosunek boku do sinusa kąta **leżącego naprzeciw** jest taki sam i równy średnicy okręgu opisanego:\n\n" +
+        "$$\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta} = \\frac{c}{\\sin\\gamma} = 2R$$\n\n" +
+        "Kiedy go używać? Gdy znasz bok i kąt naprzeciw niego (para „bok – kąt naprzeciw”), a szukasz innego boku albo promienia okręgu opisanego. " +
+        "Gdy znasz dwa boki i kąt **między** nimi – to zadanie dla twierdzenia cosinusów.",
+      example: {
+        prompt: "W trójkącie bok $a = 6$ leży naprzeciw kąta $30^\\circ$. Oblicz promień okręgu opisanego.",
+        solution: "$2R = \\frac{6}{\\sin 30^\\circ} = \\frac{6}{\\frac{1}{2}} = 12$.\n$R = 6$.",
+      },
+      check: {
+        id: "tc-t6",
+        prompt: "Bok trójkąta o długości $10$ leży naprzeciw kąta $45^\\circ$. Promień okręgu opisanego na tym trójkącie jest równy:",
+        options: { A: "$5\\sqrt{2}$", B: "$10\\sqrt{2}$", C: "$5$", D: "$10$" },
+        correct: "A",
+        explanation: "$2R = \\frac{10}{\\frac{\\sqrt{2}}{2}} = 10\\sqrt{2}$, więc $R = 5\\sqrt{2}$.",
+        trap: "$10\\sqrt{2}$ to $2R$ – średnica, a nie promień.",
       },
     },
   ],

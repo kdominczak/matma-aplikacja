@@ -16,6 +16,14 @@ const content: TopicContent = {
         prompt: "Sześcian ma krawędź $4$. Oblicz jego przekątną, pole powierzchni i objętość.",
         solution: "Przekątna: $d = 4\\sqrt{3}$.\nPole: $P_c = 6 \\cdot 16 = 96$.\nObjętość: $V = 4^3 = 64$.",
       },
+      check: {
+        id: "gp-t1",
+        prompt: "Przekątna sześcianu ma długość $4\\sqrt{3}$. Pole powierzchni całkowitej tego sześcianu jest równe:",
+        options: { A: "$96$", B: "$64$", C: "$48$", D: "$16$" },
+        correct: "A",
+        explanation: "$a\\sqrt{3} = 4\\sqrt{3}$, więc $a = 4$ i $P_c = 6 \\cdot 16 = 96$.",
+        trap: "$64$ to objętość ($4^3$), a pytanie dotyczy pola.",
+      },
     },
     {
       title: "Ostrosłupy",
@@ -32,6 +40,58 @@ const content: TopicContent = {
           "$P_b = 4 \\cdot \\frac{1}{2} \\cdot 6 \\cdot 5 = 60$, $P_c = 36 + 60 = 96$.\n" +
           "$V = \\frac{1}{3} \\cdot 36 \\cdot 4 = 48$.",
       },
+      plot: {
+        axes: false,
+        fontScale: 1.2,
+        x: [-0.4, 3.4],
+        y: [-0.45, 2.75],
+        lines: [
+          [
+            [0, 0],
+            [1.9, 0],
+            [2.85, 0.65],
+          ],
+          [
+            [0, 0],
+            [1.43, 2.4],
+            [1.9, 0],
+          ],
+          [
+            [1.43, 2.4],
+            [2.85, 0.65],
+          ],
+        ],
+        guides: [
+          [
+            [0, 0],
+            [0.95, 0.65],
+            [2.85, 0.65],
+          ],
+          [
+            [1.43, 2.4],
+            [0.95, 0.65],
+          ],
+          [
+            [1.43, 2.4],
+            [1.43, 0.33],
+            [0, 0],
+          ],
+        ],
+        dots: [{ at: [1.43, 0.33] }],
+        labels: [
+          { at: [1.43, 2.6], text: "S" },
+          { at: [1.6, 0.25], text: "O", anchor: "start" },
+          { at: [1.33, 1.3], text: "H", anchor: "end" },
+        ],
+      },
+      check: {
+        id: "gp-t2",
+        prompt: "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $5$. Jego objętość jest równa:",
+        options: { A: "$60$", B: "$180$", C: "$30$", D: "$20$" },
+        correct: "A",
+        explanation: "$V = \\frac{1}{3} \\cdot 36 \\cdot 5 = 60$.",
+        trap: "$180$ – pominięte $\\frac{1}{3}$ (tak liczy się graniastosłup).",
+      },
     },
     {
       title: "Kąty w bryłach",
@@ -44,6 +104,14 @@ const content: TopicContent = {
         solution:
           "Przekątna podstawy: $d_p = 3\\sqrt{2}$.\n" +
           "$\\operatorname{tg} \\alpha = \\frac{3\\sqrt{2}}{3\\sqrt{2}} = 1$, więc $\\alpha = 45^\\circ$.",
+      },
+      check: {
+        id: "gp-t3",
+        prompt: "Przekątna sześcianu tworzy z płaszczyzną podstawy kąt $\\alpha$. Wtedy $\\operatorname{tg}\\alpha$ jest równy:",
+        options: { A: "$\\frac{\\sqrt{2}}{2}$", B: "$1$", C: "$\\sqrt{2}$", D: "$\\frac{\\sqrt{3}}{3}$" },
+        correct: "A",
+        explanation: "Wysokość $a$, rzut przekątnej to przekątna podstawy $a\\sqrt{2}$: $\\operatorname{tg}\\alpha = \\frac{a}{a\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$.",
+        trap: "$1$ to kąt przekątnej ŚCIANY z krawędzią ($45^\\circ$), a nie przekątnej bryły.",
       },
     },
     {
@@ -60,6 +128,14 @@ const content: TopicContent = {
           "$P_c = \\pi r^2 + \\pi r l = 36\\pi + 60\\pi = 96\\pi$.\n" +
           "$V = \\frac{1}{3}\\pi \\cdot 36 \\cdot 8 = 96\\pi$.",
       },
+      check: {
+        id: "gp-t4",
+        prompt: "Stożek ma promień podstawy $3$ i tworzącą $5$. Jego objętość jest równa:",
+        options: { A: "$12\\pi$", B: "$36\\pi$", C: "$15\\pi$", D: "$45\\pi$" },
+        correct: "A",
+        explanation: "$H = \\sqrt{25 - 9} = 4$, $V = \\frac{1}{3}\\pi \\cdot 9 \\cdot 4 = 12\\pi$.",
+        trap: "$15\\pi$ to pole boczne $\\pi r l$; $45\\pi$ – objętość policzona z tworzącą zamiast wysokości.",
+      },
     },
     {
       title: "Kula",
@@ -70,6 +146,31 @@ const content: TopicContent = {
       example: {
         prompt: "Pole powierzchni kuli jest równe $100\\pi$. Oblicz jej objętość.",
         solution: "$4\\pi r^2 = 100\\pi \\Rightarrow r^2 = 25 \\Rightarrow r = 5$.\n$V = \\frac{4}{3}\\pi \\cdot 125 = \\frac{500}{3}\\pi$.",
+      },
+      check: {
+        id: "gp-t5",
+        prompt: "Objętość kuli jest równa $36\\pi$. Pole jej powierzchni jest równe:",
+        options: { A: "$36\\pi$", B: "$9\\pi$", C: "$12\\pi$", D: "$108\\pi$" },
+        correct: "A",
+        explanation: "$\\frac{4}{3}\\pi r^3 = 36\\pi$, więc $r^3 = 27$, $r = 3$ i $P = 4\\pi \\cdot 9 = 36\\pi$.",
+        trap: "$9\\pi$ to pole koła wielkiego ($\\pi r^2$), a sfera ma pole cztery razy większe.",
+      },
+    },
+    {
+      title: "Bryły podobne: skala, pole, objętość",
+      body:
+        "Gdy wszystkie wymiary bryły zwiększysz $k$ razy (bryła podobna w skali $k$):\n\n" +
+        "• długości (krawędzie, wysokości) rosną $k$ razy,\n\n" +
+        "• pola (powierzchnie) – $k^2$ razy,\n\n" +
+        "• objętość – $k^3$ razy.\n\n" +
+        "Przykład: sześcian o krawędzi $2$ razy dłuższej ma pole $4$ razy, a objętość $8$ razy większą. To samo działa dla kul, stożków, walców – o ile zmieniasz wszystkie wymiary naraz.",
+      check: {
+        id: "gp-t6",
+        prompt: "Promień kuli $K_2$ jest $3$ razy większy od promienia kuli $K_1$. Objętość $K_2$ jest większa od objętości $K_1$:",
+        options: { A: "$27$ razy", B: "$9$ razy", C: "$3$ razy", D: "$6$ razy" },
+        correct: "A",
+        explanation: "Objętość rośnie $k^3 = 3^3 = 27$ razy.",
+        trap: "$9$ razy rośnie POLE powierzchni ($k^2$), a nie objętość.",
       },
     },
   ],

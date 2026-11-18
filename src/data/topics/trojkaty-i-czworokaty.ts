@@ -29,6 +29,14 @@ const content: TopicContent = {
         ],
         dots: [{ at: [0, 0] }, { at: [4, 0] }, { at: [0, 3] }],
       },
+      check: {
+        id: "tk-t1",
+        prompt: "Przyprostokątne trójkąta prostokątnego mają długości $8$ i $15$. Przeciwprostokątna ma długość:",
+        options: { A: "$17$", B: "$23$", C: "$\\sqrt{23}$", D: "$289$" },
+        correct: "A",
+        explanation: "$c^2 = 64 + 225 = 289$, więc $c = 17$.",
+        trap: "$23$ to $8 + 15$ – Pitagoras dodaje kwadraty, nie same boki.",
+      },
     },
     {
       title: "Trójkąty, które trzeba znać",
@@ -41,6 +49,14 @@ const content: TopicContent = {
       example: {
         prompt: "W trójkącie prostokątnym o kątach $30^\\circ$ i $60^\\circ$ przeciwprostokątna ma długość $10$. Oblicz przyprostokątne.",
         solution: "Naprzeciw kąta $30^\\circ$: $\\frac{10}{2} = 5$.\nDruga przyprostokątna: $5\\sqrt{3}$.",
+      },
+      check: {
+        id: "tk-t2",
+        prompt: "Wysokość trójkąta równobocznego o boku $4$ jest równa:",
+        options: { A: "$2\\sqrt{3}$", B: "$4\\sqrt{3}$", C: "$\\sqrt{3}$", D: "$4\\sqrt{2}$" },
+        correct: "A",
+        explanation: "$h = \\frac{a\\sqrt{3}}{2} = \\frac{4\\sqrt{3}}{2} = 2\\sqrt{3}$.",
+        trap: "$4\\sqrt{3}$ – zapomniane dzielenie przez $2$.",
       },
     },
     {
@@ -58,6 +74,14 @@ const content: TopicContent = {
           "Pole: $P = \\frac{10 \\cdot 24}{2} = 120$.\n" +
           "Bok z połówek przekątnych: $\\sqrt{5^2 + 12^2} = 13$, więc obwód $4 \\cdot 13 = 52$.",
       },
+      check: {
+        id: "tk-t3",
+        prompt: "Podstawy trapezu mają długości $10$ i $6$, a wysokość – $4$. Pole trapezu jest równe:",
+        options: { A: "$32$", B: "$64$", C: "$240$", D: "$16$" },
+        correct: "A",
+        explanation: "$P = \\frac{(10 + 6) \\cdot 4}{2} = 32$.",
+        trap: "$64$ – zapomniane dzielenie przez $2$ (to średnia podstaw razy wysokość).",
+      },
     },
     {
       title: "Podobieństwo trójkątów",
@@ -68,6 +92,14 @@ const content: TopicContent = {
       example: {
         prompt: "Obwody dwóch trójkątów podobnych są równe $12$ i $18$. Pole mniejszego jest równe $8$. Oblicz pole większego.",
         solution: "Skala: $k = \\frac{18}{12} = \\frac{3}{2}$.\nPole: $8 \\cdot k^2 = 8 \\cdot \\frac{9}{4} = 18$.",
+      },
+      check: {
+        id: "tk-t4",
+        prompt: "Trójkąt $T_2$ jest podobny do trójkąta $T_1$ w skali $3$. Pole $T_1$ jest równe $5$. Pole $T_2$ jest równe:",
+        options: { A: "$45$", B: "$15$", C: "$135$", D: "$25$" },
+        correct: "A",
+        explanation: "Pola zmieniają się $k^2 = 9$ razy: $5 \\cdot 9 = 45$.",
+        trap: "$15$ – pole pomnożone przez skalę $k$, a nie przez $k^2$.",
       },
     },
     {
@@ -80,6 +112,66 @@ const content: TopicContent = {
       example: {
         prompt: "W układzie z twierdzenia Talesa $|OA| = 3$, $|AC| = 6$ i $|AB| = 4$. Oblicz $|CD|$.",
         solution: "$|OC| = 3 + 6 = 9$.\n$\\frac{|AB|}{|CD|} = \\frac{|OA|}{|OC|} = \\frac{3}{9}$, więc $|CD| = 12$.",
+      },
+      plot: {
+        axes: false,
+        fontScale: 1.2,
+        x: [-0.6, 7.5],
+        y: [-0.8, 4.4],
+        lines: [
+          [
+            [0, 0],
+            [7.2, 0],
+          ],
+          [
+            [0, 0],
+            [6, 4],
+          ],
+          [
+            [2, 0],
+            [1.5, 1],
+          ],
+          [
+            [6, 0],
+            [4.5, 3],
+          ],
+        ],
+        dots: [{ at: [0, 0] }, { at: [2, 0] }, { at: [6, 0] }, { at: [1.5, 1] }, { at: [4.5, 3] }],
+        labels: [
+          { at: [-0.25, -0.1], text: "O", anchor: "end" },
+          { at: [2, -0.55], text: "A" },
+          { at: [6, -0.55], text: "C" },
+          { at: [1.3, 1.35], text: "B", anchor: "end" },
+          { at: [4.3, 3.35], text: "D", anchor: "end" },
+        ],
+      },
+      check: {
+        id: "tk-t5",
+        prompt: "Proste $AB$ i $CD$ są równoległe, punkty $A$, $C$ leżą na jednym ramieniu kąta o wierzchołku $O$, a $B$, $D$ – na drugim. $|OA| = 2$, $|AC| = 4$, $|AB| = 3$. Wtedy $|CD|$ jest równe:",
+        options: { A: "$9$", B: "$6$", C: "$4{,}5$", D: "$12$" },
+        correct: "A",
+        explanation: "$|OC| = 2 + 4 = 6$, a $\\frac{|CD|}{|AB|} = \\frac{|OC|}{|OA|} = 3$, więc $|CD| = 9$.",
+        trap: "$6$ – użyte $\\frac{|AC|}{|OA|} = 2$, a odcinki równoległe porównuje się z CAŁYMI odcinkami od wierzchołka.",
+      },
+    },
+    {
+      title: "Kąty w trójkątach i czworokątach",
+      body:
+        "• Suma kątów trójkąta to $180^\\circ$, czworokąta – $360^\\circ$.\n\n" +
+        "• W trójkącie równoramiennym kąty przy podstawie są równe – wystarczy znać jeden kąt, by policzyć pozostałe.\n\n" +
+        "• W równoległoboku (i rombie) kąty przeciwległe są równe, a sąsiednie sumują się do $180^\\circ$.\n\n" +
+        "• Kąt zewnętrzny trójkąta jest równy sumie dwóch kątów wewnętrznych do niego nieprzyległych.",
+      example: {
+        prompt: "W trójkącie równoramiennym kąt przy podstawie ma $50^\\circ$. Oblicz kąt między ramionami.",
+        solution: "Kąty przy podstawie: $50^\\circ$ i $50^\\circ$.\n$180^\\circ - 2 \\cdot 50^\\circ = 80^\\circ$.",
+      },
+      check: {
+        id: "tk-t6",
+        prompt: "W trójkącie równoramiennym kąt między ramionami ma miarę $40^\\circ$. Kąt przy podstawie ma miarę:",
+        options: { A: "$70^\\circ$", B: "$140^\\circ$", C: "$40^\\circ$", D: "$50^\\circ$" },
+        correct: "A",
+        explanation: "$\\frac{180^\\circ - 40^\\circ}{2} = 70^\\circ$.",
+        trap: "$140^\\circ$ to suma OBU kątów przy podstawie – każdy jest jej połową.",
       },
     },
   ],
