@@ -19,6 +19,7 @@ import { CKE_2017_MAJ, TOPICS_2017_MAJ } from "@/data/cke/matura-2017-maj";
 import { CKE_2016_MAJ, TOPICS_2016_MAJ } from "@/data/cke/matura-2016-maj";
 import { CKE_2015_MAJ, TOPICS_2015_MAJ } from "@/data/cke/matura-2015-maj";
 import { CKE_2023_MAJ_F2015, TOPICS_2023_MAJ_F2015 } from "@/data/cke/matura-2023-maj-formula-2015";
+import { CKE_2021_MARZEC_DIAGNOSTYCZNA, TOPICS_2021_MARZEC_DIAGNOSTYCZNA } from "@/data/cke/matura-2021-marzec-diagnostyczna";
 import { CKE_HELP } from "@/data/cke/podpowiedzi";
 import type { PracticeTask } from "@/data/topics";
 import type { ExamSheet } from "@/types/exam";
@@ -27,7 +28,7 @@ import type { ExamSheet } from "@/types/exam";
 // Pliki arkuszy importują z `@/data/topics` tylko typy – ten moduł może więc czytać `src/data/topics/index.ts`
 // (zadania CKE w zakładce „Zadania”) bez zapętlenia importów.
 
-export const CKE_SHEETS: ExamSheet[] = [CKE_2026_MAJ, CKE_2026_MAJ_R, CKE_2026_MARZEC_PROBNA, CKE_2025_MAJ, CKE_2025_MAJ_R, CKE_2024_MAJ, CKE_2024_MAJ_R, CKE_2023_MAJ, CKE_2023_MAJ_R, CKE_2022_MAJ, CKE_2021_MAJ, CKE_2020_CZERWIEC, CKE_2022_MARZEC_POKAZOWA, CKE_2022_WRZESIEN_DIAGNOSTYCZNA, CKE_2022_MARZEC_POKAZOWA_R, CKE_2019_MAJ, CKE_2018_MAJ, CKE_2017_MAJ, CKE_2016_MAJ, CKE_2015_MAJ, CKE_2023_MAJ_F2015];
+export const CKE_SHEETS: ExamSheet[] = [CKE_2026_MAJ, CKE_2026_MAJ_R, CKE_2026_MARZEC_PROBNA, CKE_2025_MAJ, CKE_2025_MAJ_R, CKE_2024_MAJ, CKE_2024_MAJ_R, CKE_2023_MAJ, CKE_2023_MAJ_R, CKE_2022_MAJ, CKE_2021_MAJ, CKE_2020_CZERWIEC, CKE_2022_MARZEC_POKAZOWA, CKE_2022_WRZESIEN_DIAGNOSTYCZNA, CKE_2022_MARZEC_POKAZOWA_R, CKE_2019_MAJ, CKE_2018_MAJ, CKE_2017_MAJ, CKE_2016_MAJ, CKE_2015_MAJ, CKE_2023_MAJ_F2015, CKE_2021_MARZEC_DIAGNOSTYCZNA];
 
 /**
  * Dział każdego zadania (numer z arkusza → id działu). Zadania „wybór” i dowody też mają dział (porządek),
@@ -35,6 +36,7 @@ export const CKE_SHEETS: ExamSheet[] = [CKE_2026_MAJ, CKE_2026_MAJ_R, CKE_2026_M
  * Działy rozszerzenia (`rz-…`) tylko dla arkuszy rozszerzonych; zadanie z podstawy w arkuszu rozszerzonym – dział podstawy.
  */
 const TOPICS: Record<string, Record<string, string>> = {
+  "cke-2021-marzec-diagnostyczna": TOPICS_2021_MARZEC_DIAGNOSTYCZNA,
   "cke-2023-maj-f2015": TOPICS_2023_MAJ_F2015,
   "cke-2015-maj": TOPICS_2015_MAJ,
   "cke-2016-maj": TOPICS_2016_MAJ,

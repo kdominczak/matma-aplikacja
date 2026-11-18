@@ -378,6 +378,21 @@ describe("matura podstawowa maj 2015 (formuła 2015) – klucz wersji I", () => 
   });
 });
 
+describe("test diagnostyczny marzec 2021 (formuła 2015, 45 pkt) – klucz", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2021-marzec-diagnostyczna")!;
+
+  it("formuła 2015, zadania zamknięte 1–28 i wyniki otwartych", () => {
+    expect(isFormula2015(exam)).toBe(true);
+    const key = exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("");
+    expect(key).toBe("ABCBBBDCDBCCABDDABDABCBACADA");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("29", "x < -4 lub x > 3")).toBe("correct");
+    expect(accepts("30", "1; -1/3")).toBe("correct");
+    expect(accepts("32", "0,96")).toBe("correct");
+    expect(accepts("33", "125")).toBe("correct");
+  });
+});
+
 describe("matura podstawowa maj 2023 w formule 2015 (46 pkt) – klucz wersji A", () => {
   const exam = EXAMS.find((e) => e.id === "cke-2023-maj-f2015")!;
 
