@@ -18,6 +18,14 @@ const content: TopicContent = {
           "$n^2 - 3n = 10 \\Rightarrow n^2 - 3n - 10 = 0 \\Rightarrow (n - 5)(n + 2) = 0$.\n" +
           "$n = -2$ odpada (to nie numer wyrazu), więc $a_5 = 10$.",
       },
+      check: {
+        id: "cg-t1",
+        prompt: "Ciąg jest określony wzorem $a_n = 2n^2 - 1$. Trzeci wyraz tego ciągu jest równy:",
+        options: { A: "$17$", B: "$35$", C: "$11$", D: "$5$" },
+        correct: "A",
+        explanation: "$a_3 = 2 \\cdot 3^2 - 1 = 2 \\cdot 9 - 1 = 17$.",
+        trap: "$35$ to $(2 \\cdot 3)^2 - 1$ – potęga dotyczy tylko $n$, nie $2n$.",
+      },
     },
     {
       title: "Ciąg arytmetyczny",
@@ -40,6 +48,14 @@ const content: TopicContent = {
         lines: [],
         dots: [{ at: [1, 2] }, { at: [2, 3] }, { at: [3, 4] }, { at: [4, 5] }, { at: [5, 6] }],
       },
+      check: {
+        id: "cg-t2",
+        prompt: "W ciągu arytmetycznym $a_2 = 7$ i $a_5 = 16$. Różnica tego ciągu jest równa:",
+        options: { A: "$3$", B: "$9$", C: "$\\frac{9}{4}$", D: "$-3$" },
+        correct: "A",
+        explanation: "Od $a_2$ do $a_5$ są $3$ kroki: $3r = 16 - 7 = 9$, więc $r = 3$.",
+        trap: "$\\frac{9}{4}$ – policzone $4$ kroki zamiast $3$ (kroków jest $5 - 2$).",
+      },
     },
     {
       title: "Suma ciągu arytmetycznego",
@@ -53,6 +69,14 @@ const content: TopicContent = {
           "To ciąg arytmetyczny: $a_1 = 1$, $r = 2$.\n" +
           "Liczba wyrazów: $1 + (n - 1) \\cdot 2 = 39 \\Rightarrow n = 20$.\n" +
           "$S_{20} = \\frac{1 + 39}{2} \\cdot 20 = 400$.",
+      },
+      check: {
+        id: "cg-t3",
+        prompt: "Suma $2 + 4 + 6 + \\ldots + 40$ jest równa:",
+        options: { A: "$420$", B: "$400$", C: "$440$", D: "$210$" },
+        correct: "A",
+        explanation: "To $20$ wyrazów ($40 : 2$): $S = \\frac{2 + 40}{2} \\cdot 20 = 420$.",
+        trap: "$210$ – policzone $10$ wyrazów albo zapomniane mnożenie przez liczbę wyrazów.",
       },
     },
     {
@@ -69,6 +93,14 @@ const content: TopicContent = {
           "$\\frac{a_5}{a_2} = q^3 = \\frac{48}{6} = 8$, więc $q = 2$.\n" +
           "$a_1 = \\frac{a_2}{q} = 3$, czyli $a_n = 3 \\cdot 2^{n - 1}$.",
       },
+      check: {
+        id: "cg-t4",
+        prompt: "Ciąg geometryczny ma $a_1 = 3$ i iloraz $q = -2$. Czwarty wyraz tego ciągu jest równy:",
+        options: { A: "$-24$", B: "$24$", C: "$48$", D: "$-6$" },
+        correct: "A",
+        explanation: "$a_4 = a_1 \\cdot q^3 = 3 \\cdot (-2)^3 = 3 \\cdot (-8) = -24$.",
+        trap: "Wykładnik to $n - 1 = 3$, a nie $4$ – stąd błędne $48$.",
+      },
     },
     {
       title: "Trzy kolejne wyrazy i suma ciągu geometrycznego",
@@ -83,6 +115,54 @@ const content: TopicContent = {
         solution:
           "$x^2 = 4 \\cdot 16 = 64$, więc $x = 8$ lub $x = -8$.\n" +
           "Obie wartości są dobre: $4, 8, 16$ ($q = 2$) i $4, -8, 16$ ($q = -2$).",
+      },
+      check: {
+        id: "cg-t5",
+        prompt: "Liczby $2$, $x$, $14$ (w tej kolejności) tworzą ciąg arytmetyczny. Wtedy:",
+        options: { A: "$x = 8$", B: "$x = 6$", C: "$x = 12$", D: "$x = \\sqrt{28}$" },
+        correct: "A",
+        explanation: "$2x = 2 + 14 = 16$, więc $x = 8$.",
+        trap: "$\\sqrt{28}$ to warunek dla ciągu GEOMETRYCZNEGO ($x^2 = 2 \\cdot 14$).",
+      },
+    },
+    {
+      title: "Ciąg rosnący czy malejący",
+      body:
+        "Ciąg jest rosnący, gdy każdy wyraz jest większy od poprzedniego: $a_{n+1} > a_n$. Najprostszy test to znak różnicy $a_{n+1} - a_n$:\n\n" +
+        "• dodatnia dla każdego $n$ – rosnący,\n\n" +
+        "• ujemna – malejący.\n\n" +
+        "Skróty: ciąg arytmetyczny jest rosnący, gdy $r > 0$. Geometryczny o dodatnich wyrazach – gdy $q > 1$; " +
+        "przy $q < 0$ znaki się przeplatają i ciąg nie jest ani rosnący, ani malejący.",
+      example: {
+        prompt: "Zbadaj monotoniczność ciągu $a_n = 5 - 2n$.",
+        solution: "$a_{n+1} - a_n = (5 - 2(n + 1)) - (5 - 2n)$\n$= -2 < 0$.\nCiąg jest malejący.",
+      },
+      check: {
+        id: "cg-t6",
+        prompt: "Który ciąg jest rosnący?",
+        options: { A: "$a_n = 3n - 10$", B: "$a_n = -2n + 7$", C: "$a_n = (-2)^n$", D: "$a_n = 10 - n^2$" },
+        correct: "A",
+        explanation: "$a_{n+1} - a_n = 3 > 0$. Ujemne wyrazy na początku ($-7, -4, \\ldots$) nie przeszkadzają – liczy się, że każdy kolejny jest większy.",
+        trap: "$(-2)^n$ rośnie co do wartości bezwzględnej, ale znaki się zmieniają: $-2, 4, -8, \\ldots$ – to nie jest ciąg rosnący.",
+      },
+    },
+    {
+      title: "Procent składany – ciąg geometryczny w praktyce",
+      body:
+        "Gdy coś co roku rośnie o ten sam procent (lokata, populacja, cena), kolejne wartości tworzą ciąg geometryczny o ilorazie $q = 1 + \\frac{p}{100}$.\n\n" +
+        "Po $n$ latach: $K_n = K_0 \\cdot \\left(1 + \\frac{p}{100}\\right)^n$.\n\n" +
+        "Odsetki doliczają się do kapitału, więc w drugim roku procent liczy się już od większej kwoty – dlatego wynik jest większy niż „$p\\%$ razy $n$”.",
+      example: {
+        prompt: "Na lokatę wpłacono $1000$ zł na $5\\%$ w skali roku (kapitalizacja roczna). Ile będzie po $2$ latach?",
+        solution: "$q = 1{,}05$.\n$1000 \\cdot 1{,}05^2 = 1000 \\cdot 1{,}1025 = 1102{,}50$ zł.",
+      },
+      check: {
+        id: "cg-t7",
+        prompt: "Populacja liczyła $2000$ osobników i co roku rośnie o $10\\%$. Po dwóch latach liczy:",
+        options: { A: "$2420$", B: "$2400$", C: "$2200$", D: "$2440$" },
+        correct: "A",
+        explanation: "$2000 \\cdot 1{,}1^2 = 2000 \\cdot 1{,}21 = 2420$.",
+        trap: "$2400$ – policzone $10\\%$ dwa razy od $2000$, a w drugim roku procent liczy się od $2200$.",
       },
     },
   ],

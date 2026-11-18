@@ -25,6 +25,14 @@ const content: TopicContent = {
         ],
         dots: [{ at: [2, 3] }],
       },
+      check: {
+        id: "ur-t1",
+        prompt: "Która para liczb spełnia układ $\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}$?",
+        options: { A: "$x = 3$, $y = 2$", B: "$x = 2$, $y = 3$", C: "$x = 4$, $y = 1$", D: "$x = 5$, $y = 0$" },
+        correct: "A",
+        explanation: "$3 + 2 = 5$ i $3 - 2 = 1$ – para spełnia oba równania.",
+        trap: "$x = 2$, $y = 3$ spełnia tylko pierwsze równanie – rozwiązanie musi pasować do obu.",
+      },
     },
     {
       title: "Metoda podstawiania",
@@ -34,6 +42,14 @@ const content: TopicContent = {
       example: {
         prompt: "Rozwiąż układ $\\begin{cases} y = 2x - 1 \\\\ 3x + y = 9 \\end{cases}$.",
         solution: "Podstawiamy: $3x + 2x - 1 = 9 \\Rightarrow 5x = 10 \\Rightarrow x = 2$.\n$y = 2 \\cdot 2 - 1 = 3$.\nRozwiązanie: $x = 2$, $y = 3$.",
+      },
+      check: {
+        id: "ur-t2",
+        prompt: "Rozwiązaniem układu $\\begin{cases} x = 2y \\\\ x + y = 9 \\end{cases}$ jest para, w której $x$ jest równe:",
+        options: { A: "$6$", B: "$3$", C: "$4{,}5$", D: "$18$" },
+        correct: "A",
+        explanation: "$2y + y = 9$, więc $y = 3$ i $x = 2 \\cdot 3 = 6$.",
+        trap: "$3$ to wartość $y$ – po wyznaczeniu jednej niewiadomej trzeba policzyć drugą.",
       },
     },
     {
@@ -46,6 +62,14 @@ const content: TopicContent = {
         solution:
           "Przy $y$ są już liczby przeciwne – dodajemy: $6x = 18$, więc $x = 3$.\n" +
           "$2 \\cdot 3 + 3y = 12 \\Rightarrow y = 2$.\nSprawdzenie w drugim: $12 - 6 = 6$ ✓.",
+      },
+      check: {
+        id: "ur-t3",
+        prompt: "Rozwiązaniem układu $\\begin{cases} x + 2y = 7 \\\\ 3x - 2y = 5 \\end{cases}$ jest:",
+        options: { A: "$x = 3$, $y = 2$", B: "$x = 2$, $y = 3$", C: "$x = 3$, $y = -2$", D: "$x = 1$, $y = 3$" },
+        correct: "A",
+        explanation: "Dodajemy równania: $4x = 12$, $x = 3$. Z pierwszego: $3 + 2y = 7$, $y = 2$.",
+        trap: "$x = 1$, $y = 3$ spełnia pierwsze równanie, ale nie drugie ($3 - 6 \\ne 5$) – zawsze sprawdzaj w obu.",
       },
     },
     {
@@ -60,6 +84,14 @@ const content: TopicContent = {
         prompt: "Ile rozwiązań ma układ $\\begin{cases} x + y = 3 \\\\ 2x + 2y = 7 \\end{cases}$?",
         solution: "Pierwsze równanie razy $2$: $2x + 2y = 6$, a drugie mówi $2x + 2y = 7$.\n$6 \\neq 7$ – układ jest sprzeczny, nie ma rozwiązań.",
       },
+      check: {
+        id: "ur-t4",
+        prompt: "Układ $\\begin{cases} 2x - y = 3 \\\\ 4x - 2y = 6 \\end{cases}$:",
+        options: { A: "ma nieskończenie wiele rozwiązań", B: "nie ma rozwiązań", C: "ma dokładnie jedno rozwiązanie", D: "ma dokładnie dwa rozwiązania" },
+        correct: "A",
+        explanation: "Drugie równanie to pierwsze pomnożone przez $2$ (także prawa strona) – opisują tę samą prostą.",
+        trap: "Układ liniowy nigdy nie ma dokładnie dwóch rozwiązań: jedno, zero albo nieskończenie wiele.",
+      },
     },
     {
       title: "Zadania z treścią",
@@ -72,6 +104,38 @@ const content: TopicContent = {
           "$n$ – normalne, $u$ – ulgowe: $n + u = 10$ i $20n + 12u = 168$.\n" +
           "$u = 10 - n \\Rightarrow 20n + 120 - 12n = 168 \\Rightarrow 8n = 48 \\Rightarrow n = 6$.\n" +
           "Kupiono $6$ biletów normalnych (i $4$ ulgowe).",
+      },
+      check: {
+        id: "ur-t5",
+        prompt: "Suma dwóch liczb jest równa $30$, a ich różnica – $6$. Większa z tych liczb to:",
+        options: { A: "$18$", B: "$12$", C: "$24$", D: "$15$" },
+        correct: "A",
+        explanation: "$x + y = 30$, $x - y = 6$; po dodaniu $2x = 36$, więc $x = 18$ (a $y = 12$).",
+        trap: "$12$ to mniejsza liczba – czytaj dokładnie, o którą pytają.",
+      },
+    },
+    {
+      title: "Układ z parametrem",
+      body:
+        "Zadania typu „dla jakiego $m$ układ jest sprzeczny (nieoznaczony)” rozwiązujesz porównaniem współczynników:\n\n" +
+        "• współczynniki przy $x$ i $y$ proporcjonalne, prawe strony nie – układ **sprzeczny** (proste równoległe),\n\n" +
+        "• proporcjonalne wszystkie trzy liczby – **nieoznaczony** (ta sama prosta),\n\n" +
+        "• współczynniki nieproporcjonalne – dokładnie jedno rozwiązanie.",
+      example: {
+        prompt: "Dla jakiego $m$ układ $\\begin{cases} x + 2y = 3 \\\\ 2x + my = 5 \\end{cases}$ jest sprzeczny?",
+        solution:
+          "Pierwsze równanie razy $2$: $2x + 4y = 6$.\n" +
+          "Współczynniki są proporcjonalne dla $m = 4$.\n" +
+          "Wtedy $2x + 4y = 6$ i $2x + 4y = 5$ – sprzeczność.\n" +
+          "Odpowiedź: $m = 4$.",
+      },
+      check: {
+        id: "ur-t6",
+        prompt: "Układ $\\begin{cases} 3x + y = 2 \\\\ 6x + my = 4 \\end{cases}$ ma nieskończenie wiele rozwiązań dla:",
+        options: { A: "$m = 2$", B: "$m = -2$", C: "$m = 6$", D: "$m = \\frac{1}{2}$" },
+        correct: "A",
+        explanation: "Dla $m = 2$ drugie równanie to pierwsze pomnożone przez $2$: $6x + 2y = 4$ – ta sama prosta.",
+        trap: "$m = 6$ – przepisany współczynnik przy $x$ zamiast przemnożonego współczynnika przy $y$.",
       },
     },
   ],
