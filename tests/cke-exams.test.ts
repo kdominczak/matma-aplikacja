@@ -291,3 +291,20 @@ describe("arkusz pokazowy CKE marzec 2022 – rozszerzenie (50 pkt)", () => {
     expect(accepts("11", "123841/4^15")).toBe("correct");
   });
 });
+
+describe("matura podstawowa maj 2019 (formuła 2015) – klucz wersji I", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2019-maj")!;
+
+  it("zadania zamknięte 1–25 i wyniki otwartych", () => {
+    const key = exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("");
+    expect(key).toBe("ABBDBCCCDDAADACADBCCBDBCA");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("26", "5; -1; 2")).toBe("correct");
+    expect(accepts("27", "x < 4/3 lub x > 4")).toBe("correct");
+    expect(accepts("30", "0,36")).toBe("correct");
+    expect(accepts("31", "√68")).toBe("correct");
+    expect(accepts("32", "26; 27")).toBe("correct");
+    expect(accepts("33", "20,4; -2,8")).toBe("correct");
+    expect(accepts("34", "1/√5")).toBe("correct");
+  });
+});
