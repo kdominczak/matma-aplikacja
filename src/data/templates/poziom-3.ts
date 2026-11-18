@@ -20,7 +20,7 @@ export const powersOfTwo: ClosedTemplate = {
     if (wrong.some((w) => w === e) || new Set(wrong).size < 3) return null;
     const pow = (n: number) => `$2^{${n}}$`;
     return {
-      prompt: `Liczba $\\frac{2^{${a}} \\cdot 4^{${b}}}{8^{${c}}}$ jest równa`,
+      prompt: `Liczba\n\n$$\\frac{2^{${a}} \\cdot 4^{${b}}}{8^{${c}}}$$\n\njest równa`,
       correct: pow(e),
       distractors: [pow(wrong[0]), pow(wrong[1]), pow(wrong[2])],
       explanation: `$4^{${b}} = 2^{${2 * b}}$, $8^{${c}} = 2^{${3 * c}}$, więc wykładnik to $${a} + ${2 * b} - ${3 * c} = ${e}$.`,
@@ -176,7 +176,7 @@ export const rationalCross: OpenTemplate = {
     const left = `\\frac{x ${signed(a)}}{x ${signed(-b)}}`;
     const right = `\\frac{x ${signed(c)}}{x ${signed(-d)}}`;
     return {
-      prompt: `Rozwiąż równanie $${left} = ${right}$. Zapisz obliczenia.`,
+      prompt: `Rozwiąż równanie\n\n$$${left} = ${right}$$\n\nZapisz obliczenia.`,
       answers: [fracAnswer(rhs, coef)],
       answerLabel: "x =",
       hints: ["Wyznacz dziedzinę – mianowniki nie mogą być zerem.", "Pomnóż „na krzyż” – po wymnożeniu $x^2$ się skróci."],
@@ -500,11 +500,10 @@ export const productMaximum: OpenTemplate = {
     const xDen = 2 * k;
     const best = (s * s) / (4 * k);
     if (!Number.isInteger(best)) return null;
-    const second = k === 1 ? "drugiej liczby" : `różnicy liczby $${s}$ i ${k === 2 ? "podwojonej" : "potrojonej"} pierwszej liczby`;
     const prompt =
       k === 1
         ? `Suma dwóch liczb rzeczywistych dodatnich jest równa $${s}$. Oblicz największą możliwą wartość iloczynu tych liczb.`
-        : `Rozważamy liczby rzeczywiste $x$ z przedziału $\\left(0, ${frac(s, k)}\\right)$. Oblicz największą wartość iloczynu liczby $x$ i ${second}, czyli wyrażenia $x(${s} - ${k}x)$.`;
+        : `Oblicz największą wartość wyrażenia $x(${s} - ${k}x)$ dla liczb rzeczywistych $x$ z przedziału $\\left(0, ${frac(s, k)}\\right)$.`;
     return {
       prompt,
       answers: [String(best)],
