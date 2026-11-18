@@ -68,6 +68,27 @@ import {
   quadraticFromVertex,
 } from "@/data/templates/otwarte";
 import { linearTrueFalse, powersTrueFalse, segmentTrueFalse, sequenceTrueFalse, trigTrueFalse } from "@/data/templates/prawda-falsz";
+import {
+  absIntegerSum,
+  arcsTriangle,
+  circleGeneralRadius,
+  distinctDigitsCount,
+  exponentialEquation,
+  inequalitySystemCount,
+  linearFromTwoValues,
+  logCombination,
+  meanAfterAdding,
+  powersOfTwo,
+  productMaximum,
+  pyramidVolume,
+  quadraticIntegerCount,
+  rationalCross,
+  shiftedMinimum,
+  symmetricSums,
+  triangleAreaFromVertices,
+  trigSquareSum,
+  twoDice,
+} from "@/data/templates/poziom-3";
 import { diceSum, divisibleDraw, divisibleOrOpen, gradesMean, statsTrueFalse, urn } from "@/data/templates/prawdopodobienstwo";
 import { agesProblem, intersectLines, solveSystem, ticketsProblem } from "@/data/templates/uklady-rownan";
 
@@ -86,39 +107,78 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     closed: [
       [powersTrueFalse, TF],
       [restorePrice, ABCD],
+      [powersOfTwo, ABCD],
     ],
   },
-  logarytmy: { closed: [[logDifference, ABCD]], open: [[logSum, OPEN]] },
+  logarytmy: {
+    closed: [[logDifference, ABCD]],
+    open: [
+      [logSum, OPEN],
+      [logCombination, OPEN],
+    ],
+  },
   "wartosc-bezwzgledna": {
     closed: [
       [absEquation, ABCD],
       [absInequality, ABCD],
     ],
+    open: [[absIntegerSum, OPEN]],
   },
   "wzory-skroconego-mnozenia": {
     closed: [
       [squareOfSum, ABCD],
       [squareAtRoot, ABCD],
     ],
-    open: [[rootIdentity, OPEN]],
+    open: [
+      [rootIdentity, OPEN],
+      [symmetricSums, OPEN],
+    ],
   },
   "nierownosci-liniowe": {
     closed: [
       [linearInequality, ABCD],
       [integersInIntersection, ABCD],
     ],
-    open: [[smallestInteger, OPEN]],
+    open: [
+      [smallestInteger, OPEN],
+      [inequalitySystemCount, OPEN],
+    ],
   },
-  "nierownosci-kwadratowe": { closed: [[quadraticInequality, ABCD]], open: [[quadraticIntegers, OPEN]] },
-  "rownania-wymierne": { closed: [[rationalRootCount, ABCD]], open: [[rationalEquation, OPEN]] },
-  "przeksztalcenia-wykresow": { closed: [[shiftVector, ABCD]], open: [[shiftedValue, OPEN]] },
+  "nierownosci-kwadratowe": {
+    closed: [[quadraticInequality, ABCD]],
+    open: [
+      [quadraticIntegers, OPEN],
+      [quadraticIntegerCount, OPEN],
+    ],
+  },
+  "rownania-wymierne": {
+    closed: [[rationalRootCount, ABCD]],
+    open: [
+      [rationalEquation, OPEN],
+      [rationalCross, OPEN],
+    ],
+  },
+  "przeksztalcenia-wykresow": {
+    closed: [[shiftVector, ABCD]],
+    open: [
+      [shiftedValue, OPEN],
+      [shiftedMinimum, OPEN],
+    ],
+  },
   "funkcja-wykladnicza-i-logarytmiczna": {
     closed: [
       [exponentialValue, ABCD],
       [exponentialBase, ABCD],
     ],
+    open: [[exponentialEquation, OPEN]],
   },
-  "rownanie-okregu": { closed: [[circleCenter, ABCD]], open: [[circleRadius, OPEN]] },
+  "rownanie-okregu": {
+    closed: [[circleCenter, ABCD]],
+    open: [
+      [circleRadius, OPEN],
+      [circleGeneralRadius, OPEN],
+    ],
+  },
   "twierdzenie-cosinusow": {
     open: [
       [triangleAreaSine, OPEN],
@@ -135,7 +195,13 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
       [rhombusSide, OPEN],
     ],
   },
-  "funkcja-liniowa": { closed: [[linearTrueFalse, TF]], open: [[linearZero, OPEN]] },
+  "funkcja-liniowa": {
+    closed: [[linearTrueFalse, TF]],
+    open: [
+      [linearZero, OPEN],
+      [linearFromTwoValues, OPEN],
+    ],
+  },
   "uklady-rownan": {
     closed: [
       [solveSystem, ABCD],
@@ -158,22 +224,37 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
       [geometricRatio, OPEN],
     ],
   },
-  "okrag-i-kolo": { open: [[inscribedAngle, OPEN]] },
+  "okrag-i-kolo": {
+    open: [
+      [inscribedAngle, OPEN],
+      [arcsTriangle, OPEN],
+    ],
+  },
   "punkty-i-proste": {
     closed: [
       [segmentTrueFalse, TF],
       [originSymmetryLength, ABCD],
     ],
+    open: [[triangleAreaFromVertices, OPEN]],
   },
   statystyka: {
     closed: [
       [statsTrueFalse, TF],
       [medianMissing, ABCD],
     ],
-    open: [[gradesMean, OPEN]],
+    open: [
+      [gradesMean, OPEN],
+      [meanAfterAdding, OPEN],
+    ],
   },
   "funkcja-kwadratowa": { closed: [[quadraticMonotonic, ABCD]], open: [[quadraticFromVertex, OPEN]] },
-  trygonometria: { closed: [[trigTrueFalse, TF]], open: [[tangentFromRatio, OPEN]] },
+  trygonometria: {
+    closed: [[trigTrueFalse, TF]],
+    open: [
+      [tangentFromRatio, OPEN],
+      [trigSquareSum, OPEN],
+    ],
+  },
   "geometria-przestrzenna": {
     closed: [
       [cubeFromDiagonal, ABCD],
@@ -182,15 +263,22 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [prismDiagonal, OPEN],
       [prismSurface, OPEN],
+      [pyramidVolume, OPEN],
     ],
   },
-  optymalizacja: { open: [[fenceOptimization, OPEN]] },
+  optymalizacja: {
+    open: [
+      [fenceOptimization, OPEN],
+      [productMaximum, OPEN],
+    ],
+  },
   kombinatoryka: {
     closed: [
       [digitsNoZero, ABCD],
       [digitsWithZero, ABCD],
       [chooseRoles, ABCD],
       [parityDigits, 6],
+      [distinctDigitsCount, 6],
     ],
   },
   prawdopodobienstwo: {
@@ -199,7 +287,10 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
       [diceSum, ABCD],
       [divisibleDraw, ABCD],
     ],
-    open: [[divisibleOrOpen, OPEN]],
+    open: [
+      [divisibleOrOpen, OPEN],
+      [twoDice, 8],
+    ],
   },
   // ── matura rozszerzona ──
   "rz-wielomiany": {

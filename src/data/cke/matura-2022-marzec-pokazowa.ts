@@ -190,7 +190,6 @@ const F13D: Plot = {
 };
 
 // 18: odcinki AD i BC przecinają się w O; |AO| = 5, |BO| = 3, |OC| = 10, ∢OAB = ∢OCD
-const O18: Point = [0, 0];
 const B18: Point = [-3, 0];
 const C18: Point = [10, 0];
 const A18: Point = [-4.6, -2.3];
