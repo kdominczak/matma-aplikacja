@@ -14,6 +14,14 @@ const content: TopicContent = {
         prompt: "Średnia pięciu ocen ucznia jest równa $4$. Uczeń dostał jeszcze szóstkę. Oblicz nową średnią.",
         solution: "Suma pięciu ocen: $5 \\cdot 4 = 20$.\nNowa średnia: $\\frac{20 + 6}{6} = \\frac{13}{3} \\approx 4{,}33$.",
       },
+      check: {
+        id: "st-t1",
+        prompt: "Średnia arytmetyczna liczb $2, 4, 6, x$ jest równa $5$. Wtedy $x$ jest równe:",
+        options: { A: "$8$", B: "$5$", C: "$6$", D: "$3$" },
+        correct: "A",
+        explanation: "Suma musi być równa $4 \\cdot 5 = 20$, a $2 + 4 + 6 = 12$, więc $x = 8$.",
+        trap: "Myśl o sumie: średnia $5$ czterech liczb to suma $20$.",
+      },
     },
     {
       title: "Średnia ważona",
@@ -24,6 +32,14 @@ const content: TopicContent = {
       example: {
         prompt: "Uczeń dostał $5$ ze sprawdzianu (waga $3$), $4$ z kartkówki (waga $2$) i $2$ z odpowiedzi (waga $1$). Oblicz średnią ważoną.",
         solution: "$\\bar{x} = \\frac{3 \\cdot 5 + 2 \\cdot 4 + 1 \\cdot 2}{3 + 2 + 1} = \\frac{25}{6} \\approx 4{,}17$.",
+      },
+      check: {
+        id: "st-t2",
+        prompt: "Uczeń ma ocenę $6$ z wagą $2$ i ocenę $3$ z wagą $1$. Jego średnia ważona jest równa:",
+        options: { A: "$5$", B: "$4{,}5$", C: "$4$", D: "$5{,}5$" },
+        correct: "A",
+        explanation: "$\\frac{6 \\cdot 2 + 3 \\cdot 1}{2 + 1} = \\frac{15}{3} = 5$.",
+        trap: "$4{,}5$ to zwykła średnia – bez uwzględnienia wag.",
       },
     },
     {
@@ -36,6 +52,14 @@ const content: TopicContent = {
       example: {
         prompt: "Wyznacz medianę zestawu $7, 2, 9, 4, 4, 10$.",
         solution: "Po uporządkowaniu: $2, 4, 4, 7, 9, 10$ – sześć liczb.\nMediana: $\\frac{4 + 7}{2} = 5{,}5$.",
+      },
+      check: {
+        id: "st-t3",
+        prompt: "Mediana zestawu danych $5, 1, 8, 3, 9$ jest równa:",
+        options: { A: "$5$", B: "$8$", C: "$\\frac{26}{5}$", D: "$3$" },
+        correct: "A",
+        explanation: "Po uporządkowaniu: $1, 3, 5, 8, 9$ – środkowa liczba to $5$.",
+        trap: "$8$ to środkowa liczba w NIEuporządkowanym zapisie – najpierw trzeba ustawić dane rosnąco.",
       },
     },
     {
@@ -51,6 +75,14 @@ const content: TopicContent = {
           "Mediana to $8$. wynik: narastająco $1, 5, 11$ – ósma osoba ma $4$.\n" +
           "Średnia: $\\frac{2 + 12 + 24 + 15 + 6}{15} = \\frac{59}{15} \\approx 3{,}93$.",
       },
+      check: {
+        id: "st-t4",
+        prompt: "Dominanta zestawu danych $2, 3, 3, 5, 5, 5, 6$ jest równa:",
+        options: { A: "$5$", B: "$3$", C: "$4$", D: "$\\frac{29}{7}$" },
+        correct: "A",
+        explanation: "Liczba $5$ występuje najczęściej – trzy razy.",
+        trap: "$\\frac{29}{7}$ to średnia, a dominanta to wartość najczęstsza.",
+      },
     },
     {
       title: "Wariancja i odchylenie standardowe",
@@ -63,6 +95,14 @@ const content: TopicContent = {
         solution:
           "Średnia: $\\bar{x} = 4$. Kwadraty odchyleń: $9, 1, 1, 9$.\n" +
           "Wariancja: $\\sigma^2 = \\frac{20}{4} = 5$, odchylenie: $\\sigma = \\sqrt{5}$.",
+      },
+      check: {
+        id: "st-t5",
+        prompt: "Wariancja zestawu danych $2, 4, 6$ jest równa:",
+        options: { A: "$\\frac{8}{3}$", B: "$8$", C: "$4$", D: "$\\frac{2}{3}$" },
+        correct: "A",
+        explanation: "Średnia $4$, kwadraty odchyleń: $4, 0, 4$. Wariancja: $\\frac{8}{3}$.",
+        trap: "$8$ to suma kwadratów odchyleń – trzeba ją jeszcze podzielić przez liczbę danych.",
       },
     },
   ],

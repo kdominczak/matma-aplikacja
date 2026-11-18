@@ -14,6 +14,14 @@ const content: TopicContent = {
         prompt: "Rzucamy raz kostką. Zapisz $\\Omega$ i zdarzenie $A$ – „wypadła liczba pierwsza”.",
         solution: "$\\Omega = \\{1, 2, 3, 4, 5, 6\\}$, $|\\Omega| = 6$.\n$A = \\{2, 3, 5\\}$, $|A| = 3$ (jedynka nie jest liczbą pierwszą).",
       },
+      check: {
+        id: "pr-t1",
+        prompt: "Rzucamy dwa razy monetą. Liczba wszystkich możliwych wyników $|\\Omega|$ jest równa:",
+        options: { A: "$4$", B: "$2$", C: "$3$", D: "$8$" },
+        correct: "A",
+        explanation: "$\\Omega = \\{OO, OR, RO, RR\\}$ – cztery wyniki.",
+        trap: "$3$ – potraktowane „orzeł i reszka” jako jeden wynik, a $OR$ i $RO$ to dwa różne.",
+      },
     },
     {
       title: "Prawdopodobieństwo klasyczne",
@@ -23,6 +31,14 @@ const content: TopicContent = {
       example: {
         prompt: "Rzucamy raz kostką. Oblicz prawdopodobieństwo wyrzucenia liczby oczek podzielnej przez $3$.",
         solution: "$A = \\{3, 6\\}$, więc $P(A) = \\frac{2}{6} = \\frac{1}{3}$.",
+      },
+      check: {
+        id: "pr-t2",
+        prompt: "W urnie są $3$ kule białe i $7$ czarnych. Losujemy jedną kulę. Prawdopodobieństwo wylosowania kuli białej jest równe:",
+        options: { A: "$\\frac{3}{10}$", B: "$\\frac{3}{7}$", C: "$\\frac{7}{10}$", D: "$\\frac{1}{3}$" },
+        correct: "A",
+        explanation: "Wszystkich kul jest $10$, białych $3$: $P = \\frac{3}{10}$.",
+        trap: "$\\frac{3}{7}$ – podzielone przez liczbę czarnych kul zamiast przez liczbę wszystkich.",
       },
     },
     {
@@ -35,6 +51,14 @@ const content: TopicContent = {
         prompt: "Rzucamy dwa razy kostką. Oblicz prawdopodobieństwo, że suma oczek będzie równa $7$.",
         solution: "Pary: $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)$ – jest ich $6$.\n$P = \\frac{6}{36} = \\frac{1}{6}$.",
       },
+      check: {
+        id: "pr-t3",
+        prompt: "Rzucamy dwa razy kostką. Prawdopodobieństwo, że suma oczek będzie równa $10$, jest równe:",
+        options: { A: "$\\frac{1}{12}$", B: "$\\frac{1}{18}$", C: "$\\frac{1}{6}$", D: "$\\frac{10}{36}$" },
+        correct: "A",
+        explanation: "Sprzyjające: $(4, 6)$, $(5, 5)$, $(6, 4)$ – trzy z $36$: $\\frac{3}{36} = \\frac{1}{12}$.",
+        trap: "$\\frac{1}{18}$ – policzone $(4, 6)$ i $(6, 4)$ jako jeden wynik.",
+      },
     },
     {
       title: "Losowanie bez zwracania",
@@ -44,6 +68,14 @@ const content: TopicContent = {
       example: {
         prompt: "W urnie są $3$ kule białe i $5$ czarnych. Losujemy kolejno bez zwracania dwie kule. Oblicz prawdopodobieństwo, że obie są białe.",
         solution: "$|\\Omega| = 8 \\cdot 7 = 56$, $|A| = 3 \\cdot 2 = 6$.\n$P(A) = \\frac{6}{56} = \\frac{3}{28}$.",
+      },
+      check: {
+        id: "pr-t4",
+        prompt: "W urnie są $2$ kule białe i $3$ czarne. Losujemy kolejno bez zwracania dwie kule. Prawdopodobieństwo, że obie są czarne, jest równe:",
+        options: { A: "$\\frac{3}{10}$", B: "$\\frac{9}{25}$", C: "$\\frac{3}{5}$", D: "$\\frac{1}{10}$" },
+        correct: "A",
+        explanation: "$|\\Omega| = 5 \\cdot 4 = 20$, $|A| = 3 \\cdot 2 = 6$, więc $P = \\frac{6}{20} = \\frac{3}{10}$.",
+        trap: "$\\frac{9}{25}$ to wynik dla losowania ZE zwracaniem.",
       },
     },
     {
@@ -58,6 +90,14 @@ const content: TopicContent = {
         solution:
           "Podzielnych przez $2$: $10$, przez $5$: $4$, przez obie (przez $10$): $2$.\n" +
           "$|A \\cup B| = 10 + 4 - 2 = 12$, więc $P = \\frac{12}{20} = \\frac{3}{5}$.",
+      },
+      check: {
+        id: "pr-t5",
+        prompt: "Rzucamy trzy razy monetą. Prawdopodobieństwo, że wypadnie co najmniej jeden orzeł, jest równe:",
+        options: { A: "$\\frac{7}{8}$", B: "$\\frac{3}{8}$", C: "$\\frac{1}{8}$", D: "$\\frac{1}{2}$" },
+        correct: "A",
+        explanation: "Zdarzenie przeciwne – same reszki – ma prawdopodobieństwo $\\frac{1}{8}$, więc $P = 1 - \\frac{1}{8} = \\frac{7}{8}$.",
+        trap: "$\\frac{1}{8}$ to prawdopodobieństwo zdarzenia przeciwnego – trzeba je jeszcze odjąć od $1$.",
       },
     },
   ],

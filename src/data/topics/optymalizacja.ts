@@ -1,3 +1,4 @@
+import { sample } from "@/lib/plot";
 import type { TopicContent } from "@/types/topic";
 
 // Lekcja 46 – zadania optymalizacyjne (dział XIII podstawy: funkcja kwadratowa w zadaniach z treścią).
@@ -13,6 +14,14 @@ const content: TopicContent = {
         "3. Zapisz funkcję, którą masz zmaksymalizować lub zminimalizować (np. pole $P(x)$).\n\n" +
         "4. Ustal dziedzinę (długości są dodatnie).\n\n" +
         "5. Wyznacz wierzchołek, sprawdź, czy leży w dziedzinie, i policz szukaną wartość.",
+      check: {
+        id: "op-t1",
+        prompt: "Liczby dodatnie $x$ i $y$ spełniają warunek $x + y = 10$. Iloczyn $xy$ zapisany jako funkcja zmiennej $x$ to:",
+        options: { A: "$P(x) = x(10 - x)$", B: "$P(x) = x(x - 10)$", C: "$P(x) = 10x$", D: "$P(x) = x + (10 - x)$" },
+        correct: "A",
+        explanation: "Z warunku $y = 10 - x$, więc $xy = x(10 - x)$.",
+        trap: "$x(x - 10)$ – odwrócona kolejność odejmowania daje wynik ujemny dla $0 < x < 10$.",
+      },
     },
     {
       title: "Funkcja celu i dziedzina",
@@ -22,6 +31,14 @@ const content: TopicContent = {
       example: {
         prompt: "Prostokąt ma obwód $24$. Zapisz jego pole jako funkcję długości boku $x$ i podaj dziedzinę.",
         solution: "$2x + 2y = 24 \\Rightarrow y = 12 - x$.\n$P(x) = x(12 - x) = -x^2 + 12x$.\nDziedzina: $x > 0$ i $12 - x > 0$, czyli $x \\in (0, 12)$.",
+      },
+      check: {
+        id: "op-t2",
+        prompt: "Prostokąt ma obwód $20$, a jeden jego bok ma długość $x$. Dziedziną funkcji opisującej pole tego prostokąta jest:",
+        options: { A: "$(0, 10)$", B: "$(0, 20)$", C: "$\\langle 0, 10\\rangle$", D: "$(0, +\\infty)$" },
+        correct: "A",
+        explanation: "Drugi bok to $10 - x$; oba muszą być dodatnie: $x > 0$ i $10 - x > 0$.",
+        trap: "$(0, 20)$ – zapomniane, że obwód to dwa razy suma boków, więc $x < 10$.",
       },
     },
     {
@@ -34,6 +51,27 @@ const content: TopicContent = {
         prompt: "Dla $P(x) = -x^2 + 12x$ z poprzedniego kroku wyznacz największe pole.",
         solution: "$p = \\frac{-12}{-2} = 6 \\in (0, 12)$.\n$P(6) = 36$ – największe pole ma kwadrat $6 \\times 6$.",
       },
+      plot: {
+        x: [-1, 13],
+        y: [-0.5, 4.3],
+        scale: [1, 10],
+        lines: [sample((x) => (-x * x + 12 * x) / 10, 0, 12)],
+        guides: [
+          [
+            [6, 0],
+            [6, 3.6],
+          ],
+        ],
+        dots: [{ at: [6, 3.6] }, { at: [0, 0] }, { at: [12, 0] }],
+      },
+      check: {
+        id: "op-t3",
+        prompt: "Największa wartość funkcji $P(x) = -2x^2 + 16x$ jest równa:",
+        options: { A: "$32$", B: "$4$", C: "$16$", D: "$64$" },
+        correct: "A",
+        explanation: "$p = \\frac{-16}{2 \\cdot (-2)} = 4$, a $P(4) = -32 + 64 = 32$.",
+        trap: "$4$ to argument, dla którego funkcja osiąga maksimum, a pytanie dotyczy samej wartości.",
+      },
     },
     {
       title: "Gdy wierzchołek nie leży w przedziale",
@@ -43,6 +81,14 @@ const content: TopicContent = {
       example: {
         prompt: "Wyznacz najmniejszą i największą wartość $f(x) = x^2 - 4x + 1$ w przedziale $\\langle 3, 5 \\rangle$.",
         solution: "$p = 2 \\notin \\langle 3, 5 \\rangle$ – funkcja rośnie na całym przedziale.\n$f(3) = -2$ (najmniejsza), $f(5) = 6$ (największa).",
+      },
+      check: {
+        id: "op-t4",
+        prompt: "Najmniejsza wartość funkcji $f(x) = x^2 - 6x + 10$ w przedziale $\\langle 4, 6\\rangle$ jest równa:",
+        options: { A: "$2$", B: "$1$", C: "$10$", D: "$0$" },
+        correct: "A",
+        explanation: "Wierzchołek $x = 3$ leży poza przedziałem; na $\\langle 4, 6\\rangle$ funkcja rośnie, więc minimum jest w $4$: $f(4) = 2$.",
+        trap: "$1 = f(3)$ – wierzchołek nie należy do przedziału, więc tej wartości funkcja tu nie przyjmuje.",
       },
     },
     {
@@ -55,6 +101,14 @@ const content: TopicContent = {
       example: {
         prompt: "Siatką o długości $60$ m ogrodzono prostokątny wybieg przy ścianie budynku. Oblicz największe możliwe pole wybiegu.",
         solution: "$P(x) = x(60 - 2x) = -2x^2 + 60x$.\n$p = \\frac{-60}{-4} = 15$, więc boki $15$ m i $30$ m.\n$P = 15 \\cdot 30 = 450 \\text{ m}^2$.",
+      },
+      check: {
+        id: "op-t5",
+        prompt: "Suma dwóch liczb jest równa $14$. Największy możliwy iloczyn tych liczb to:",
+        options: { A: "$49$", B: "$48$", C: "$196$", D: "$14$" },
+        correct: "A",
+        explanation: "Iloczyn jest największy, gdy liczby są równe: $7 \\cdot 7 = 49$.",
+        trap: "$48 = 6 \\cdot 8$ – blisko, ale równe liczby dają więcej.",
       },
     },
   ],

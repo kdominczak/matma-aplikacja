@@ -14,6 +14,14 @@ const content: TopicContent = {
         prompt: "Masz $3$ koszulki, $4$ pary spodni i $2$ pary butów. Ile różnych zestawów możesz ubrać?",
         solution: "Trzy okienka: koszulka, spodnie, buty.\n$3 \\cdot 4 \\cdot 2 = 24$ zestawy.",
       },
+      check: {
+        id: "km-t1",
+        prompt: "W stołówce są $3$ zupy, $4$ drugie dania i $2$ desery. Ile różnych obiadów (zupa, drugie danie, deser) można zamówić?",
+        options: { A: "$24$", B: "$9$", C: "$12$", D: "$48$" },
+        correct: "A",
+        explanation: "Trzy niezależne wybory: $3 \\cdot 4 \\cdot 2 = 24$.",
+        trap: "$9$ to $3 + 4 + 2$ – przy wyborze „jedno i drugie, i trzecie” mnożysz, a nie dodajesz.",
+      },
     },
     {
       title: "Ciągi z powtórzeniami",
@@ -23,6 +31,14 @@ const content: TopicContent = {
       example: {
         prompt: "Ile jest czterocyfrowych kodów PIN (cyfry mogą się powtarzać, kod może zaczynać się od zera)?",
         solution: "Każde z $4$ miejsc: $10$ cyfr.\n$10^4 = 10\\,000$ kodów.",
+      },
+      check: {
+        id: "km-t2",
+        prompt: "Rzucamy trzy razy monetą i zapisujemy wyniki po kolei. Ile jest wszystkich możliwych ciągów wyników?",
+        options: { A: "$8$", B: "$6$", C: "$9$", D: "$3$" },
+        correct: "A",
+        explanation: "W każdym rzucie $2$ możliwości: $2 \\cdot 2 \\cdot 2 = 2^3 = 8$.",
+        trap: "$6$ to $2 \\cdot 3$ – a trzeba pomnożyć dwójkę przez siebie trzy razy.",
       },
     },
     {
@@ -37,6 +53,14 @@ const content: TopicContent = {
         prompt: "Z $8$ zawodników wybieramy złoto, srebro i brąz. Na ile sposobów?",
         solution: "Okienka: złoto – $8$, srebro – $7$, brąz – $6$.\n$8 \\cdot 7 \\cdot 6 = 336$.",
       },
+      check: {
+        id: "km-t3",
+        prompt: "Na ile sposobów można ustawić $5$ osób w kolejce?",
+        options: { A: "$120$", B: "$25$", C: "$5$", D: "$3125$" },
+        correct: "A",
+        explanation: "$5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 5! = 120$.",
+        trap: "$3125 = 5^5$ – tak byłoby, gdyby ta sama osoba mogła stać w kilku miejscach.",
+      },
     },
     {
       title: "Liczby z cyfr – uwaga na zero",
@@ -49,6 +73,14 @@ const content: TopicContent = {
         prompt: "Ile jest liczb trzycyfrowych o różnych cyfrach?",
         solution: "Setki: $9$ (bez zera), dziesiątki: $9$ (zero wraca, odpada cyfra setek), jedności: $8$.\n$9 \\cdot 9 \\cdot 8 = 648$.",
       },
+      check: {
+        id: "km-t4",
+        prompt: "Ile jest liczb dwucyfrowych parzystych?",
+        options: { A: "$45$", B: "$50$", C: "$40$", D: "$90$" },
+        correct: "A",
+        explanation: "Cyfra dziesiątek: $9$ możliwości ($1$–$9$), cyfra jedności parzysta: $5$ możliwości. $9 \\cdot 5 = 45$.",
+        trap: "$50$ – dopuszczone zero na pierwszym miejscu.",
+      },
     },
     {
       title: "Reguła dodawania i „co najmniej jeden”",
@@ -60,6 +92,34 @@ const content: TopicContent = {
         solution:
           "Wszystkich dwucyfrowych: $90$. Bez siódemki: $8 \\cdot 9 = 72$ (dziesiątki bez $0$ i $7$, jedności bez $7$).\n" +
           "Z co najmniej jedną siódemką: $90 - 72 = 18$.",
+      },
+      check: {
+        id: "km-t5",
+        prompt: "Ile jest liczb trzycyfrowych, w których zapisie występuje co najmniej jedno zero?",
+        options: { A: "$171$", B: "$180$", C: "$81$", D: "$729$" },
+        correct: "A",
+        explanation: "Wszystkich trzycyfrowych: $900$, bez żadnego zera: $9 \\cdot 9 \\cdot 9 = 729$. Z co najmniej jednym zerem: $900 - 729 = 171$.",
+        trap: "$729$ to liczby BEZ zera – trzeba je odjąć od wszystkich.",
+      },
+    },
+    {
+      title: "Wybór pary – kolejność nie ma znaczenia",
+      body:
+        "Mecz drużyn $A$ i $B$ to ten sam mecz co $B$ i $A$. Gdy wybierasz parę bez kolejności, policz najpierw tak, jakby kolejność się liczyła, a potem podziel przez $2$ (każda para policzona dwa razy):\n\n" +
+        "$$\\text{liczba par z } n \\text{ elementów} = \\frac{n(n - 1)}{2}$$\n\n" +
+        "To samo daje uściski dłoni „każdy z każdym”, odcinki łączące $n$ punktów czy wybór dwuosobowej delegacji.\n\n" +
+        "Porównaj: wybór przewodniczącego i zastępcy (role są różne) – bez dzielenia, $n(n - 1)$.",
+      example: {
+        prompt: "W turnieju gra $6$ drużyn, każda z każdą jeden mecz. Ile meczów rozegrano?",
+        solution: "Z kolejnością: $6 \\cdot 5 = 30$.\nKażdy mecz policzony dwa razy: $30 : 2 = 15$ meczów.",
+      },
+      check: {
+        id: "km-t6",
+        prompt: "W turnieju gra $10$ drużyn, każda z każdą dokładnie jeden mecz. Liczba wszystkich meczów jest równa:",
+        options: { A: "$45$", B: "$90$", C: "$100$", D: "$20$" },
+        correct: "A",
+        explanation: "$\\frac{10 \\cdot 9}{2} = 45$.",
+        trap: "$90$ – każdy mecz policzony dwa razy ($A$–$B$ i $B$–$A$).",
       },
     },
   ],
