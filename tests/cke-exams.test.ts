@@ -378,6 +378,26 @@ describe("matura podstawowa maj 2015 (formuła 2015) – klucz wersji I", () => 
   });
 });
 
+describe("próbna matura kwiecień 2020 (formuła 2015, 50 pkt) – klucz", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2020-kwiecien-probna")!;
+
+  it("formuła 2015, zadania zamknięte 1–25 i wyniki otwartych", () => {
+    expect(isFormula2015(exam)).toBe(true);
+    const key = Object.fromEntries(
+      exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : t.kind === "choice" ? [[taskNumber(exam, i), t.choice.blanks[0].answer.join("")]] : [])),
+    );
+    expect(Object.values(key).join("")).toBe("CCBDADADAACBBDCCCABAABBDD");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("26", "<-2; 1,5>")).toBe("correct");
+    expect(accepts("27", "-2/3; √6; -√6")).toBe("correct");
+    expect(accepts("30", "0,48")).toBe("correct");
+    expect(accepts("31", "50")).toBe("correct");
+    expect(accepts("32", "-16/3")).toBe("correct");
+    expect(accepts("33", "25/3; 25/4; 125/12")).toBe("correct");
+    expect(accepts("34", "192")).toBe("correct");
+  });
+});
+
 describe("test diagnostyczny marzec 2021 (formuła 2015, 45 pkt) – klucz", () => {
   const exam = EXAMS.find((e) => e.id === "cke-2021-marzec-diagnostyczna")!;
 

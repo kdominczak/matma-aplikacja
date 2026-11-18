@@ -58,7 +58,7 @@ export interface ExamSheet {
    * Sesja egzaminu CKE (tylko `kind: "cke"`) – do oznaczenia źródła: „Zadanie z arkusza CKE, matura maj 2024”.
    * Arkusze spoza sesji (`series`) – miesiąc publikacji: „próbna matura CKE, marzec 2026”.
    */
-  session?: "maj" | "czerwiec" | "sierpień" | "styczeń" | "marzec" | "wrzesień" | "grudzień";
+  session?: "maj" | "czerwiec" | "sierpień" | "styczeń" | "marzec" | "kwiecień" | "wrzesień" | "grudzień";
   /** Arkusz CKE spoza egzaminu: próbna matura, arkusz pokazowy albo diagnostyczny (brak = prawdziwa matura). */
   series?: "probna" | "pokazowa" | "diagnostyczna";
   /**
