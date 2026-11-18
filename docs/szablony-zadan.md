@@ -44,8 +44,22 @@ Dla każdego szablonu: czy treść jest jednoznaczna dla każdych dopuszczalnych
 podstawowej, czy schemat punktowania odpowiada zasadom oceniania CKE, czy dystraktory są wiarygodne.
 Najprościej przejrzeć 3–4 warianty w zakładce „Zadania” (dział → filtr poziomu).
 
-## Stan (4.11.2026)
+## Poziomy w „Zadaniach”
 
-Szablony ma 24 z 25 działów podstawy (brak: „Odczytywanie informacji z wykresu funkcji” – potrzebny generowany
-wykres `Plot`). Rozszerzenie (`rozszerzenie.ts`): 11 szablonów krótkiej odpowiedzi w 9 działach (bez stereometrii –
-potrzebny rysunek). Razem 4.11.2026 doszło ok. 240 wariantów.
+Zadania działu są podzielone na 4 poziomy (`src/lib/task-levels.ts`): 1 Podstawy = `podstawowy`, 2 Standard =
+`sredni`, 3 Trudniejsze = `zaawansowany`, 4 Maturalny = zadania z arkuszy CKE. Poziom szablonu to jego `difficulty`.
+Celujemy w co najmniej ok. 8–10 zadań na każdym z poziomów 1–3 w każdym dziale. Policzysz je skryptem:
+`allTopics` → `practiceTasks(topic)` → `taskLevel(task)`.
+
+## Wykres w szablonie
+
+`make` zadania otwartego może zwrócić `figure: Plot` (np. losowana łamana w `poziom-1-2.ts`). Silnik odróżnia warianty
+po treści i rysunku, więc ta sama treść z innym wykresem to osobny wariant. Test powinien czytać dane z `figure`
+(np. `lines[0]`), a nie z obliczeń szablonu.
+
+## Stan (18.11.2026)
+
+Szablony ma wszystkie 25 działów podstawy i wszystkie 10 działów rozszerzenia. Pliki: tematyczne (`algebra.ts`,
+`funkcje-geometria.ts`, …), poziomy podstawy `poziom-1-2.ts`, `poziom-3.ts`, `poziom-3-cd.ts`, rozszerzenie
+`rozszerzenie.ts` i `rozszerzenie-poziomy.ts`. Testy siłowe: `tests/templates*.test.ts`. W „Zadaniach” jest razem ok.
+1800 zadań (z lekcji, szablonów i arkuszy CKE).
