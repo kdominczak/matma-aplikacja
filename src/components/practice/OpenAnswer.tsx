@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import AnswerTools from "@/components/practice/AnswerTools";
+import { readIntervals } from "@/lib/calc";
 import { revealAboveKeyboard } from "@/lib/keyboard";
 import Icon from "@/components/ui/Icon";
 import MathText from "@/components/ui/MathText";
@@ -32,6 +33,7 @@ export default function OpenAnswer({ task, state, onChange, onCheck, onReveal, o
   const showSolution = state.verdict !== undefined;
   const canSelfAssess = state.verdict === "wrong" && !state.saved;
   const inputRef = useRef<HTMLInputElement>(null);
+  const interval = task.answers.some((a) => readIntervals(a) !== null);
 
   return (
     <section className="flex flex-col gap-4">
@@ -61,7 +63,7 @@ export default function OpenAnswer({ task, state, onChange, onCheck, onReveal, o
               autoComplete="off"
               spellCheck={false}
               onFocus={revealAboveKeyboard}
-              placeholder="np. 3/2, 1,5 albo -2; 3"
+              placeholder={interval ? "np. [-4, 4) albo x ≥ 2" : "np. 3/2, 1,5 albo -2; 3"}
               className="min-w-0 flex-1 bg-transparent py-3.5 text-lg font-bold text-ink placeholder:font-medium placeholder:text-faint focus:outline-none disabled:opacity-70"
             />
           </div>
@@ -71,7 +73,12 @@ export default function OpenAnswer({ task, state, onChange, onCheck, onReveal, o
             inputRef={inputRef}
             disabled={state.verdict === "wrong"}
           />
-          <p className="text-xs text-muted">Wpisz sam wynik liczbowy (ułamek jako 3/2), kilka rozwiązań oddziel średnikiem. Tok rozwiązania zapisz w brudnopisie.</p>
+          <p className="text-xs text-muted">
+            {interval
+              ? "Wpisz przedział: nawias kwadratowy [ albo ⟨ – koniec należy do zbioru, okrągły ( – nie należy; nieskończoność to ∞, sumę zapisz znakiem ∪ albo „u”. Możesz też zapisać nierówność."
+              : "Wpisz sam wynik liczbowy (ułamek jako 3/2), kilka rozwiązań oddziel średnikiem."}{" "}
+            Tok rozwiązania zapisz w brudnopisie.
+          </p>
 
           {state.verdict === "wrong" ? (
             <div className="rounded-2xl border border-bad/30 bg-bad-soft p-4">

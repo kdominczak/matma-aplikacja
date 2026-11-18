@@ -89,6 +89,17 @@ import {
   trigSquareSum,
   twoDice,
 } from "@/data/templates/poziom-3";
+import {
+  centralInscribed,
+  circleThroughPoint,
+  graphLevelCount,
+  graphValue,
+  rectangleMaxArea,
+  rightTriangleTrig,
+  simpleQuadraticInequality,
+  simpleRationalEquation,
+  vertexCoordinates,
+} from "@/data/templates/poziom-1-2";
 import { diceSum, divisibleDraw, divisibleOrOpen, gradesMean, statsTrueFalse, urn } from "@/data/templates/prawdopodobienstwo";
 import { agesProblem, intersectLines, solveSystem, ticketsProblem } from "@/data/templates/uklady-rownan";
 
@@ -149,6 +160,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [quadraticIntegers, OPEN],
       [quadraticIntegerCount, OPEN],
+      [simpleQuadraticInequality, OPEN],
     ],
   },
   "rownania-wymierne": {
@@ -156,6 +168,13 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [rationalEquation, OPEN],
       [rationalCross, OPEN],
+      [simpleRationalEquation, OPEN],
+    ],
+  },
+  "wykres-funkcji": {
+    open: [
+      [graphValue, OPEN],
+      [graphLevelCount, OPEN],
     ],
   },
   "przeksztalcenia-wykresow": {
@@ -177,6 +196,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [circleRadius, OPEN],
       [circleGeneralRadius, OPEN],
+      [circleThroughPoint, OPEN],
     ],
   },
   "twierdzenie-cosinusow": {
@@ -225,6 +245,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     ],
   },
   "okrag-i-kolo": {
+    closed: [[centralInscribed, ABCD]],
     open: [
       [inscribedAngle, OPEN],
       [arcsTriangle, OPEN],
@@ -247,9 +268,18 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
       [meanAfterAdding, OPEN],
     ],
   },
-  "funkcja-kwadratowa": { closed: [[quadraticMonotonic, ABCD]], open: [[quadraticFromVertex, OPEN]] },
+  "funkcja-kwadratowa": {
+    closed: [
+      [quadraticMonotonic, ABCD],
+      [vertexCoordinates, ABCD],
+    ],
+    open: [[quadraticFromVertex, OPEN]],
+  },
   trygonometria: {
-    closed: [[trigTrueFalse, TF]],
+    closed: [
+      [trigTrueFalse, TF],
+      [rightTriangleTrig, ABCD],
+    ],
     open: [
       [tangentFromRatio, OPEN],
       [trigSquareSum, OPEN],
@@ -270,6 +300,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [fenceOptimization, OPEN],
       [productMaximum, OPEN],
+      [rectangleMaxArea, OPEN],
     ],
   },
   kombinatoryka: {
