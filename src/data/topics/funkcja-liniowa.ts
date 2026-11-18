@@ -3,33 +3,188 @@ import type { TopicContent } from "@/types/topic";
 const content: TopicContent = {
   theory: [
     {
-      title: "Wzór i współczynniki",
+      title: "Wykres to prosta, $b$ to start na osi $OY$",
       body:
-        "Funkcja liniowa ma wzór $f(x) = ax + b$.\n\nWspółczynnik kierunkowy $a$ opisuje nachylenie: $a > 0$ – funkcja rosnąca, $a < 0$ – malejąca, $a = 0$ – stała. Wyraz wolny $b$ wskazuje punkt przecięcia z osią $OY$: $(0, b)$.",
+        "Funkcja liniowa ma wzór $f(x) = ax + b$, a jej wykres jest prostą.\n\n" +
+        "Wyraz wolny $b$ odczytasz od razu: to wartość dla $x = 0$, czyli punkt przecięcia z osią $OY$ – $(0, b)$.\n\n" +
+        "Na rysunku: $y = 2x + 1$ przecina oś $OY$ w $(0, 1)$, a $y = -x + 3$ – w $(0, 3)$.",
+      plot: {
+        x: [-3, 4],
+        y: [-3, 6],
+        lines: [
+          [
+            [-2, -3],
+            [2.5, 6],
+          ],
+          [
+            [-3, 6],
+            [4, -1],
+          ],
+        ],
+        dots: [{ at: [0, 1] }, { at: [0, 3] }],
+      },
+      check: {
+        id: "fl-t1",
+        prompt: "Wykres funkcji $f(x) = -3x + 5$ przecina oś $OY$ w punkcie:",
+        options: { A: "$(0, 5)$", B: "$(5, 0)$", C: "$(0, -3)$", D: "$\\left(\\frac{5}{3}, 0\\right)$" },
+        correct: "A",
+        explanation: "$f(0) = 5$, więc punkt przecięcia z osią $OY$ to $(0, 5)$.",
+        trap: "$\\left(\\frac{5}{3}, 0\\right)$ to przecięcie z osią $OX$ (miejsce zerowe), a pytanie dotyczy osi $OY$.",
+      },
+    },
+    {
+      title: "Współczynnik $a$ – nachylenie",
+      body:
+        "$a$ mówi, **o ile zmienia się $y$, gdy $x$ rośnie o $1$**. W $y = 2x + 1$ każdy krok w prawo to dwa kroki w górę.\n\n" +
+        "• $a > 0$ – funkcja rosnąca (prosta idzie w górę),\n\n" +
+        "• $a < 0$ – malejąca (w dół),\n\n" +
+        "• $a = 0$ – stała (pozioma prosta $y = b$).\n\n" +
+        "Im większe $|a|$, tym bardziej stroma prosta. Gdy w $a$ jest parametr, warunek „rosnąca” to po prostu nierówność $a > 0$.",
+      example: {
+        prompt: "Dla jakich $m$ funkcja $f(x) = (2m - 6)x + 1$ jest rosnąca?",
+        solution: "Rosnąca, gdy współczynnik przy $x$ jest dodatni:\n$2m - 6 > 0$\n$m > 3$.",
+      },
+      check: {
+        id: "fl-t2",
+        prompt: "Funkcja $f(x) = (3 - m)x + 2$ jest malejąca dla:",
+        options: { A: "$m > 3$", B: "$m < 3$", C: "$m = 3$", D: "$m > -3$" },
+        correct: "A",
+        explanation: "Malejąca, gdy $3 - m < 0$, czyli $m > 3$.",
+        trap: "$m < 3$ daje $3 - m > 0$ – funkcję rosnącą.",
+      },
     },
     {
       title: "Miejsce zerowe",
-      body: "Rozwiązujemy równanie $ax + b = 0$. Dla $a \\neq 0$ otrzymujemy $x_0 = -\\frac{b}{a}$.",
+      body:
+        "Miejsce zerowe to $x$, dla którego $f(x) = 0$ – tam prosta przecina oś $OX$. Rozwiązujesz równanie $ax + b = 0$:\n\n" +
+        "$$x_0 = -\\frac{b}{a} \\quad (a \\ne 0)$$\n\n" +
+        "Funkcja stała $f(x) = b$ z $b \\ne 0$ nie ma miejsc zerowych, a $f(x) = 0$ ma ich nieskończenie wiele.",
+      example: {
+        prompt: "Wyznacz miejsce zerowe funkcji $f(x) = -\\frac{1}{2}x + 4$.",
+        solution: "$-\\frac{1}{2}x + 4 = 0$\n$-\\frac{1}{2}x = -4$\n$x = 8$.",
+      },
+      check: {
+        id: "fl-t3",
+        prompt: "Miejscem zerowym funkcji $f(x) = 4x + 2$ jest:",
+        options: { A: "$-\\frac{1}{2}$", B: "$2$", C: "$-2$", D: "$\\frac{1}{2}$" },
+        correct: "A",
+        explanation: "$4x + 2 = 0$, więc $x = -\\frac{2}{4} = -\\frac{1}{2}$.",
+        trap: "$2$ to $f(0)$, czyli przecięcie z osią $OY$, nie z $OX$.",
+      },
     },
     {
-      title: "Prosta przez dwa punkty",
+      title: "Współczynnik $a$ z dwóch punktów",
       body:
-        "Współczynnik kierunkowy liczymy ze wzoru $a = \\frac{y_2 - y_1}{x_2 - x_1}$, a $b$ wyznaczamy, podstawiając współrzędne jednego z punktów.",
-      example: {
-        prompt: "Wyznacz wzór prostej przechodzącej przez punkty $(1, 3)$ i $(3, 7)$.",
-        solution: "$a = \\frac{7 - 3}{3 - 1} = 2$. Z punktu $(1, 3)$: $3 = 2 \\cdot 1 + b$, więc $b = 1$. Wzór: $y = 2x + 1$.",
-      },
+        "Gdy prosta przechodzi przez punkty $(x_1, y_1)$ i $(x_2, y_2)$:\n\n" +
+        "$$a = \\frac{y_2 - y_1}{x_2 - x_1}$$\n\n" +
+        "To „zmiana $y$ przez zmianę $x$” – ile w górę (albo w dół) na każdy krok w prawo. Na rysunku od $(1, 3)$ do $(3, 7)$: $2$ kroki w prawo i $4$ w górę, więc $a = \\frac{4}{2} = 2$.\n\n" +
+        "Pilnuj kolejności: w liczniku i w mianowniku odejmuj w tej samej kolejności punktów.",
       plot: {
         x: [-3, 4],
         y: [-3, 8],
-        lines: [[[-2, -3], [3.5, 8]]],
+        lines: [
+          [
+            [-2, -3],
+            [3.5, 8],
+          ],
+        ],
+        guides: [
+          [
+            [1, 3],
+            [3, 3],
+            [3, 7],
+          ],
+        ],
         dots: [{ at: [1, 3] }, { at: [3, 7] }],
+      },
+      check: {
+        id: "fl-t4",
+        prompt: "Prosta przechodzi przez punkty $(-1, 4)$ i $(2, -2)$. Jej współczynnik kierunkowy jest równy:",
+        options: { A: "$-2$", B: "$2$", C: "$-\\frac{1}{2}$", D: "$\\frac{2}{3}$" },
+        correct: "A",
+        explanation: "$a = \\frac{-2 - 4}{2 - (-1)} = \\frac{-6}{3} = -2$.",
+        trap: "$-\\frac{1}{2}$ – odwrócony ułamek (zmiana $x$ przez zmianę $y$).",
+      },
+    },
+    {
+      title: "Wzór prostej i parametry z punktów",
+      body:
+        "Gdy masz już $a$, wyraz wolny $b$ dostaniesz, podstawiając współrzędne dowolnego punktu prostej do $y = ax + b$.\n\n" +
+        "Ta sama zasada rozwiązuje zadania z parametrem: „wykres przechodzi przez punkt $(2, 7)$” znaczy $f(2) = 7$ – podstawiasz i rozwiązujesz równanie.",
+      example: {
+        prompt: "Wyznacz wzór prostej przechodzącej przez punkty $(1, 3)$ i $(3, 7)$.",
+        solution:
+          "$a = \\frac{7 - 3}{3 - 1} = 2$.\n" +
+          "Punkt $(1, 3)$: $3 = 2 \\cdot 1 + b$, więc $b = 1$.\n" +
+          "Wzór: $y = 2x + 1$.\n" +
+          "Sprawdzenie drugim punktem: $2 \\cdot 3 + 1 = 7$.",
+      },
+      check: {
+        id: "fl-t5",
+        prompt: "Wykres funkcji $f(x) = ax + 3$ przechodzi przez punkt $(2, 7)$. Wtedy:",
+        options: { A: "$a = 2$", B: "$a = 5$", C: "$a = \\frac{7}{2}$", D: "$a = -2$" },
+        correct: "A",
+        explanation: "$f(2) = 2a + 3 = 7$, więc $a = 2$.",
+        trap: "$\\frac{7}{2}$ – pominięty wyraz wolny $3$.",
       },
     },
     {
       title: "Proste równoległe i prostopadłe",
       body:
-        "Proste $y = a_1x + b_1$ i $y = a_2x + b_2$ są równoległe, gdy $a_1 = a_2$, a prostopadłe, gdy $a_1 \\cdot a_2 = -1$.\n\nNp. prostopadła do $y = 3x$ ma współczynnik $-\\frac{1}{3}$.",
+        "Dla prostych $y = a_1x + b_1$ i $y = a_2x + b_2$:\n\n" +
+        "• **równoległe** – ten sam współczynnik: $a_1 = a_2$,\n\n" +
+        "• **prostopadłe** – iloczyn współczynników to $-1$: $a_1 \\cdot a_2 = -1$, czyli $a_2 = -\\frac{1}{a_1}$ (odwróć i zmień znak).\n\n" +
+        "Na rysunku: $y = 2x - 1$ i prostopadła do niej $y = -\\frac{1}{2}x + 3$.",
+      plot: {
+        x: [-2, 7],
+        y: [-3, 6],
+        lines: [
+          [
+            [-1, -3],
+            [3.5, 6],
+          ],
+          [
+            [-2, 4],
+            [7, -0.5],
+          ],
+        ],
+        dots: [{ at: [1.6, 2.2] }],
+      },
+      example: {
+        prompt: "Wyznacz prostą prostopadłą do $y = 2x - 1$, przechodzącą przez punkt $(4, 1)$.",
+        solution:
+          "Współczynnik prostopadłej: $a = -\\frac{1}{2}$.\n" +
+          "$1 = -\\frac{1}{2} \\cdot 4 + b$, więc $b = 3$.\n" +
+          "Wzór: $y = -\\frac{1}{2}x + 3$.",
+      },
+      check: {
+        id: "fl-t6",
+        prompt: "Prosta prostopadła do prostej $y = 3x + 1$ ma współczynnik kierunkowy:",
+        options: { A: "$-\\frac{1}{3}$", B: "$3$", C: "$-3$", D: "$\\frac{1}{3}$" },
+        correct: "A",
+        explanation: "$3 \\cdot a = -1$, więc $a = -\\frac{1}{3}$.",
+        trap: "$-3$ – zmieniony tylko znak, bez odwrócenia; $\\frac{1}{3}$ – tylko odwrócenie, bez zmiany znaku.",
+      },
+    },
+    {
+      title: "Kąt nachylenia i zadania z treścią",
+      body:
+        "Współczynnik kierunkowy to tangens kąta, jaki prosta tworzy z osią $OX$: $a = \\operatorname{tg} \\alpha$. Warto pamiętać:\n\n" +
+        "• $\\operatorname{tg} 30° = \\frac{\\sqrt{3}}{3}$, $\\operatorname{tg} 45° = 1$, $\\operatorname{tg} 60° = \\sqrt{3}$.\n\n" +
+        "W zadaniach z treścią funkcja liniowa opisuje „opłatę stałą + stawkę”: taksówka za $8$ zł plus $3$ zł za km to $f(x) = 3x + 8$ – " +
+        "$a$ to stawka za jednostkę, $b$ – opłata na start.",
+      example: {
+        prompt: "Abonament kosztuje $30$ zł miesięcznie plus $0{,}5$ zł za każdą minutę. Ile minut rozmawiano, jeśli rachunek wyniósł $85$ zł?",
+        solution: "$f(x) = 0{,}5x + 30$.\n$0{,}5x + 30 = 85$\n$0{,}5x = 55$, więc $x = 110$ minut.",
+      },
+      check: {
+        id: "fl-t7",
+        prompt: "Prosta $y = \\sqrt{3}x + 2$ tworzy z osią $OX$ kąt:",
+        options: { A: "$60°$", B: "$30°$", C: "$45°$", D: "$120°$" },
+        correct: "A",
+        explanation: "$\\operatorname{tg} \\alpha = \\sqrt{3}$, a to tangens kąta $60°$.",
+        trap: "$\\operatorname{tg} 30° = \\frac{\\sqrt{3}}{3}$, nie $\\sqrt{3}$.",
+      },
     },
   ],
   formulas: [

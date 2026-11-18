@@ -3,22 +3,147 @@ import type { TopicContent } from "@/types/topic";
 const content: TopicContent = {
   theory: [
     {
-      title: "Najpierw dziedzina",
+      title: "Najpierw dziedzina – nie dzielimy przez zero",
       body:
-        "Mianownik nie może być równy zero. Zanim zaczniesz liczyć, wypisz liczby, które trzeba wykluczyć.\n\nNp. w równaniu $\\frac{x + 1}{x - 3} = 2$ zakładamy $x \\neq 3$.",
+        "Równanie wymierne ma niewiadomą w mianowniku, np. $\\frac{x + 1}{x - 2} = 3$. Zanim cokolwiek policzysz, ustal, których liczb **nie wolno** podstawić: tych, dla których mianownik jest zerem.\n\n" +
+        "• $\\frac{x + 1}{x - 2}$ – musi być $x \\ne 2$,\n\n" +
+        "• $\\frac{3}{x^2 - 4}$ – $x^2 \\ne 4$, czyli $x \\ne 2$ i $x \\ne -2$.\n\n" +
+        "Te liczby zapisz na początku – na końcu sprawdzisz, czy żadne „rozwiązanie” nie jest wśród nich.",
+      check: {
+        id: "rw-t1",
+        prompt: "Dziedziną wyrażenia $\\frac{5}{x^2 - 9}$ jest zbiór:",
+        options: { A: "$\\mathbb{R} \\setminus \\{-3, 3\\}$", B: "$\\mathbb{R} \\setminus \\{3\\}$", C: "$\\mathbb{R} \\setminus \\{9\\}$", D: "$\\mathbb{R} \\setminus \\{0\\}$" },
+        correct: "A",
+        explanation: "$x^2 - 9 = 0$ dla $x = 3$ i $x = -3$ – obie liczby trzeba wykluczyć.",
+        trap: "$x^2 = 9$ ma dwa rozwiązania: $3$ i $-3$.",
+      },
     },
     {
-      title: "Mnożenie na krzyż i ułamek równy zero",
+      title: "Ułamek równy zero",
       body:
-        "Gdy po obu stronach stoją pojedyncze ułamki, mnożymy na krzyż: $\\frac{a}{b} = \\frac{c}{d} \\Rightarrow ad = bc$.\n\nUłamek jest równy zero tylko wtedy, gdy jego licznik jest zerem (a mianownik nie).",
-    },
-    {
-      title: "Sprawdź wynik z dziedziną",
-      body: "Ostatni krok to zawsze porównanie otrzymanych liczb z dziedziną – część „rozwiązań” może odpaść.",
+        "Ułamek jest równy zero wtedy i tylko wtedy, gdy **licznik jest zerem**, a mianownik nie.\n\n" +
+        "$$\\frac{L}{M} = 0 \\iff L = 0 \\ \\text{i} \\ M \\ne 0$$\n\n" +
+        "Rozwiązujesz więc tylko licznik, a potem odrzucasz liczby spoza dziedziny. Typowy haczyk CKE: licznik i mianownik mają wspólny czynnik – " +
+        "jedno z „rozwiązań” licznika zeruje też mianownik i odpada.",
       example: {
-        prompt: "Rozwiąż równanie $\\frac{x^2 - 9}{x - 3} = 0$.",
+        prompt: "Rozwiąż równanie $\\frac{x^2 - 9}{x + 3} = 0$.",
         solution:
-          "Licznik: $x^2 - 9 = 0$, więc $x = 3$ lub $x = -3$. Ale $x \\neq 3$ (dziedzina), zatem jedynym rozwiązaniem jest $x = -3$.",
+          "Dziedzina: $x \\ne -3$.\n" +
+          "Licznik: $x^2 - 9 = 0$, więc $x = 3$ lub $x = -3$.\n" +
+          "$-3$ nie należy do dziedziny – odpada.\n" +
+          "Rozwiązanie: $x = 3$.",
+      },
+      check: {
+        id: "rw-t2",
+        prompt: "Równanie $\\frac{(x - 5)(x + 1)}{x + 1} = 0$ ma:",
+        options: { A: "dokładnie jedno rozwiązanie: $x = 5$", B: "dwa rozwiązania: $x = 5$ i $x = -1$", C: "dokładnie jedno rozwiązanie: $x = -1$", D: "nie ma rozwiązań" },
+        correct: "A",
+        explanation: "Licznik zeruje się dla $5$ i $-1$, ale $-1$ zeruje też mianownik – nie należy do dziedziny.",
+        trap: "Rozwiązania licznika trzeba sprawdzić z dziedziną – $-1$ odpada.",
+      },
+    },
+    {
+      title: "Proporcja – mnożenie „na krzyż”",
+      body:
+        "Gdy po obu stronach jest po jednym ułamku, pomnóż na krzyż:\n\n" +
+        "$$\\frac{a}{b} = \\frac{c}{d} \\iff a \\cdot d = b \\cdot c \\quad (b, d \\ne 0)$$\n\n" +
+        "Liczbę po prawej traktuj jak ułamek o mianowniku $1$: $\\frac{x + 1}{x - 2} = 3$ to $\\frac{x + 1}{x - 2} = \\frac{3}{1}$.\n\n" +
+        "Wieloczłonowe wyrażenia bierz w nawiasy: $3(x - 2)$, a nie $3x - 2$.",
+      example: {
+        prompt: "Rozwiąż równanie $\\frac{x + 1}{x - 2} = 3$.",
+        solution:
+          "Dziedzina: $x \\ne 2$.\n" +
+          "$x + 1 = 3(x - 2)$\n" +
+          "$x + 1 = 3x - 6$\n" +
+          "$7 = 2x$, więc $x = \\frac{7}{2}$ (należy do dziedziny).",
+      },
+      check: {
+        id: "rw-t3",
+        prompt: "Rozwiązaniem równania $\\frac{2x - 1}{x + 3} = 1$ jest:",
+        options: { A: "$x = 4$", B: "$x = 2$", C: "$x = -4$", D: "$x = \\frac{1}{2}$" },
+        correct: "A",
+        explanation: "$2x - 1 = x + 3$, więc $x = 4$; $4 \\ne -3$, więc należy do dziedziny.",
+        trap: "$\\frac{1}{2}$ to miejsce zerowe licznika – rozwiązanie równania „$= 0$”, a tu po prawej jest $1$.",
+      },
+    },
+    {
+      title: "Sprawdź, czy rozwiązanie nie odpada",
+      body:
+        "Po pomnożeniu przez mianownik równanie „zapomina” o dziedzinie. Dlatego wynik zawsze porównaj z listą wykluczonych liczb z pierwszego kroku.\n\n" +
+        "Może się zdarzyć, że **wszystkie** kandydaty odpadną – wtedy równanie nie ma rozwiązań. To częsta odpowiedź w zadaniach zamkniętych.",
+      example: {
+        prompt: "Rozwiąż równanie $\\frac{x^2}{x - 1} = \\frac{1}{x - 1}$.",
+        solution:
+          "Dziedzina: $x \\ne 1$.\n" +
+          "Mianowniki są równe, więc $x^2 = 1$.\n" +
+          "$x = 1$ lub $x = -1$; $x = 1$ odpada.\n" +
+          "Rozwiązanie: $x = -1$.",
+      },
+      check: {
+        id: "rw-t4",
+        prompt: "Równanie $\\frac{x}{x - 2} = \\frac{2}{x - 2}$:",
+        options: { A: "nie ma rozwiązań", B: "ma jedno rozwiązanie: $x = 2$", C: "ma jedno rozwiązanie: $x = -2$", D: "ma dwa rozwiązania" },
+        correct: "A",
+        explanation: "Z równości liczników $x = 2$, ale $2$ zeruje mianownik – nie należy do dziedziny. Rozwiązań brak.",
+        trap: "$x = 2$ wychodzi z rachunku, ale dla $x = 2$ ułamki w ogóle nie istnieją.",
+      },
+    },
+    {
+      title: "Gdy wychodzi równanie kwadratowe",
+      body:
+        "Jeśli po pomnożeniu przez mianownik pojawi się $x^2$, rozwiązujesz zwykłe równanie kwadratowe (delta albo rozkład), a potem – jak zawsze – sprawdzasz dziedzinę.\n\n" +
+        "Uwaga przy mnożeniu: **każdy** wyraz po obu stronach mnożysz przez mianownik, także te bez ułamka.",
+      example: {
+        prompt: "Rozwiąż równanie $\\frac{x + 2}{x} = x$.",
+        solution:
+          "Dziedzina: $x \\ne 0$.\n" +
+          "$x + 2 = x^2$, czyli $x^2 - x - 2 = 0$.\n" +
+          "$(x - 2)(x + 1) = 0$, więc $x = 2$ lub $x = -1$.\n" +
+          "Obie liczby należą do dziedziny.",
+      },
+      check: {
+        id: "rw-t5",
+        prompt: "Rozwiązaniami równania $\\frac{4}{x} = x$ są:",
+        options: { A: "$x = 2$ i $x = -2$", B: "tylko $x = 2$", C: "$x = 4$ i $x = 0$", D: "tylko $x = 4$" },
+        correct: "A",
+        explanation: "$4 = x^2$ (dla $x \\ne 0$), więc $x = 2$ lub $x = -2$.",
+        trap: "$x^2 = 4$ ma też ujemne rozwiązanie $-2$.",
+      },
+    },
+    {
+      title: "Iloczyn równy zero",
+      body:
+        "Z ułamkiem równym zero wiąże się drugi częsty typ zadań: iloczyn równy zero, np. $(x - 1)(x^2 - 4) = 0$.\n\n" +
+        "**Iloczyn jest zerem, gdy któryś czynnik jest zerem** – rozwiązujesz każdy nawias osobno: $x = 1$ albo $x^2 = 4$, czyli $x = \\pm 2$.\n\n" +
+        "Gdy nawiasów nie ma, zrób je sam – wyłącz wspólny czynnik: $x^3 - 4x = x(x^2 - 4)$.\n\n" +
+        "Nigdy nie dziel obu stron przez $x$ – zgubisz rozwiązanie $x = 0$.",
+      example: {
+        prompt: "Rozwiąż równanie $x^3 - 4x = 0$.",
+        solution: "$x(x^2 - 4) = 0$\n$x(x - 2)(x + 2) = 0$\n$x = 0$ lub $x = 2$ lub $x = -2$.",
+      },
+      check: {
+        id: "rw-t6",
+        prompt: "Zbiorem wszystkich rozwiązań równania $x^3 - 9x = 0$ jest:",
+        options: { A: "$\\{-3, 0, 3\\}$", B: "$\\{0, 3\\}$", C: "$\\{-3, 3\\}$", D: "$\\{0, 9\\}$" },
+        correct: "A",
+        explanation: "$x(x^2 - 9) = 0$, więc $x = 0$ lub $x^2 = 9$, czyli $x = \\pm 3$.",
+        trap: "Dzielenie przez $x$ gubi rozwiązanie $0$.",
+      },
+    },
+    {
+      title: "Upraszczanie wyrażeń wymiernych",
+      body:
+        "Wyrażenie wymierne skracasz jak zwykły ułamek – ale tylko przez **czynnik** (coś, co mnoży), nigdy przez składnik.\n\n" +
+        "Najpierw rozłóż licznik i mianownik na czynniki (wzory skróconego mnożenia!), potem skróć wspólne nawiasy:\n\n" +
+        "$\\frac{x^2 - 4}{x - 2} = \\frac{(x - 2)(x + 2)}{x - 2} = x + 2$, dla $x \\ne 2$.\n\n" +
+        "Zastrzeżenie „dla $x \\ne 2$” zostaje, nawet gdy nawias zniknie – wyrażenie dla $x = 2$ dalej nie istnieje.",
+      check: {
+        id: "rw-t7",
+        prompt: "Dla $x \\ne 3$ wyrażenie $\\frac{x^2 - 6x + 9}{x - 3}$ jest równe:",
+        options: { A: "$x - 3$", B: "$x + 3$", C: "$x - 6$", D: "$x^2 - 6x + 3$" },
+        correct: "A",
+        explanation: "$x^2 - 6x + 9 = (x - 3)^2$, więc po skróceniu zostaje $x - 3$.",
+        trap: "Nie skracaj „po kawałku” ($\\frac{9}{3} = 3$) – skracać można tylko czynniki.",
       },
     },
   ],
