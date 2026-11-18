@@ -18,4 +18,9 @@ export interface Plot {
   fills?: Point[][];
   /** Nazwy osi zamiast „x” i „y” (np. „ocena”, „liczba uczniów”). */
   axisNames?: [x: string, y: string];
+  /**
+   * Mnożniki podpisów osi: kratka zostaje co 1 jednostkę układu, a podpis to współrzędna × mnożnik
+   * (np. [4, 20] – oś czasu co 4 doby i masy co 20 mg; dane w jednostkach układu: t / 4, M / 20).
+   */
+  scale?: [x: number, y: number];
 }

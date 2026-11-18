@@ -2,6 +2,7 @@
 // Pokazywane tylko w zakładce „Zadania” (ckeTasksOfTopic) – w trybie arkusza zadania są jak na maturze, bez pomocy.
 // Klucz: id zadania (`cke-<rok>-maj[-r]-<numer>`). Pułapka – tylko przy zadaniach zamkniętych (karta po błędnej odpowiedzi).
 
+import { HELP_2022_MARZEC_POKAZOWA } from "@/data/cke/matura-2022-marzec-pokazowa";
 import { HELP_2026_MARZEC_PROBNA } from "@/data/cke/matura-2026-marzec-probna";
 
 export type CkeHelp = { hints: string[]; trap?: string };
@@ -9,6 +10,7 @@ export type CkeHelp = { hints: string[]; trap?: string };
 const h = (hints: string[], trap?: string): CkeHelp => (trap ? { hints, trap } : { hints });
 
 export const CKE_HELP: Record<string, CkeHelp> = {
+  ...HELP_2022_MARZEC_POKAZOWA,
   ...HELP_2026_MARZEC_PROBNA,
   // ── Matura maj 2026, poziom podstawowy ──
   "cke-2026-maj-1": h(["Połącz pierwiastki w jeden: $\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab}$.", "$2^{-1} = \\frac{1}{2}$, a $\\frac{25}{8} \\cdot 2 = \\frac{25}{4}$."], "Potęga o wykładniku $-1$ to odwrotność, nie liczba ujemna: $2^{-1} = \\frac{1}{2}$, nie $-2$."),

@@ -16,7 +16,7 @@ export default function FunctionPlot({ plot }: { plot: Plot }) {
   const axes = plot.axes !== false;
   const ys = range(Math.ceil(yMin), Math.floor(yMax));
   // oś OY przy lewej krawędzi (x od 0): podpisy osi stoją na lewo od niej – robimy im miejsce
-  const left = axes && xMin > -0.5 ? PAD + Math.max(1, ...ys.map((y) => String(y).length)) * 6 : PAD;
+  const left = axes && xMin > -0.5 ? PAD + Math.max(1, ...ys.map((y) => String(Math.round(y * (plot.scale?.[1] ?? 1) * 1000) / 1000).length)) * 6 : PAD;
   const unit = Math.max(UNIT, MIN_WIDTH / (xMax - xMin));
   const width = (xMax - xMin) * unit + left + PAD;
   const height = (yMax - yMin) * unit + PAD * 2;
@@ -29,6 +29,8 @@ export default function FunctionPlot({ plot }: { plot: Plot }) {
   const clipId = `plot-${xMin}-${xMax}-${yMin}-${yMax}`;
 
   const xs = range(Math.ceil(xMin), Math.floor(xMax));
+  const [sx, sy] = plot.scale ?? [1, 1];
+  const tick = (v: number, s: number) => String(Math.round(v * s * 1000) / 1000).replace(".", ",");
 
   return (
     <svg
@@ -72,14 +74,14 @@ export default function FunctionPlot({ plot }: { plot: Plot }) {
               .filter((x) => x !== 0)
               .map((x) => (
                 <text key={`lx${x}`} x={px(x)} y={py(0) + 13} textAnchor="middle">
-                  {x}
+                  {tick(x, sx)}
                 </text>
               ))}
             {ys
               .filter((y) => y !== 0)
               .map((y) => (
                 <text key={`ly${y}`} x={px(0) - 5} y={py(y) + 3.5} textAnchor="end">
-                  {y}
+                  {tick(y, sy)}
                 </text>
               ))}
             <text x={px(0) - 5} y={py(0) + 13} textAnchor="end">0</text>

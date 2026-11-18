@@ -227,3 +227,27 @@ describe("próbna matura CKE marzec 2026 – klucz z „Zasad oceniania”", () 
     expect(accepts("26", "96√3")).toBe("correct");
   });
 });
+
+describe("arkusz pokazowy CKE marzec 2022 (formuła 2023, 46 pkt) – klucz z „Zasad oceniania”", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2022-marzec-pokazowa")!;
+
+  it("zamknięte, P/F, „wybór” i wyniki otwartych", () => {
+    expect(isFormula2015(exam)).toBe(false);
+    const key = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : [])));
+    expect(key).toEqual({
+      "1": "B", "2": "B", "3": "C", "4": "C", "6": "B", "7": "A", "11": "B", "12": "B", "14": "D", "15": "B", "16": "A",
+      "17": "A", "20": "B", "21": "A", "22": "A", "24": "D", "25": "D", "26": "C", "30.1": "A", "30.2": "B",
+    });
+    const choices = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "choice" ? [[taskNumber(exam, i), t.choice.blanks.map((b) => b.answer.join(""))]] : [])));
+    expect(choices).toEqual({ "5": ["BE"], "8": ["A"], "10.1": ["D"], "13.1": ["A"], "19": ["B", "E"], "23": ["A", "2"], "27": ["A"] });
+    const t27 = exam.tasks[exam.numbers!.indexOf("27")];
+    expect(t27.kind === "choice" && t27.choice.options.every((o) => o.image && existsSync(`public${o.image}`))).toBe(true);
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("10.2", "x ≤ -1 lub x ≥ 3")).toBe("correct");
+    expect(accepts("10.3", "-2; 1; 8")).toBe("correct");
+    expect(accepts("13.2", "99,9")).toBe("correct");
+    expect(accepts("18", "6")).toBe("correct");
+    expect(accepts("28", "1/900")).toBe("correct");
+    expect(accepts("29", "50; 50; 1250")).toBe("correct");
+  });
+});
