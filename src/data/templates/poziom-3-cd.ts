@@ -164,6 +164,59 @@ export const largestAngle: OpenTemplate = {
   },
 };
 
+// ── Zadania otwarte z pełnym rozwiązaniem (arkusze losowe: pozycje 2 i 4 pkt) ──
+
+export const priceBeforeChanges: OpenTemplate = {
+  id: "p3-cena-przed-zmianami",
+  difficulty: "sredni",
+  make: (r) => {
+    const up = r.pick([10, 20, 25, 30, 40, 50]);
+    const down = r.pick([10, 20, 25, 30, 40, 50]);
+    const start = 20 * r.int(5, 60);
+    const end = (start * (100 + up) * (100 - down)) / 10000;
+    if (!Number.isInteger(end) || end === start) return null;
+    const dec = (n: number) => String(n / 100).replace(".", "{,}");
+    const [f1, f2] = [dec(100 + up), dec(100 - down)];
+    return {
+      prompt: `Cenę kurtki podniesiono o $${up}\\%$, a po miesiącu nową cenę obniżono o $${down}\\%$. Po tych dwóch zmianach kurtka kosztuje $${end}$ zł. Oblicz cenę kurtki przed zmianami.`,
+      answers: [String(start)],
+      answerLabel: "x =",
+      hints: ["Oznacz cenę początkową przez $x$ i zapisz cenę po każdej zmianie.", `Po podwyżce: $${f1}x$, po obniżce: $${f2} \\cdot ${f1}x$.`],
+      solution: [
+        { step: `Cena po zmianach: $x \\cdot ${f1} \\cdot ${f2} = ${end}$.`, points: 1 },
+        { step: `$x = ${start}$ zł.`, points: 1 },
+      ],
+    };
+  },
+};
+
+export const sumOfSquaresMinimum: OpenTemplate = {
+  id: "p3-najmniejsza-suma-kwadratow",
+  difficulty: "zaawansowany",
+  make: (r) => {
+    const a = r.int(1, 4);
+    const s = 2 * r.int(3, 30);
+    if (s % (a + 1) !== 0) return null;
+    // x + y = s, minimum x² + a·y²: f(x) = x² + a(s − x)², wierzchołek x = a·s / (a + 1)
+    const x = (a * s) / (a + 1);
+    const y = s - x;
+    const min = x * x + a * y * y;
+    const fn = a === 1 ? "x^2 + y^2" : `x^2 + ${a}y^2`;
+    return {
+      prompt: `Liczby rzeczywiste $x$ i $y$ spełniają warunek $x + y = ${s}$. Wyznacz najmniejszą wartość wyrażenia $${fn}$ oraz liczby $x$ i $y$, dla których ta wartość jest osiągana. W polu odpowiedzi wpisz najmniejszą wartość.`,
+      answers: [String(min)],
+      answerLabel: "\\min =",
+      hints: [`Wyznacz $y = ${s} - x$ i podstaw do wyrażenia – dostaniesz funkcję kwadratową zmiennej $x$.`, "Najmniejszą wartość funkcja kwadratowa o ramionach w górę przyjmuje w wierzchołku."],
+      solution: [
+        { step: `$y = ${s} - x$, więc $f(x) = x^2 + ${a === 1 ? "" : a}(${s} - x)^2 = ${a + 1}x^2 - ${2 * a * s}x + ${a * s * s}$, $x \\in \\mathbb{R}$.`, points: 1 },
+        { step: `Współczynnik przy $x^2$ jest dodatni – minimum w wierzchołku.`, points: 1 },
+        { step: `$x_w = \\frac{${2 * a * s}}{${2 * (a + 1)}} = ${x}$, $y = ${y}$.`, points: 1 },
+        { step: `Najmniejsza wartość: $${x}^2 + ${a === 1 ? "" : `${a} \\cdot `}${y}^2 = ${min}$.`, points: 1 },
+      ],
+    };
+  },
+};
+
 // ── VIII – romb: wysokość z przekątnych ──
 
 export const rhombusHeight: OpenTemplate = {

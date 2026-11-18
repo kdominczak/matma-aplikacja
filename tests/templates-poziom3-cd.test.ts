@@ -80,6 +80,29 @@ describe("poziom 3, część druga", () => {
     }
   });
 
+  it("cena przed dwiema zmianami: przeszukanie cen całkowitych", () => {
+    for (const q of openOf("potegi-i-pierwiastki", "p3-cena-przed-zmianami")) {
+      const [up, down, end] = q.prompt.match(/o \$(\d+)\\%\$, a .* o \$(\d+)\\%\$\. .* kosztuje \$(\d+)\$/)!.slice(1).map(Number);
+      const found: number[] = [];
+      for (let x = 1; x <= 5000; x++) if (Math.abs(x * (1 + up / 100) * (1 - down / 100) - end) < 1e-9) found.push(x);
+      expect(found, q.id).toHaveLength(1);
+      expect(q.answers, q.id).toEqual([String(found[0])]);
+      expect(q.solution.reduce((s, x) => s + x.points, 0)).toBe(2);
+    }
+  });
+
+  it("najmniejsza wartość x² + a·y² przy x + y = s: przeszukanie co 0,001", () => {
+    for (const q of openOf("optymalizacja", "p3-najmniejsza-suma-kwadratow")) {
+      const s = Number(q.prompt.match(/x \+ y = (\d+)/)![1]);
+      const aMatch = q.prompt.match(/x\^2 \+ (\d*)y\^2/)!;
+      const a = aMatch[1] ? Number(aMatch[1]) : 1;
+      let best = Infinity;
+      for (let x = -s; x <= 2 * s; x += 0.001) best = Math.min(best, x * x + a * (s - x) ** 2);
+      expect(Number(q.answers[0]), q.id).toBeCloseTo(best, 3);
+      expect(q.solution.reduce((sum, x) => sum + x.points, 0)).toBe(4);
+    }
+  });
+
   it("wysokość rombu: h = pole / bok, bok z połówek przekątnych", () => {
     for (const q of openOf("trojkaty-i-czworokaty", "p3-romb-wysokosc")) {
       const [d1, d2] = q.prompt.match(/długości \$(\d+)\$ i \$(\d+)\$/)!.slice(1).map(Number);

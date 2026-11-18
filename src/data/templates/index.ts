@@ -121,7 +121,15 @@ import {
   twoBallsAtOnce,
   twoSameSignRoots,
 } from "@/data/templates/rozszerzenie-poziomy";
-import { graphSignSet, inconsistentSystem, interceptTriangle, largestAngle, rhombusHeight } from "@/data/templates/poziom-3-cd";
+import {
+  graphSignSet,
+  inconsistentSystem,
+  interceptTriangle,
+  largestAngle,
+  priceBeforeChanges,
+  rhombusHeight,
+  sumOfSquaresMinimum,
+} from "@/data/templates/poziom-3-cd";
 import { diceSum, divisibleDraw, divisibleOrOpen, gradesMean, statsTrueFalse, urn } from "@/data/templates/prawdopodobienstwo";
 import { agesProblem, intersectLines, solveSystem, ticketsProblem } from "@/data/templates/uklady-rownan";
 
@@ -142,6 +150,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
       [restorePrice, ABCD],
       [powersOfTwo, ABCD],
     ],
+    open: [[priceBeforeChanges, OPEN]],
   },
   logarytmy: {
     closed: [[logDifference, ABCD]],
@@ -328,6 +337,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
       [fenceOptimization, OPEN],
       [productMaximum, OPEN],
       [rectangleMaxArea, OPEN],
+      [sumOfSquaresMinimum, OPEN],
     ],
   },
   kombinatoryka: {
