@@ -70,6 +70,45 @@ const content: TopicContent = {
         explanation: "W trójkącie równobocznym środki okręgów wpisanego i opisanego pokrywają się – tam pada wysokość ostrosłupa prawidłowego.",
       },
     },
+    {
+      title: "Stożek i kąt – przekrój osiowy",
+      body:
+        "Prawie każde zadanie o stożku z kątem rozwiązujesz w **przekroju osiowym** – trójkącie równoramiennym o podstawie $2r$, wysokości $H$ i ramionach $l$ (tworzących).\n\n" +
+        "• kąt nachylenia tworzącej do podstawy $\\alpha$: $\\cos\\alpha = \\frac{r}{l}$, $\\sin\\alpha = \\frac{H}{l}$,\n\n" +
+        "• kąt rozwarcia stożka to kąt przy wierzchołku przekroju, czyli $180^\\circ - 2\\alpha$.\n\n" +
+        "Rozwinięta powierzchnia boczna to wycinek koła o promieniu $l$ i łuku $2\\pi r$.",
+      example: {
+        prompt: "Tworząca stożka ma długość $10$ i jest nachylona do podstawy pod kątem $60^\\circ$. Oblicz objętość stożka.",
+        solution:
+          "$r = 10\\cos 60^\\circ = 5$, $H = 10\\sin 60^\\circ = 5\\sqrt{3}$.\n" +
+          "$V = \\frac{1}{3}\\pi \\cdot 25 \\cdot 5\\sqrt{3}$\n" +
+          "$= \\frac{125\\sqrt{3}}{3}\\pi$.",
+      },
+      check: {
+        id: "rz-s-t4",
+        prompt: "Tworząca stożka ma długość $10$ i tworzy z płaszczyzną podstawy kąt $60^\\circ$. Wysokość stożka jest równa:",
+        options: { A: "$5\\sqrt{3}$", B: "$5$", C: "$10\\sqrt{3}$", D: "$20$" },
+        correct: "A",
+        explanation: "$H = l \\sin 60^\\circ = 10 \\cdot \\frac{\\sqrt{3}}{2} = 5\\sqrt{3}$.",
+        trap: "$5 = l\\cos 60^\\circ$ to promień podstawy, a nie wysokość.",
+      },
+    },
+    {
+      title: "Kula wpisana i opisana",
+      body:
+        "Kula opisana na bryle przechodzi przez wszystkie jej wierzchołki, kula wpisana dotyka wszystkich ścian. W sześcianie o krawędzi $a$:\n\n" +
+        "• kula wpisana: $r = \\frac{a}{2}$ (połowa krawędzi),\n\n" +
+        "• kula opisana: $R = \\frac{a\\sqrt{3}}{2}$ (połowa przekątnej sześcianu).\n\n" +
+        "W walcu i stożku kulę widać w przekroju osiowym: kula wpisana w stożek to okrąg wpisany w trójkąt przekroju, kula opisana – okrąg na nim opisany.",
+      check: {
+        id: "rz-s-t5",
+        prompt: "Promień kuli opisanej na sześcianie o krawędzi $4$ jest równy:",
+        options: { A: "$2\\sqrt{3}$", B: "$2$", C: "$4\\sqrt{3}$", D: "$2\\sqrt{2}$" },
+        correct: "A",
+        explanation: "Średnica kuli to przekątna sześcianu $4\\sqrt{3}$, więc $R = 2\\sqrt{3}$.",
+        trap: "$2\\sqrt{2}$ to połowa przekątnej ŚCIANY – kula opisana przechodzi przez wierzchołki przestrzennie przeciwległe.",
+      },
+    },
   ],
   formulas: [
     { label: "Objętość ostrosłupa", tex: "V = \\frac{1}{3}P_p H" },

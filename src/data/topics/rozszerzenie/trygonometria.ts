@@ -1,3 +1,4 @@
+import { sample } from "@/lib/plot";
 import type { TopicContent } from "@/types/topic";
 
 // Rozszerzenie – trygonometria: radiany, wzory na funkcje sumy i podwojonego kąta, równania (dział VII, wymagania R).
@@ -63,6 +64,55 @@ const content: TopicContent = {
         options: { A: "$2$", B: "$1$", C: "$3$", D: "$4$" },
         correct: "A",
         explanation: "$x = \\frac{\\pi}{2}$ i $x = \\frac{3\\pi}{2}$.",
+      },
+    },
+    {
+      title: "Wykresy sinusa i cosinusa",
+      body:
+        "Wykres $y = \\sin x$ to fala: powtarza się co $2\\pi$ (okres), a wartości mieszczą się w $\\langle -1, 1\\rangle$. Cosinus to ta sama fala przesunięta o $\\frac{\\pi}{2}$ w lewo.\n\n" +
+        "Przekształcenia działają jak przy każdej funkcji:\n\n" +
+        "• $y = 2\\sin x + 1$ – fala dwa razy wyższa i podniesiona o $1$: wartości $\\langle -1, 3\\rangle$,\n\n" +
+        "• $y = \\sin 2x$ – fala dwa razy „gęstsza”: okres $\\pi$.\n\n" +
+        "Na rysunku: $y = \\sin x$ (ciągła) i $y = \\cos x$ (przerywana) na $\\langle 0, 2\\pi\\rangle$.",
+      plot: {
+        x: [-0.5, 6.8],
+        y: [-1.6, 1.6],
+        lines: [sample((x) => Math.sin(x), 0, 2 * Math.PI, 120)],
+        guides: [sample((x) => Math.cos(x), 0, 2 * Math.PI, 120)],
+        dots: [{ at: [Math.PI / 2, 1] }, { at: [Math.PI, 0] }, { at: [(3 * Math.PI) / 2, -1] }],
+      },
+      check: {
+        id: "rz-t-t4",
+        prompt: "Zbiorem wartości funkcji $f(x) = 2\\sin x + 1$ jest:",
+        options: { A: "$\\langle -1, 3\\rangle$", B: "$\\langle -2, 2\\rangle$", C: "$\\langle 0, 2\\rangle$", D: "$\\langle -1, 1\\rangle$" },
+        correct: "A",
+        explanation: "$\\sin x \\in \\langle -1, 1\\rangle$, więc $2\\sin x \\in \\langle -2, 2\\rangle$, a po dodaniu $1$: $\\langle -1, 3\\rangle$.",
+        trap: "$\\langle -2, 2\\rangle$ – zapomniane przesunięcie o $1$ w górę.",
+      },
+    },
+    {
+      title: "Nierówności trygonometryczne – z wykresu",
+      body:
+        "Nierówność typu $\\sin x > \\frac{1}{2}$ rozwiązujesz tak:\n\n" +
+        "1. Rozwiąż równanie $\\sin x = \\frac{1}{2}$ w jednym okresie: $x = \\frac{\\pi}{6}$ i $x = \\frac{5\\pi}{6}$.\n\n" +
+        "2. Spójrz na wykres: gdzie fala jest **nad** prostą $y = \\frac{1}{2}$? Między tymi punktami.\n\n" +
+        "3. Zapisz przedział i – jeśli zadanie nie ogranicza $x$ – dopisz okresowość: $x \\in \\left(\\frac{\\pi}{6} + 2k\\pi, \\frac{5\\pi}{6} + 2k\\pi\\right)$.",
+      example: {
+        prompt: "Rozwiąż nierówność $\\sin x > \\frac{1}{2}$ w przedziale $\\langle 0, 2\\pi\\rangle$.",
+        solution: "$\\sin x = \\frac{1}{2}$ dla $x = \\frac{\\pi}{6}$ i $x = \\frac{5\\pi}{6}$.\nNad prostą $y = \\frac{1}{2}$ wykres jest między nimi.\n$x \\in \\left(\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right)$.",
+      },
+      check: {
+        id: "rz-t-t5",
+        prompt: "Zbiorem rozwiązań nierówności $\\cos x \\ge 0$ w przedziale $\\langle 0, 2\\pi\\rangle$ jest:",
+        options: {
+          A: "$\\left\\langle 0, \\frac{\\pi}{2}\\right\\rangle \\cup \\left\\langle \\frac{3\\pi}{2}, 2\\pi\\right\\rangle$",
+          B: "$\\left\\langle \\frac{\\pi}{2}, \\frac{3\\pi}{2}\\right\\rangle$",
+          C: "$\\langle 0, \\pi\\rangle$",
+          D: "$\\left\\langle 0, \\frac{\\pi}{2}\\right\\rangle$",
+        },
+        correct: "A",
+        explanation: "Cosinus jest nieujemny w I i IV ćwiartce: od $0$ do $\\frac{\\pi}{2}$ oraz od $\\frac{3\\pi}{2}$ do $2\\pi$.",
+        trap: "$\\langle 0, \\pi\\rangle$ to przedział, w którym nieujemny jest SINUS.",
       },
     },
   ],

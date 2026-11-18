@@ -40,5 +40,5 @@ test("podstawa + rozszerzenie: dwa cele, przełącznik i plan pod rozszerzenie",
 test("lekcja działu rozszerzenia: teoria z pytaniem po kroku", async ({ page }) => {
   await page.goto("/dzial/rz-pochodna/");
   await expect(page.getByRole("heading", { name: "Pochodna – wzory, które trzeba mieć w palcach" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Sprawdź ten krok" })).toHaveCount(3);
+  await expect(page.getByRole("region", { name: "Sprawdź ten krok" })).toHaveCount(5);
 });

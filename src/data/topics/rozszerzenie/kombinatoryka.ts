@@ -58,6 +58,48 @@ const content: TopicContent = {
         explanation: "$\\binom{5}{2}x^3 \\cdot 1^2$, czyli $10$.",
       },
     },
+    {
+      title: "Warunki w liczbach – zacznij od miejsc z ograniczeniem",
+      body:
+        "Gdy liczba ma mieć różne cyfry i dodatkowy warunek (parzysta, podzielna przez $5$), dwa ograniczenia mogą się „pogryźć”: zero nie może stać na początku, a może być cyfrą jedności.\n\n" +
+        "Rozwiązanie: **podziel na przypadki** według cyfry, która sprawia kłopot (najczęściej: czy cyfrą jedności jest zero), policz każdy osobno regułą mnożenia i dodaj.\n\n" +
+        "W każdym przypadku wypełniaj najpierw miejsca z ograniczeniami (jedności, pierwsza cyfra), potem resztę.",
+      example: {
+        prompt: "Ile jest liczb czterocyfrowych o różnych cyfrach, które są parzyste?",
+        solution:
+          "Jedności $= 0$: $9 \\cdot 8 \\cdot 7 = 504$.\n" +
+          "Jedności $\\in \\{2, 4, 6, 8\\}$: $4$ wybory; pierwsza cyfra: $8$ (bez $0$ i bez cyfry jedności).\n" +
+          "Pozostałe dwie: $8 \\cdot 7$. Razem $4 \\cdot 8 \\cdot 8 \\cdot 7 = 1792$.\n" +
+          "Suma: $504 + 1792 = 2296$.",
+      },
+      check: {
+        id: "rz-k-t4",
+        prompt: "Ile jest liczb trzycyfrowych o różnych cyfrach, podzielnych przez $5$?",
+        options: { A: "$136$", B: "$144$", C: "$72$", D: "$128$" },
+        correct: "A",
+        explanation: "Jedności $0$: $9 \\cdot 8 = 72$. Jedności $5$: setki $8$ możliwości (bez $0$ i $5$), dziesiątki $8$: $64$. Razem $136$.",
+        trap: "$144 = 2 \\cdot 72$ – w przypadku z piątką na końcu zero nie może stać na początku, więc jest mniej możliwości.",
+      },
+    },
+    {
+      title: "Podzbiory – każdy element: bierzemy albo nie",
+      body:
+        "Ile podzbiorów ma zbiór $n$-elementowy? Dla każdego elementu decydujesz: należy albo nie należy – dwie możliwości, niezależnie od innych. Stąd:\n\n" +
+        "$$\\text{liczba podzbiorów} = 2^n$$\n\n" +
+        "(wliczając zbiór pusty i cały zbiór). Podzbiorów $k$-elementowych jest $\\binom{n}{k}$, a suma wszystkich takich liczb to właśnie $2^n$.",
+      example: {
+        prompt: "Na pizzę można wybrać dowolne dodatki spośród $5$ (także żadnego). Ile jest różnych pizz?",
+        solution: "Każdy dodatek: jest albo go nie ma.\n$2^5 = 32$ różne pizze.",
+      },
+      check: {
+        id: "rz-k-t5",
+        prompt: "Ile podzbiorów (łącznie ze zbiorem pustym) ma zbiór $\\{1, 2, 3, 4, 5, 6\\}$?",
+        options: { A: "$64$", B: "$36$", C: "$720$", D: "$12$" },
+        correct: "A",
+        explanation: "$2^6 = 64$.",
+        trap: "$720 = 6!$ to liczba USTAWIEŃ elementów, a nie podzbiorów.",
+      },
+    },
   ],
   formulas: [
     { label: "Symbol Newtona", tex: "\\binom{n}{k} = \\frac{n!}{k!(n - k)!}" },

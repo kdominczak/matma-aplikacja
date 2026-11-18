@@ -64,6 +64,49 @@ const content: TopicContent = {
         trap: "„Połowa rzutów to orły” nie znaczy $\\frac{1}{2}$ – trzeba policzyć ustawienia.",
       },
     },
+    {
+      title: "Zdarzenia niezależne",
+      body:
+        "Zdarzenia $A$ i $B$ są niezależne, gdy zajście jednego nie zmienia szansy drugiego – np. wynik rzutu monetą i rzutu kostką. Wtedy:\n\n" +
+        "$$P(A \\cap B) = P(A) \\cdot P(B)$$\n\n" +
+        "Ten wzór to też **test** niezależności: policz osobno $P(A \\cap B)$ i $P(A) \\cdot P(B)$ – jeśli są równe, zdarzenia są niezależne.\n\n" +
+        "Nie myl niezależnych z rozłącznymi: rozłączne (nie mogą zajść razem) mają $P(A \\cap B) = 0$.",
+      example: {
+        prompt: "Rzucamy kostką. $A$ – wypadła liczba parzysta, $B$ – wypadła liczba większa od $4$. Czy $A$ i $B$ są niezależne?",
+        solution:
+          "$P(A) = \\frac{1}{2}$, $P(B) = \\frac{2}{6} = \\frac{1}{3}$.\n" +
+          "$A \\cap B = \\{6\\}$, $P(A \\cap B) = \\frac{1}{6}$.\n" +
+          "$\\frac{1}{2} \\cdot \\frac{1}{3} = \\frac{1}{6}$ – zdarzenia są niezależne.",
+      },
+      check: {
+        id: "rz-pr-t4",
+        prompt: "Rzucamy raz kostką i raz monetą. Prawdopodobieństwo, że wypadnie szóstka i orzeł, jest równe:",
+        options: { A: "$\\frac{1}{12}$", B: "$\\frac{2}{3}$", C: "$\\frac{1}{8}$", D: "$\\frac{1}{6}$" },
+        correct: "A",
+        explanation: "Rzuty są niezależne: $\\frac{1}{6} \\cdot \\frac{1}{2} = \\frac{1}{12}$.",
+        trap: "$\\frac{2}{3} = \\frac{1}{6} + \\frac{1}{2}$ – przy „i” dla zdarzeń niezależnych mnożysz.",
+      },
+    },
+    {
+      title: "Losowanie kilku naraz – symbol Newtona",
+      body:
+        "Gdy losujesz kilka elementów **jednocześnie**, kolejność się nie liczy – wyniki to podzbiory. Wtedy:\n\n" +
+        "• $|\\Omega| = \\binom{n}{k}$ – liczba wszystkich $k$-elementowych podzbiorów,\n\n" +
+        "• $|A|$ – też liczone bez kolejności, np. „$2$ białe z $4$ i $1$ czarna z $6$” to $\\binom{4}{2} \\cdot \\binom{6}{1}$.\n\n" +
+        "Można liczyć też z kolejnością (jak losowanie po kolei bez zwracania) – wynik wyjdzie ten sam, byle **oba** liczyć jednakowo.",
+      example: {
+        prompt: "Z talii $10$ kart ($3$ asy) losujemy jednocześnie $2$ karty. Oblicz prawdopodobieństwo wylosowania dwóch asów.",
+        solution: "$|\\Omega| = \\binom{10}{2} = 45$.\n$|A| = \\binom{3}{2} = 3$.\n$P(A) = \\frac{3}{45} = \\frac{1}{15}$.",
+      },
+      check: {
+        id: "rz-pr-t5",
+        prompt: "W urnie są $4$ kule białe i $6$ czarnych. Losujemy jednocześnie $2$ kule. Prawdopodobieństwo, że obie są białe, jest równe:",
+        options: { A: "$\\frac{2}{15}$", B: "$\\frac{4}{25}$", C: "$\\frac{2}{5}$", D: "$\\frac{1}{5}$" },
+        correct: "A",
+        explanation: "$\\frac{\\binom{4}{2}}{\\binom{10}{2}} = \\frac{6}{45} = \\frac{2}{15}$.",
+        trap: "$\\frac{4}{25} = \\left(\\frac{2}{5}\\right)^2$ – tak byłoby przy losowaniu ze zwracaniem.",
+      },
+    },
   ],
   formulas: [
     { label: "Prawdopodobieństwo warunkowe", tex: "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}" },

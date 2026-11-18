@@ -71,6 +71,49 @@ const content: TopicContent = {
         explanation: "$|O_1O_2| = 5 = 2 + 3$ – suma promieni.",
       },
     },
+    {
+      title: "Symetria punktu",
+      body:
+        "• Względem punktu $S$: $S$ jest środkiem odcinka $PP'$, więc $P' = (2x_S - x_P, 2y_S - y_P)$. Względem początku układu: $(x, y) \\to (-x, -y)$.\n\n" +
+        "• Względem osi: $Ox$ – $(x, y) \\to (x, -y)$; $Oy$ – $(x, y) \\to (-x, y)$.\n\n" +
+        "• Względem prostej $y = x$: współrzędne zamieniają się miejscami, $(x, y) \\to (y, x)$.\n\n" +
+        "• Względem dowolnej prostej $l$: poprowadź przez $P$ prostą prostopadłą do $l$, znajdź punkt przecięcia $S$ i użyj symetrii względem punktu $S$.",
+      example: {
+        prompt: "Wyznacz punkt symetryczny do $P = (4, 1)$ względem prostej $y = 2x - 2$.",
+        solution:
+          "Prostopadła przez $P$: $y = -\\frac{1}{2}x + 3$.\n" +
+          "Przecięcie: $2x - 2 = -\\frac{1}{2}x + 3$, więc $x = 2$, $S = (2, 2)$.\n" +
+          "$P' = (2 \\cdot 2 - 4, 2 \\cdot 2 - 1) = (0, 3)$.",
+      },
+      check: {
+        id: "rz-ga-t4",
+        prompt: "Punkt symetryczny do punktu $(3, -1)$ względem prostej $y = x$ to:",
+        options: { A: "$(-1, 3)$", B: "$(-3, 1)$", C: "$(3, 1)$", D: "$(1, -3)$" },
+        correct: "A",
+        explanation: "Symetria względem $y = x$ zamienia współrzędne miejscami: $(-1, 3)$.",
+        trap: "$(-3, 1)$ to symetria względem początku układu.",
+      },
+    },
+    {
+      title: "Wektory i równoległobok",
+      body:
+        "Wektor $\\overrightarrow{AB} = [x_B - x_A, y_B - y_A]$ mówi, jak przejść z $A$ do $B$: o ile w prawo i o ile w górę.\n\n" +
+        "Równe wektory to „ten sam ruch” – dlatego w równoległoboku $ABCD$: $\\overrightarrow{AB} = \\overrightarrow{DC}$. Stąd szybki wzór na brakujący wierzchołek:\n\n" +
+        "$$D = A + C - B$$\n\n" +
+        "(dodajesz i odejmujesz współrzędne). Wynika to też z tego, że przekątne równoległoboku dzielą się na połowy.",
+      example: {
+        prompt: "Dane są wierzchołki równoległoboku $A = (0, 0)$, $B = (4, 1)$, $C = (5, 4)$. Wyznacz $D$.",
+        solution: "$D = A + C - B$\n$= (0 + 5 - 4, 0 + 4 - 1) = (1, 3)$.\nSprawdzenie: $\\overrightarrow{AB} = [4, 1] = \\overrightarrow{DC}$.",
+      },
+      check: {
+        id: "rz-ga-t5",
+        prompt: "Czworokąt $ABCD$ jest równoległobokiem, $A = (1, 1)$, $B = (5, 2)$, $C = (6, 5)$. Wierzchołek $D$ ma współrzędne:",
+        options: { A: "$(2, 4)$", B: "$(10, 6)$", C: "$(0, -2)$", D: "$(4, 1)$" },
+        correct: "A",
+        explanation: "$D = A + C - B = (1 + 6 - 5, 1 + 5 - 2) = (2, 4)$.",
+        trap: "$(10, 6) = B + C - A$ – to czwarty wierzchołek równoległoboku $ABDC$, a nie $ABCD$.",
+      },
+    },
   ],
   formulas: [
     { label: "Odległość punktu od prostej", tex: "d = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}" },

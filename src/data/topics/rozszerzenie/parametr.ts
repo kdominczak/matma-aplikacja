@@ -1,3 +1,4 @@
+import { sample } from "@/lib/plot";
 import type { TopicContent } from "@/types/topic";
 
 // Rozszerzenie – równania i nierówności z wartością bezwzględną i z parametrem (dział III, wymagania R).
@@ -71,6 +72,53 @@ const content: TopicContent = {
         correct: "A",
         explanation: "$\\frac{x_1 + x_2}{x_1 x_2} = \\frac{5}{3}$ (a $\\Delta = 25 - 12 > 0$, więc rozwiązania istnieją).",
         trap: "Suma rozwiązań to $\\frac{-b}{a} = 5$, a nie $-5$ – minus przy $b$ się znosi.",
+      },
+    },
+    {
+      title: "Nierówność prawdziwa dla każdego $x$",
+      body:
+        "„Nierówność $ax^2 + bx + c > 0$ jest spełniona dla każdej liczby rzeczywistej” znaczy: cała parabola leży nad osią $OX$. Warunki:\n\n" +
+        "• $a > 0$ (ramiona w górę),\n\n" +
+        "• $\\Delta < 0$ (brak punktów wspólnych z osią).\n\n" +
+        "Gdy współczynnik $a$ zależy od parametru, sprawdź osobno przypadek $a = 0$ – wtedy to nie jest funkcja kwadratowa, tylko liniowa.",
+      example: {
+        prompt: "Dla jakich $m$ nierówność $x^2 - 2mx + 9 > 0$ jest prawdziwa dla każdego $x$?",
+        solution: "$a = 1 > 0$ – spełnione.\n$\\Delta = 4m^2 - 36 < 0$\n$m^2 < 9$, czyli $m \\in (-3, 3)$.",
+      },
+      check: {
+        id: "rz-m-t4",
+        prompt: "Nierówność $x^2 + mx + 4 > 0$ jest prawdziwa dla każdej liczby rzeczywistej $x$ wtedy i tylko wtedy, gdy:",
+        options: { A: "$m \\in (-4, 4)$", B: "$m \\in (-2, 2)$", C: "$m \\in (-\\infty, -4) \\cup (4, +\\infty)$", D: "$m > 0$" },
+        correct: "A",
+        explanation: "$\\Delta = m^2 - 16 < 0$, czyli $-4 < m < 4$.",
+        trap: "Warunek $\\Delta > 0$ daje dwa miejsca zerowe – a tu parabola nie może dotykać osi.",
+      },
+    },
+    {
+      title: "Metoda wykresu – ile rozwiązań ma $f(x) = m$",
+      body:
+        "Gdy pytają o liczbę rozwiązań równania w zależności od $m$, często najszybciej jest narysować wykres lewej strony i przesuwać poziomą prostą $y = m$:\n\n" +
+        "liczba punktów wspólnych = liczba rozwiązań.\n\n" +
+        "Na rysunku $y = |x^2 - 4|$: część paraboli pod osią odbita do góry. Prosta $y = m$ ma z nim: $0$ punktów dla $m < 0$, $2$ dla $m = 0$, $4$ dla $0 < m < 4$, $3$ dla $m = 4$ i $2$ dla $m > 4$.",
+      plot: {
+        x: [-3.5, 3.5],
+        y: [-1, 6],
+        lines: [sample((x) => Math.abs(x * x - 4), -3.1, 3.1, 120)],
+        guides: [
+          [
+            [-3.5, 4],
+            [3.5, 4],
+          ],
+        ],
+        dots: [{ at: [0, 4] }, { at: [-2, 0] }, { at: [2, 0] }],
+      },
+      check: {
+        id: "rz-m-t5",
+        prompt: "Równanie $|x^2 - 4| = m$ ma dokładnie trzy rozwiązania dla:",
+        options: { A: "$m = 4$", B: "$m = 0$", C: "$m = 2$", D: "$m = -4$" },
+        correct: "A",
+        explanation: "Prosta $y = 4$ przechodzi przez „szczyt” odbitego łuku $(0, 4)$ i przecina dwa zewnętrzne ramiona – razem trzy punkty.",
+        trap: "Dla $m = 2$ prosta przecina wykres w czterech punktach.",
       },
     },
   ],

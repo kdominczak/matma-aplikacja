@@ -80,6 +80,53 @@ const content: TopicContent = {
         trap: "Przy podwójnym pierwiastku $2$ znak się nie zmienia – wykres tylko dotyka osi.",
       },
     },
+    {
+      title: "Suma i różnica sześcianów",
+      body:
+        "Na rozszerzeniu dochodzą dwa wzory skróconego mnożenia trzeciego stopnia:\n\n" +
+        "• $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$,\n\n" +
+        "• $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$.\n\n" +
+        "Znaki łatwo zapamiętać: w pierwszym nawiasie ten sam znak co w wyrażeniu, w drugim – przeciwny przy $ab$, a na końcu zawsze plus. " +
+        "Trójmian w drugim nawiasie nie ma pierwiastków ($\\Delta < 0$), więc w równaniu daje tylko jeden pierwiastek – z pierwszego nawiasu.",
+      example: {
+        prompt: "Rozwiąż równanie $x^3 - 8 = 0$, korzystając z rozkładu.",
+        solution:
+          "$x^3 - 2^3 = (x - 2)(x^2 + 2x + 4) = 0$.\n" +
+          "$x^2 + 2x + 4$: $\\Delta = 4 - 16 < 0$ – brak pierwiastków.\n" +
+          "Jedyne rozwiązanie: $x = 2$.",
+      },
+      check: {
+        id: "rz-w-t4",
+        prompt: "Wyrażenie $x^3 + 27$ jest równe:",
+        options: { A: "$(x + 3)(x^2 - 3x + 9)$", B: "$(x + 3)(x^2 + 3x + 9)$", C: "$(x + 3)^3$", D: "$(x - 3)(x^2 + 3x + 9)$" },
+        correct: "A",
+        explanation: "$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ dla $a = x$, $b = 3$.",
+        trap: "W drugim nawiasie przy $ab$ jest znak PRZECIWNY niż w wyrażeniu.",
+      },
+    },
+    {
+      title: "Parametry z podzielności",
+      body:
+        "„Wielomian jest podzielny przez $(x - a)$” znaczy z twierdzenia Bézouta: $W(a) = 0$. Każda taka informacja daje jedno równanie, więc dwa warunki dają układ równań na dwa parametry.\n\n" +
+        "Podzielność przez trójmian $(x - a)(x - b)$ to dwa warunki naraz: $W(a) = 0$ i $W(b) = 0$. " +
+        "Gdy podana jest reszta („reszta z dzielenia przez $(x - 2)$ jest równa $5$”), warunek to $W(2) = 5$.",
+      example: {
+        prompt: "Wielomian $W(x) = x^3 + ax + b$ jest podzielny przez $(x - 1)$, a reszta z dzielenia przez $(x + 1)$ jest równa $4$. Wyznacz $a$ i $b$.",
+        solution:
+          "$W(1) = 1 + a + b = 0$.\n" +
+          "$W(-1) = -1 - a + b = 4$.\n" +
+          "Dodajemy równania: $2b = 4$, więc $b = 2$.\n" +
+          "$a = -1 - b = -3$.",
+      },
+      check: {
+        id: "rz-w-t5",
+        prompt: "Wielomian $W(x) = x^3 + mx + n$ jest podzielny przez $(x - 1)$ i przez $(x + 2)$. Wtedy $m$ jest równe:",
+        options: { A: "$-3$", B: "$3$", C: "$2$", D: "$-2$" },
+        correct: "A",
+        explanation: "$W(1) = 1 + m + n = 0$ i $W(-2) = -8 - 2m + n = 0$. Odejmując: $9 + 3m = 0$, więc $m = -3$ (a $n = 2$).",
+        trap: "$2$ to wartość $n$, a pytanie dotyczy $m$.",
+      },
+    },
   ],
   formulas: [
     { label: "Twierdzenie Bézouta", tex: "W(a) = 0 \\iff (x - a) \\mid W(x)" },

@@ -73,6 +73,52 @@ const content: TopicContent = {
         trap: "W $x = -2$ pochodna też jest zerem, ale zmienia znak z $+$ na $-$ – tam jest maksimum.",
       },
     },
+    {
+      title: "Pochodna iloczynu i ilorazu",
+      body:
+        "Pochodna iloczynu to **nie** iloczyn pochodnych. Wzory:\n\n" +
+        "• $(f \\cdot g)' = f' \\cdot g + f \\cdot g'$,\n\n" +
+        "• $\\left(\\frac{f}{g}\\right)' = \\frac{f' \\cdot g - f \\cdot g'}{g^2}$.\n\n" +
+        "W ilorazie kolejność w liczniku ma znaczenie (najpierw pochodna licznika), a mianownik podnosisz do kwadratu i zwykle zostawiasz w tej postaci – jest nieujemny, więc znak pochodnej zależy tylko od licznika.",
+      example: {
+        prompt: "Oblicz pochodną funkcji $f(x) = \\frac{x^2}{x - 1}$.",
+        solution:
+          "$f'(x) = \\frac{2x(x - 1) - x^2 \\cdot 1}{(x - 1)^2}$\n" +
+          "$= \\frac{x^2 - 2x}{(x - 1)^2}$.",
+      },
+      check: {
+        id: "rz-p-t4",
+        prompt: "Pochodna funkcji $f(x) = \\frac{x}{x + 1}$ jest równa:",
+        options: { A: "$\\frac{1}{(x + 1)^2}$", B: "$1$", C: "$\\frac{2x + 1}{(x + 1)^2}$", D: "$-\\frac{1}{(x + 1)^2}$" },
+        correct: "A",
+        explanation: "$\\frac{1 \\cdot (x + 1) - x \\cdot 1}{(x + 1)^2} = \\frac{1}{(x + 1)^2}$.",
+        trap: "$1$ to iloraz pochodnych ($\\frac{1}{1}$) – tak pochodnej ilorazu się nie liczy.",
+      },
+    },
+    {
+      title: "Największa i najmniejsza wartość na przedziale",
+      body:
+        "Na przedziale domkniętym $\\langle a, b\\rangle$ funkcja przyjmuje wartość największą i najmniejszą – w punkcie, gdzie $f'(x) = 0$, albo na końcu przedziału. Plan:\n\n" +
+        "1. Policz $f'(x)$ i rozwiąż $f'(x) = 0$.\n\n" +
+        "2. Zostaw tylko rozwiązania leżące w $\\langle a, b\\rangle$.\n\n" +
+        "3. Policz $f$ w tych punktach oraz w $a$ i $b$.\n\n" +
+        "4. Największa z tych liczb to maksimum, najmniejsza – minimum.",
+      example: {
+        prompt: "Wyznacz największą i najmniejszą wartość $f(x) = x^3 - 3x$ na $\\langle 0, 2\\rangle$.",
+        solution:
+          "$f'(x) = 3x^2 - 3 = 0$ dla $x = \\pm 1$; w przedziale tylko $x = 1$.\n" +
+          "$f(0) = 0$, $f(1) = -2$, $f(2) = 8 - 6 = 2$.\n" +
+          "Największa: $2$, najmniejsza: $-2$.",
+      },
+      check: {
+        id: "rz-p-t5",
+        prompt: "Najmniejsza wartość funkcji $f(x) = x^2 - 4x$ na przedziale $\\langle 3, 6\\rangle$ jest równa:",
+        options: { A: "$-3$", B: "$-4$", C: "$12$", D: "$0$" },
+        correct: "A",
+        explanation: "$f'(x) = 2x - 4 = 0$ dla $x = 2$ – poza przedziałem. $f(3) = -3$, $f(6) = 12$, więc minimum to $-3$.",
+        trap: "$-4 = f(2)$, ale $2$ nie należy do przedziału.",
+      },
+    },
   ],
   formulas: [
     { label: "Pochodna potęgi", tex: "(x^n)' = nx^{n - 1}" },

@@ -67,6 +67,46 @@ const content: TopicContent = {
         explanation: "Kąt wpisany jest połową kąta środkowego opartego na tym samym łuku.",
       },
     },
+    {
+      title: "Twierdzenie o dwusiecznej",
+      body:
+        "Dwusieczna kąta trójkąta dzieli przeciwległy bok w stosunku dwóch pozostałych boków. Jeśli $CD$ jest dwusieczną kąta $C$ w trójkącie $ABC$:\n\n" +
+        "$$\\frac{|AD|}{|DB|} = \\frac{|AC|}{|BC|}$$\n\n" +
+        "Intuicja: dłuższy bok „przyciąga” do siebie większą część podstawy. W zadaniach zwykle znasz trzy boki i liczysz, gdzie dwusieczna przetnie bok.",
+      example: {
+        prompt: "W trójkącie $|AC| = 4$, $|BC| = 6$, $|AB| = 5$. Dwusieczna kąta $C$ przecina $AB$ w punkcie $D$. Oblicz $|AD|$.",
+        solution: "$\\frac{|AD|}{|DB|} = \\frac{4}{6} = \\frac{2}{3}$.\n$|AD| = \\frac{2}{5} \\cdot 5 = 2$, $|DB| = 3$.",
+      },
+      check: {
+        id: "rz-pl-t4",
+        prompt: "W trójkącie $ABC$: $|AC| = 6$, $|BC| = 9$, $|AB| = 10$. Dwusieczna kąta $C$ przecina bok $AB$ w punkcie $D$. Wtedy $|AD|$ jest równe:",
+        options: { A: "$4$", B: "$6$", C: "$5$", D: "$\\frac{20}{3}$" },
+        correct: "A",
+        explanation: "$|AD| : |DB| = 6 : 9 = 2 : 3$, więc $|AD| = \\frac{2}{5} \\cdot 10 = 4$.",
+        trap: "$6$ to $|DB|$ – bliżej punktu $A$ jest krótszy kawałek, bo $|AC| < |BC|$.",
+      },
+    },
+    {
+      title: "Pole trójkąta – który wzór wybrać",
+      body:
+        "Oprócz $\\frac{1}{2}ah$ i $\\frac{1}{2}ab\\sin\\gamma$ na rozszerzeniu przydają się:\n\n" +
+        "• **wzór Herona** (znasz trzy boki): $P = \\sqrt{p(p - a)(p - b)(p - c)}$, gdzie $p$ to połowa obwodu,\n\n" +
+        "• z okręgiem wpisanym: $P = r \\cdot p$ – stąd $r = \\frac{P}{p}$,\n\n" +
+        "• z okręgiem opisanym: $P = \\frac{abc}{4R}$ – stąd $R = \\frac{abc}{4P}$.\n\n" +
+        "Typowe zadanie: trzy boki → pole z Herona → promienie okręgów.",
+      example: {
+        prompt: "Oblicz pole trójkąta o bokach $13$, $14$, $15$.",
+        solution: "$p = 21$.\n$P = \\sqrt{21 \\cdot 8 \\cdot 7 \\cdot 6} = \\sqrt{7056} = 84$.",
+      },
+      check: {
+        id: "rz-pl-t5",
+        prompt: "Trójkąt o bokach $13$, $14$, $15$ ma pole $84$. Promień okręgu wpisanego w ten trójkąt jest równy:",
+        options: { A: "$4$", B: "$2$", C: "$8$", D: "$\\frac{65}{8}$" },
+        correct: "A",
+        explanation: "$p = 21$, więc $r = \\frac{P}{p} = \\frac{84}{21} = 4$.",
+        trap: "$2$ – podzielone przez cały obwód ($42$) zamiast przez połowę. $\\frac{65}{8}$ to promień okręgu OPISANEGO.",
+      },
+    },
   ],
   formulas: [
     { label: "Twierdzenie sinusów", tex: "\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta} = \\frac{c}{\\sin\\gamma} = 2R" },

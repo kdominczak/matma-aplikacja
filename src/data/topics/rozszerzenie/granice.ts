@@ -65,6 +65,46 @@ const content: TopicContent = {
         trap: "$\\frac{27}{2}$ wychodzi z $q = \\frac{1}{3}$ – iloraz jest ujemny, bo znaki się przeplatają.",
       },
     },
+    {
+      title: "Różne stopnie licznika i mianownika",
+      body:
+        "Gdy w ułamku licznik i mianownik są wielomianami zmiennej $n$, o granicy decydują najwyższe potęgi:\n\n" +
+        "• licznik niższego stopnia niż mianownik – granica $0$ (mianownik „ucieka” szybciej),\n\n" +
+        "• te same stopnie – iloraz współczynników przy najwyższych potęgach,\n\n" +
+        "• licznik wyższego stopnia – granica nieskończona ($+\\infty$ albo $-\\infty$, zależnie od znaków współczynników).\n\n" +
+        "Technika jest zawsze ta sama: podziel licznik i mianownik przez najwyższą potęgę $n$ z mianownika.",
+      example: {
+        prompt: "Oblicz $\\lim\\limits_{n \\to \\infty} \\frac{2n^2 + 1}{5n - 3}$.",
+        solution: "Licznik ma stopień $2$, mianownik $1$.\nDzielimy przez $n$: $\\frac{2n + \\frac{1}{n}}{5 - \\frac{3}{n}}$.\nLicznik rośnie bez ograniczeń: granica $+\\infty$.",
+      },
+      check: {
+        id: "rz-g-t4",
+        prompt: "Granica $\\lim\\limits_{n \\to \\infty} \\frac{3n^2 - 1}{n^3 + 2}$ jest równa:",
+        options: { A: "$0$", B: "$3$", C: "$+\\infty$", D: "$-\\frac{1}{2}$" },
+        correct: "A",
+        explanation: "Mianownik ma wyższy stopień ($3 > 2$) – po podzieleniu przez $n^3$ licznik dąży do $0$, a mianownik do $1$.",
+        trap: "$3$ to iloraz współczynników – działa tylko przy RÓWNYCH stopniach.",
+      },
+    },
+    {
+      title: "Granice z potęgami: podziel przez największą",
+      body:
+        "W wyrażeniach typu $\\frac{2^n + 3^n}{3^n}$ dziel licznik i mianownik przez **największą** potęgę. Wtedy przydaje się fakt:\n\n" +
+        "$$q^n \\to 0 \\quad \\text{dla} \\quad |q| < 1$$\n\n" +
+        "np. $\\left(\\frac{2}{3}\\right)^n \\to 0$. Zapisz też $4^{n + 1}$ jako $4 \\cdot 4^n$ – wtedy widać, przez co dzielić.",
+      example: {
+        prompt: "Oblicz $\\lim\\limits_{n \\to \\infty} \\frac{2^n + 3^n}{3^n + 1}$.",
+        solution: "Dzielimy przez $3^n$: $\\frac{\\left(\\frac{2}{3}\\right)^n + 1}{1 + \\left(\\frac{1}{3}\\right)^n}$.\nOba ułamki do potęgi dążą do $0$.\nGranica: $\\frac{0 + 1}{1 + 0} = 1$.",
+      },
+      check: {
+        id: "rz-g-t5",
+        prompt: "Granica $\\lim\\limits_{n \\to \\infty} \\frac{5 \\cdot 4^n - 1}{4^{n + 1}}$ jest równa:",
+        options: { A: "$\\frac{5}{4}$", B: "$5$", C: "$0$", D: "$+\\infty$" },
+        correct: "A",
+        explanation: "$4^{n + 1} = 4 \\cdot 4^n$; po podzieleniu przez $4^n$: $\\frac{5 - \\frac{1}{4^n}}{4} \\to \\frac{5}{4}$.",
+        trap: "$5$ – zapomniane, że $4^{n + 1}$ to cztery razy więcej niż $4^n$.",
+      },
+    },
   ],
   formulas: [
     { label: "Granica ilorazu wielomianów (równe stopnie)", tex: "\\lim_{n \\to \\infty} \\frac{a_k n^k + \\ldots}{b_k n^k + \\ldots} = \\frac{a_k}{b_k}" },
