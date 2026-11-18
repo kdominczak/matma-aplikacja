@@ -100,6 +100,7 @@ import {
   simpleRationalEquation,
   vertexCoordinates,
 } from "@/data/templates/poziom-1-2";
+import { graphSignSet, inconsistentSystem, interceptTriangle, largestAngle, rhombusHeight } from "@/data/templates/poziom-3-cd";
 import { diceSum, divisibleDraw, divisibleOrOpen, gradesMean, statsTrueFalse, urn } from "@/data/templates/prawdopodobienstwo";
 import { agesProblem, intersectLines, solveSystem, ticketsProblem } from "@/data/templates/uklady-rownan";
 
@@ -175,6 +176,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [graphValue, OPEN],
       [graphLevelCount, OPEN],
+      [graphSignSet, OPEN],
     ],
   },
   "przeksztalcenia-wykresow": {
@@ -203,6 +205,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [triangleAreaSine, OPEN],
       [lawOfCosines, OPEN],
+      [largestAngle, OPEN],
     ],
   },
   "trojkaty-i-czworokaty": {
@@ -213,6 +216,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [similarArea, OPEN],
       [rhombusSide, OPEN],
+      [rhombusHeight, OPEN],
     ],
   },
   "funkcja-liniowa": {
@@ -220,6 +224,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [linearZero, OPEN],
       [linearFromTwoValues, OPEN],
+      [interceptTriangle, OPEN],
     ],
   },
   "uklady-rownan": {
@@ -230,6 +235,7 @@ const SETS: Record<string, { closed?: [ClosedTemplate, number][]; open?: [OpenTe
     open: [
       [ticketsProblem, OPEN],
       [agesProblem, OPEN],
+      [inconsistentSystem, OPEN],
     ],
   },
   ciagi: {

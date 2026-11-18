@@ -99,8 +99,10 @@ export function openVariants(template: OpenTemplate, count: number): OpenVariant
   const prompts = new Set<string>();
   for (let n = 1, attempt = 0; out.length < count && attempt < count * MAX_ATTEMPTS; attempt++) {
     const task = template.make(createRng(`${template.id}#${attempt}`));
-    if (!task || prompts.has(task.prompt)) continue;
-    prompts.add(task.prompt);
+    // ta sama treść z innym wykresem to inne zadanie (szablony „odczytaj z wykresu”)
+    const key = task && (task.figure ? `${task.prompt}\n${JSON.stringify(task.figure)}` : task.prompt);
+    if (!task || !key || prompts.has(key)) continue;
+    prompts.add(key);
     out.push({
       ...task,
       id: `${template.id}-${n++}`,
