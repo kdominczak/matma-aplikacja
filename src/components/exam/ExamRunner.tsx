@@ -557,12 +557,12 @@ function AnswerInput({ task, session, update }: { task: ExamTask; session: ExamS
     );
   }
 
-  if (task.task.format === "proof") {
+  if (task.task.format === "proof" || task.task.format === "symbolic") {
     return (
       <section className="flex items-start gap-3 rounded-2xl border border-line bg-subtle/60 p-4 text-sm text-body">
         <Icon name="info" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
         <p>
-          To zadanie na dowód – nie ma wyniku do wpisania. Zapisz rozumowanie na kartce albo w brudnopisie. Po „Zakończ” ocenisz je krokami ze schematu
+          {task.task.format === "proof" ? "To zadanie na dowód – nie ma wyniku do wpisania." : "Wynikiem jest wyrażenie z literami – aplikacja nie sprawdzi go sama."} Zapisz rozumowanie na kartce albo w brudnopisie. Po „Zakończ” ocenisz je krokami ze schematu
           CKE (z Premium – także ze zdjęcia kartki), do {task.points} pkt.
         </p>
       </section>

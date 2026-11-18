@@ -12,6 +12,7 @@ import { CKE_2026_MAJ_R } from "@/data/cke/matura-2026-maj-rozszerzona";
 import { CKE_2026_MARZEC_PROBNA, TOPICS_2026_MARZEC_PROBNA } from "@/data/cke/matura-2026-marzec-probna";
 import { CKE_2022_MARZEC_POKAZOWA, TOPICS_2022_MARZEC_POKAZOWA } from "@/data/cke/matura-2022-marzec-pokazowa";
 import { CKE_2022_WRZESIEN_DIAGNOSTYCZNA, TOPICS_2022_WRZESIEN_DIAGNOSTYCZNA } from "@/data/cke/matura-2022-wrzesien-diagnostyczna";
+import { CKE_2022_MARZEC_POKAZOWA_R, TOPICS_2022_MARZEC_POKAZOWA_R } from "@/data/cke/matura-2022-marzec-pokazowa-rozszerzona";
 import { CKE_HELP } from "@/data/cke/podpowiedzi";
 import type { PracticeTask } from "@/data/topics";
 import type { ExamSheet } from "@/types/exam";
@@ -20,7 +21,7 @@ import type { ExamSheet } from "@/types/exam";
 // Pliki arkuszy importują z `@/data/topics` tylko typy – ten moduł może więc czytać `src/data/topics/index.ts`
 // (zadania CKE w zakładce „Zadania”) bez zapętlenia importów.
 
-export const CKE_SHEETS: ExamSheet[] = [CKE_2026_MAJ, CKE_2026_MAJ_R, CKE_2026_MARZEC_PROBNA, CKE_2025_MAJ, CKE_2025_MAJ_R, CKE_2024_MAJ, CKE_2024_MAJ_R, CKE_2023_MAJ, CKE_2023_MAJ_R, CKE_2022_MAJ, CKE_2021_MAJ, CKE_2020_CZERWIEC, CKE_2022_MARZEC_POKAZOWA, CKE_2022_WRZESIEN_DIAGNOSTYCZNA];
+export const CKE_SHEETS: ExamSheet[] = [CKE_2026_MAJ, CKE_2026_MAJ_R, CKE_2026_MARZEC_PROBNA, CKE_2025_MAJ, CKE_2025_MAJ_R, CKE_2024_MAJ, CKE_2024_MAJ_R, CKE_2023_MAJ, CKE_2023_MAJ_R, CKE_2022_MAJ, CKE_2021_MAJ, CKE_2020_CZERWIEC, CKE_2022_MARZEC_POKAZOWA, CKE_2022_WRZESIEN_DIAGNOSTYCZNA, CKE_2022_MARZEC_POKAZOWA_R];
 
 /**
  * Dział każdego zadania (numer z arkusza → id działu). Zadania „wybór” i dowody też mają dział (porządek),
@@ -28,6 +29,7 @@ export const CKE_SHEETS: ExamSheet[] = [CKE_2026_MAJ, CKE_2026_MAJ_R, CKE_2026_M
  * Działy rozszerzenia (`rz-…`) tylko dla arkuszy rozszerzonych; zadanie z podstawy w arkuszu rozszerzonym – dział podstawy.
  */
 const TOPICS: Record<string, Record<string, string>> = {
+  "cke-2022-marzec-pokazowa-r": TOPICS_2022_MARZEC_POKAZOWA_R,
   "cke-2022-wrzesien-diagnostyczna": TOPICS_2022_WRZESIEN_DIAGNOSTYCZNA,
   "cke-2022-marzec-pokazowa": TOPICS_2022_MARZEC_POKAZOWA,
   "cke-2026-marzec-probna": TOPICS_2026_MARZEC_PROBNA,
@@ -146,7 +148,7 @@ export function ckeTasksOfTopic(topicId: string): PracticeTask[] {
     for (const sheet of CKE_SHEETS) {
       sheet.tasks.forEach((task, i) => {
         const topic = ckeTopicOf(sheet, i);
-        if (!topic || task.kind === "choice" || (task.kind === "open" && task.task.format === "proof")) return;
+        if (!topic || task.kind === "choice" || (task.kind === "open" && (task.task.format === "proof" || task.task.format === "symbolic"))) return;
         byTopic!.set(topic, [...(byTopic!.get(topic) ?? []), withHelp(task)]);
       });
     }

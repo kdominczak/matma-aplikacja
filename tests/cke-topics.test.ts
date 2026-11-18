@@ -22,10 +22,10 @@ describe("zadania CKE w działach", () => {
     const all = allTopics.flatMap((t) => ckeTasksOfTopic(t.id));
     expect(all.length).toBeGreaterThan(100);
     for (const task of all) {
-      expect(task.kind === "closed" || (task.kind === "open" && task.task.format !== "proof"), task.id).toBe(true);
+      expect(task.kind === "closed" || (task.kind === "open" && task.task.format !== "proof" && task.task.format !== "symbolic"), task.id).toBe(true);
       if (task.kind === "closed") expect(findQuestion(task.id)?.question.correct, task.id).toBe(task.question.correct);
     }
-    const choicesAndProofs = CKE_SHEETS.flatMap((s) => s.tasks).filter((t) => t.kind === "choice" || (t.kind === "open" && t.task.format === "proof"));
+    const choicesAndProofs = CKE_SHEETS.flatMap((s) => s.tasks).filter((t) => t.kind === "choice" || (t.kind === "open" && (t.task.format === "proof" || t.task.format === "symbolic")));
     const shown = new Set(all.map((t) => t.id));
     expect(choicesAndProofs.some((t) => shown.has(t.id))).toBe(false);
     expect(practiceTasks(getTopic("ciagi")!).some(isCkeTask)).toBe(true);

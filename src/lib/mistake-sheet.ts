@@ -86,7 +86,7 @@ export function buildMistakeSheet(
       const task = exam.tasks.find((t) => t.id === result.taskId);
       // dowodu nie da się sprawdzić wynikiem w aplikacji – zostaje do oceny krokami w arkuszu;
       // zadania „wybierz spośród A–F” są tylko w arkuszach CKE (w „Zadaniach” nie ma takiego ekranu)
-      if (!task || task.kind === "choice" || (task.kind === "open" && task.task.format === "proof")) continue;
+      if (!task || task.kind === "choice" || (task.kind === "open" && (task.task.format === "proof" || task.task.format === "symbolic"))) continue;
       add(
         task,
         1,

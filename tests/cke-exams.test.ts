@@ -35,7 +35,7 @@ describe.each(CKE.map((e) => [e.id, e] as const))("arkusz CKE %s", (_, exam) => 
       if (t.kind !== "open") continue;
       const n = taskNumber(exam, i);
       expect(t.task.solution.reduce((s, x) => s + x.points, 0), n).toBe(t.points);
-      if (t.task.format === "proof") {
+      if (t.task.format === "proof" || t.task.format === "symbolic") {
         expect(t.task.answers, n).toEqual([]);
         continue;
       }
@@ -271,5 +271,23 @@ describe("arkusz diagnostyczny CKE wrzesień 2022 (formuła 2023, 46 pkt) – kl
     expect(accepts("21", "0,25")).toBe("correct");
     expect(accepts("23", "115; 13055")).toBe("correct");
     expect(accepts("25", "5√5")).toBe("correct");
+  });
+});
+
+describe("arkusz pokazowy CKE marzec 2022 – rozszerzenie (50 pkt)", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2022-marzec-pokazowa-r")!;
+
+  it("punkty zadań jak w arkuszu, wyniki z „Zasad oceniania”", () => {
+    expect(exam.tasks.map((t) => t.points)).toEqual([3, 3, 4, 5, 3, 2, 6, 4, 4, 6, 6, 4]);
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("2", "0,75; -0,75")).toBe("correct");
+    expect(accepts("3", "n > 9")).toBe("correct");
+    expect(accepts("3", "n ≥ 10")).toBe("correct");
+    expect(accepts("4", "(-∞; -19/3) ∪ (2; 11) ∪ (11; ∞)")).toBe("correct");
+    expect(accepts("6.2", "1,5; 3,5; 5√2/2")).toBe("correct");
+    expect(accepts("7", "0; π/6; 5π/6; π")).toBe("correct");
+    expect(accepts("9", "8; 0")).toBe("correct");
+    expect(accepts("10", "√2/36")).toBe("correct");
+    expect(accepts("11", "123841/4^15")).toBe("correct");
   });
 });

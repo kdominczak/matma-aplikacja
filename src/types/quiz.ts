@@ -47,8 +47,10 @@ export interface OpenQuestion {
   /**
    * „short” – krótka odpowiedź (na maturze liczy się sam wynik); domyślnie zadanie z rozwiązaniem.
    * „proof” – dowód („Wykaż, że…”): bez wyniku do wpisania (`answers: []`), punkty tylko z oceny kroków.
+   * „symbolic” – wynik to wyrażenie z literami (np. „log₄49 = ab”, wzór z parametrem): aplikacja nie sprawdzi go
+   *   automatycznie – jak dowód, `answers: []` i ocena krokami; wynik do porównania w ostatnim kroku schematu.
    */
-  format?: "short" | "extended" | "proof";
+  format?: "short" | "extended" | "proof" | "symbolic";
   family?: string;
 }
 
