@@ -111,8 +111,9 @@ function PlanCard({ progress, plan }: { progress: Progress | null; plan: DailyPl
       {plan?.finalDays && (
         <div className="relative mt-4 flex flex-col gap-2 rounded-2xl border border-brand/40 bg-brand-soft/60 p-3 sm:flex-row sm:items-center">
           <p className="min-w-0 flex-1 text-sm text-body">
-            <strong className="text-ink">Finisz – {plan.finalDays} {plural(plan.finalDays, "dzień", "dni", "dni")} do matury.</strong> Plan stawia na powtórki i
-            zadania z różnych działów. Co 2–3 dni rozwiąż cały arkusz na czas.
+            {/* dni do matury są w pasku odliczania nad ekranem – tu bez drugiego licznika */}
+            <strong className="text-ink">Finisz przed maturą.</strong> Plan stawia na powtórki i zadania z różnych działów. Co 2–3 dni rozwiąż cały
+            arkusz na czas.
           </p>
           <Link
             href="/arkusze"
