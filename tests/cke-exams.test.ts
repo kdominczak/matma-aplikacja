@@ -378,6 +378,28 @@ describe("matura podstawowa maj 2015 (formuła 2015) – klucz wersji I", () => 
   });
 });
 
+describe("matura rozszerzona maj 2019 (formuła 2015) – klucz i wyniki", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2019-maj-r")!;
+
+  it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
+    expect(isFormula2015(exam)).toBe(true);
+    const key = exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("");
+    expect(key).toBe("DABC");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("5", "952")).toBe("correct");
+    expect(accepts("5", "20/21")).toBe("correct");
+    expect(accepts("6", "6666600")).toBe("correct");
+    expect(accepts("7", "2019")).toBe("correct");
+    expect(accepts("10", "120")).toBe("correct");
+    expect(accepts("11", "6; 6+6√3; 6-6√3")).toBe("correct");
+    expect(accepts("12", "1/3")).toBe("correct");
+    expect(accepts("13", "x ≤ -3 lub -1/2 ≤ x ≤ 2")).toBe("correct");
+    expect(accepts("13", "(-∞; -3> u <-0,5; 2>")).toBe("correct");
+    expect(accepts("14", "π; 0; 5π/3; π/3")).toBe("correct");
+    expect(accepts("15", "2; 2/√3; 6√3")).toBe("correct");
+  });
+});
+
 describe("próbna matura kwiecień 2020 (formuła 2015, 50 pkt) – klucz", () => {
   const exam = EXAMS.find((e) => e.id === "cke-2020-kwiecien-probna")!;
 
