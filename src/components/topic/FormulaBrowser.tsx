@@ -4,6 +4,8 @@ import { useState } from "react";
 import LevelSwitch, { useActiveLevel } from "@/components/progress/LevelSwitch";
 import CategoryTile from "@/components/topic/CategoryTile";
 import FormulaList from "@/components/topic/FormulaList";
+import FormulaQuiz from "@/components/topic/FormulaQuiz";
+import { hapticTap } from "@/lib/haptics";
 import Icon from "@/components/ui/Icon";
 import { formulaGroup, topicsOfLevel } from "@/data/topics";
 import { useProgress } from "@/lib/progress";
@@ -17,7 +19,18 @@ export default function FormulaBrowser() {
   const progress = useProgress();
   const { level } = useActiveLevel(progress);
   const [query, setQuery] = useState("");
+  const [quiz, setQuiz] = useState(false);
   const searching = query.trim().length > 0;
+
+  if (quiz) {
+    return (
+      <>
+        <LevelSwitch progress={progress} className="sm:max-w-sm" />
+        {/* klucz = poziom: zmiana poziomu zaczyna nową rundę z wzorów tego poziomu */}
+        <FormulaQuiz key={level} topics={topicsOfLevel(level)} onClose={() => setQuiz(false)} />
+      </>
+    );
+  }
 
   const groups = topicsOfLevel(level)
     .map((topic) => {
@@ -45,6 +58,25 @@ export default function FormulaBrowser() {
           className="min-h-11 w-full rounded-2xl border border-line bg-card py-2.5 pr-4 pl-10 text-ink placeholder:text-muted focus:border-brand focus:outline-none"
         />
       </label>
+
+      {!searching && (
+        <button
+          onClick={() => {
+            hapticTap();
+            setQuiz(true);
+          }}
+          className="card press flex items-center gap-3 p-4 text-left card-hover hover:border-brand/60 sm:max-w-sm dark:hover:border-brand/40"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+            <Icon name="bolt" className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-extrabold text-ink">Quiz ze wzorów</span>
+            <span className="block text-sm text-muted">10 pytań: który zapis jest poprawny?</span>
+          </span>
+          <Icon name="arrow" className="h-4 w-4 shrink-0 text-muted" />
+        </button>
+      )}
 
       {!searching && (
         <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" aria-label="Działy">
