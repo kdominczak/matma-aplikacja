@@ -261,6 +261,34 @@ describe("test diagnostyczny CKE grudzień 2024 (formuła 2023, 50 pkt) – kluc
   });
 });
 
+describe("test diagnostyczny CKE grudzień 2023 (formuła 2023, 46 pkt) – klucz z „Zasad oceniania”", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2023-grudzien-diagnostyczna")!;
+
+  it("zamknięte i P/F, wybór, wyniki otwartych", () => {
+    expect(exam.tasks.reduce((s, t) => s + t.points, 0)).toBe(46);
+    const key = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : [])));
+    expect(key).toEqual({
+      "1": "C", "2": "D", "3": "B", "4": "A", "6": "C", "7": "C", "8": "D", "10": "B", "11.1": "C", "12": "D", "13": "A", "14": "B",
+      "15": "A", "17": "A", "18": "D", "19": "B", "20": "A", "21": "D", "22": "B", "23": "C", "25": "A", "28": "C", "29.1": "C",
+    });
+    const blanks = (n: string) => {
+      const t = exam.tasks[exam.numbers!.indexOf(n)];
+      return t.kind === "choice" ? t.choice.blanks.map((b) => b.answer.join("")) : null;
+    };
+    expect(blanks("11.3")).toEqual(["AB"]);
+    expect(blanks("11.4")).toEqual(["B"]);
+    expect(blanks("16")).toEqual(["B", "D"]);
+    expect(blanks("29.2")).toEqual(["A", "3"]);
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("9", "√5; -√5; -1,5")).toBe("correct");
+    expect(accepts("11.2", "(2; 6)")).toBe("correct");
+    expect(accepts("24", "7")).toBe("correct");
+    expect(accepts("26", "10")).toBe("correct");
+    expect(accepts("27", "840")).toBe("correct");
+    expect(accepts("30", "3; 112,5")).toBe("correct");
+  });
+});
+
 describe("test diagnostyczny CKE grudzień 2024 – poziom rozszerzony – wyniki z „Zasad oceniania”", () => {
   const exam = EXAMS.find((e) => e.id === "cke-2024-grudzien-diagnostyczna-r")!;
 
