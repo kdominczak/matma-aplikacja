@@ -378,6 +378,24 @@ describe("matura podstawowa maj 2015 (formuła 2015) – klucz wersji I", () => 
   });
 });
 
+describe("matura rozszerzona maj 2022 (formuła 2015) – klucz i wyniki", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2022-maj-r")!;
+
+  it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
+    expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("ACAA");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("5", "411")).toBe("correct");
+    expect(accepts("7", "-8/3")).toBe("correct");
+    expect(accepts("9", "<-1; -0,5> u <3; ∞)")).toBe("correct");
+    expect(accepts("10", "129")).toBe("correct");
+    expect(accepts("11", "π; 2π/3; π/2; 0")).toBe("correct");
+    expect(accepts("12", "0,5; -1")).toBe("correct");
+    expect(accepts("13", "√22")).toBe("correct");
+    expect(accepts("14", "9; -1; -9; 1")).toBe("correct");
+    expect(accepts("15", "6; 6")).toBe("correct");
+  });
+});
+
 describe("matura rozszerzona maj 2021 (formuła 2015) – klucz i wyniki", () => {
   const exam = EXAMS.find((e) => e.id === "cke-2021-maj-r")!;
 
