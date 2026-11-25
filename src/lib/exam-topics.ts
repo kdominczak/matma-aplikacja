@@ -1,4 +1,4 @@
-import { ckeTopicOf } from "@/data/cke";
+import { ckeTopicOf, onCkeLoaded } from "@/data/cke/store";
 import { allTopics, getTopic, practiceTasks } from "@/data/topics";
 import type { ExamSheet, ExamTaskResult } from "@/types/exam";
 import type { Topic } from "@/types/topic";
@@ -12,6 +12,7 @@ export interface TopicResult {
 }
 
 let taskTopics: Map<string, string> | undefined;
+onCkeLoaded(() => (taskTopics = undefined));
 
 /** Dział zadania z puli aplikacji (lekcje, szablony, zadania CKE w „Zadaniach”) – budowane raz, przy pierwszym użyciu. */
 function topicOfTask(taskId: string): string | undefined {

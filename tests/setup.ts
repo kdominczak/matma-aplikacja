@@ -27,3 +27,7 @@ const g = globalThis as Record<string, unknown>;
 g.localStorage = new MemoryStorage();
 g.sessionStorage = new MemoryStorage();
 g.window ??= globalThis;
+
+// arkusze CKE w aplikacji ładują się osobno (src/data/cke/store.ts) – w testach od razu
+import { loadCke } from "@/data/cke/store";
+await loadCke();

@@ -9,6 +9,7 @@ import type { Progress } from "@/types/progress";
 import type { QuizQuestion } from "@/types/quiz";
 import { levelTarget } from "@/lib/level";
 import { daysToMatura } from "@/lib/matura";
+import { onCkeLoaded } from "@/data/cke/store";
 import type { Difficulty, FormulaGroup, Level, Topic } from "@/types/topic";
 
 export { topicMastery };
@@ -93,6 +94,7 @@ const daysBetween = (from: string, to: string) => Math.round((parseDay(to).getTi
 
 /** Pula zadań zamkniętych do nauki (bez testu na start – to diagnoza, nie ćwiczenie). */
 let pool: Map<string, QuestionRef[]> | null = null;
+onCkeLoaded(() => (pool = null));
 function questionPool(): Map<string, QuestionRef[]> {
   if (pool) return pool;
   const placement = new Set(placementQuestions().map((r) => r.question.id));

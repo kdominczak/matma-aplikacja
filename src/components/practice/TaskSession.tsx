@@ -13,7 +13,7 @@ import FunctionPlot from "@/components/ui/FunctionPlot";
 import TaskImage from "@/components/ui/TaskImage";
 import Icon from "@/components/ui/Icon";
 import MathText from "@/components/ui/MathText";
-import { isCkeTask } from "@/data/cke";
+import { isCkeTask } from "@/data/cke/store";
 import { getDifficulty, type PracticeTask } from "@/data/topics";
 import { matchesAnswer } from "@/lib/calc";
 import { hapticError, hapticSuccess } from "@/lib/haptics";

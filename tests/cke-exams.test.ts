@@ -1,11 +1,11 @@
 // Wszystkie arkusze CKE: punktacja jak w arkuszu, numery bez powtórzeń, wynik z klucza zaliczany, dowód bez wyniku.
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { EXAMS, examCode, examMaxPoints, isFormula2015 } from "@/data/exams";
+import { allExams, examCode, examMaxPoints, isFormula2015 } from "@/data/exams";
 import { matchesAnswer } from "@/lib/calc";
 import { scoreTask, taskNumber } from "@/lib/exam";
 
-const CKE = EXAMS.filter((e) => e.kind === "cke");
+const CKE = allExams().filter((e) => e.kind === "cke");
 /**
  * Matura podstawowa: formuła 2015 do 2020 – 50 pkt, w 2021–2022 – 45 pkt (okrojone wymagania), 46 pkt w latach 2023–2024,
  * od 2025 – 50; rozszerzona – 50.
@@ -47,7 +47,7 @@ describe.each(CKE.map((e) => [e.id, e] as const))("arkusz CKE %s", (_, exam) => 
 });
 
 describe("matura rozszerzona maj 2024 – zapisy ucznia", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2024-maj-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2024-maj-r")!;
   const answers = (n: string) => {
     const t = exam.tasks[exam.numbers!.indexOf(n)];
     if (t.kind !== "open") throw new Error(n);
@@ -69,7 +69,7 @@ describe("matura rozszerzona maj 2024 – zapisy ucznia", () => {
 });
 
 describe("matura podstawowa maj 2024 – klucz i zadania „wybór”", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2024-maj")!;
+  const exam = allExams().find((e) => e.id === "cke-2024-maj")!;
   const byNumber = (n: string) => exam.tasks[exam.numbers!.indexOf(n)];
 
   it("klucz wersji A (zamknięte i P/F)", () => {
@@ -101,7 +101,7 @@ describe("matura podstawowa maj 2024 – klucz i zadania „wybór”", () => {
 });
 
 describe("matura podstawowa maj 2023 – klucz wersji A", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2023-maj")!;
+  const exam = allExams().find((e) => e.id === "cke-2023-maj")!;
 
   it("zamknięte, P/F i „wybór” (11: C, E; 23: A i 2; 29: C, A)", () => {
     const key = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : [])));
@@ -116,7 +116,7 @@ describe("matura podstawowa maj 2023 – klucz wersji A", () => {
 });
 
 describe("matura podstawowa maj 2026 – klucz wersji A", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2026-maj")!;
+  const exam = allExams().find((e) => e.id === "cke-2026-maj")!;
 
   it("zamknięte i P/F", () => {
     const key = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : [])));
@@ -129,7 +129,7 @@ describe("matura podstawowa maj 2026 – klucz wersji A", () => {
 });
 
 describe("matura podstawowa maj 2022 (formuła 2015) – klucz wersji A", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2022-maj")!;
+  const exam = allExams().find((e) => e.id === "cke-2022-maj")!;
 
   it("zadania zamknięte 1–28 i wyniki otwartych", () => {
     const key = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : [])));
@@ -150,7 +150,7 @@ describe("matura podstawowa maj 2022 (formuła 2015) – klucz wersji A", () => 
 });
 
 describe("matura podstawowa maj 2021 (formuła 2015) – klucz wersji A", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2021-maj")!;
+  const exam = allExams().find((e) => e.id === "cke-2021-maj")!;
 
   it("zadania zamknięte 1–28 i wyniki otwartych", () => {
     const key = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : [])));
@@ -173,7 +173,7 @@ describe("matura podstawowa maj 2021 (formuła 2015) – klucz wersji A", () => 
 });
 
 describe("matura podstawowa czerwiec 2020 (formuła 2015) – klucz wersji X", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2020-czerwiec")!;
+  const exam = allExams().find((e) => e.id === "cke-2020-czerwiec")!;
 
   it("zadania zamknięte 1–25 i wyniki otwartych", () => {
     const key = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : [])));
@@ -200,16 +200,16 @@ describe("matura podstawowa czerwiec 2020 (formuła 2015) – klucz wersji X", (
 
 describe("kod arkusza CKE na karcie", () => {
   it("z nazwy PDF, bez dopisku „-arkusz”; arkusze aplikacji bez kodu", () => {
-    const code = (id: string) => examCode(EXAMS.find((e) => e.id === id)!);
+    const code = (id: string) => examCode(allExams().find((e) => e.id === id)!);
     expect(code("cke-2022-maj")).toBe("EMAP-P0-100-2205");
     expect(code("cke-2025-maj")).toBe("MMAP-P0-100-A-2505");
     expect(code("cke-2026-maj-r")).toBe("MMAP-R0-100-A-2605");
-    for (const exam of EXAMS.filter((e) => e.kind !== "cke")) expect(examCode(exam)).toBeNull();
+    for (const exam of allExams().filter((e) => e.kind !== "cke")) expect(examCode(exam)).toBeNull();
   });
 });
 
 describe("próbna matura CKE marzec 2026 – klucz z „Zasad oceniania”", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2026-marzec-probna")!;
+  const exam = allExams().find((e) => e.id === "cke-2026-marzec-probna")!;
 
   it("zamknięte i P/F, wyniki otwartych, oznaczenie źródła", () => {
     expect(exam.series).toBe("probna");
@@ -231,7 +231,7 @@ describe("próbna matura CKE marzec 2026 – klucz z „Zasad oceniania”", () 
 });
 
 describe("test diagnostyczny CKE grudzień 2024 (formuła 2023, 50 pkt) – klucz z „Zasad oceniania”", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2024-grudzien-diagnostyczna")!;
+  const exam = allExams().find((e) => e.id === "cke-2024-grudzien-diagnostyczna")!;
 
   it("zamknięte i P/F, wybór, wyniki otwartych", () => {
     expect(exam.series).toBe("diagnostyczna");
@@ -262,7 +262,7 @@ describe("test diagnostyczny CKE grudzień 2024 (formuła 2023, 50 pkt) – kluc
 });
 
 describe("test diagnostyczny CKE grudzień 2022 (formuła 2023, 46 pkt) – klucz z „Zasad oceniania”", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2022-grudzien-diagnostyczna")!;
+  const exam = allExams().find((e) => e.id === "cke-2022-grudzien-diagnostyczna")!;
 
   it("zamknięte i P/F, wybór, wyniki otwartych", () => {
     expect(isFormula2015(exam)).toBe(false);
@@ -292,7 +292,7 @@ describe("test diagnostyczny CKE grudzień 2022 (formuła 2023, 46 pkt) – kluc
 });
 
 describe("test diagnostyczny CKE grudzień 2022 – poziom rozszerzony – wyniki z „Zasad oceniania”", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2022-grudzien-diagnostyczna-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2022-grudzien-diagnostyczna-r")!;
 
   it("wyniki zadań otwartych", () => {
     expect(isFormula2015(exam)).toBe(false);
@@ -313,7 +313,7 @@ describe("test diagnostyczny CKE grudzień 2022 – poziom rozszerzony – wynik
 });
 
 describe("test diagnostyczny CKE grudzień 2023 (formuła 2023, 46 pkt) – klucz z „Zasad oceniania”", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2023-grudzien-diagnostyczna")!;
+  const exam = allExams().find((e) => e.id === "cke-2023-grudzien-diagnostyczna")!;
 
   it("zamknięte i P/F, wybór, wyniki otwartych", () => {
     expect(exam.tasks.reduce((s, t) => s + t.points, 0)).toBe(46);
@@ -341,7 +341,7 @@ describe("test diagnostyczny CKE grudzień 2023 (formuła 2023, 46 pkt) – kluc
 });
 
 describe("test diagnostyczny CKE grudzień 2024 – poziom rozszerzony – wyniki z „Zasad oceniania”", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2024-grudzien-diagnostyczna-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2024-grudzien-diagnostyczna-r")!;
 
   it("wyniki zadań otwartych", () => {
     expect(isFormula2015(exam)).toBe(false);
@@ -362,7 +362,7 @@ describe("test diagnostyczny CKE grudzień 2024 – poziom rozszerzony – wynik
 });
 
 describe("arkusz pokazowy CKE marzec 2022 (formuła 2023, 46 pkt) – klucz z „Zasad oceniania”", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2022-marzec-pokazowa")!;
+  const exam = allExams().find((e) => e.id === "cke-2022-marzec-pokazowa")!;
 
   it("zamknięte, P/F, „wybór” i wyniki otwartych", () => {
     expect(isFormula2015(exam)).toBe(false);
@@ -386,7 +386,7 @@ describe("arkusz pokazowy CKE marzec 2022 (formuła 2023, 46 pkt) – klucz z �
 });
 
 describe("arkusz diagnostyczny CKE wrzesień 2022 (formuła 2023, 46 pkt) – klucz z „Zasad oceniania”", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2022-wrzesien-diagnostyczna")!;
+  const exam = allExams().find((e) => e.id === "cke-2022-wrzesien-diagnostyczna")!;
 
   it("zamknięte, P/F, „wybór” i wyniki otwartych", () => {
     const key = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : [])));
@@ -408,7 +408,7 @@ describe("arkusz diagnostyczny CKE wrzesień 2022 (formuła 2023, 46 pkt) – kl
 });
 
 describe("arkusz pokazowy CKE marzec 2022 – rozszerzenie (50 pkt)", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2022-marzec-pokazowa-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2022-marzec-pokazowa-r")!;
 
   it("punkty zadań jak w arkuszu, wyniki z „Zasad oceniania”", () => {
     expect(exam.tasks.map((t) => t.points)).toEqual([3, 3, 4, 5, 3, 2, 6, 4, 4, 6, 6, 4]);
@@ -426,7 +426,7 @@ describe("arkusz pokazowy CKE marzec 2022 – rozszerzenie (50 pkt)", () => {
 });
 
 describe("matura podstawowa maj 2019 (formuła 2015) – klucz wersji I", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2019-maj")!;
+  const exam = allExams().find((e) => e.id === "cke-2019-maj")!;
 
   it("zadania zamknięte 1–25 i wyniki otwartych", () => {
     const key = exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("");
@@ -443,7 +443,7 @@ describe("matura podstawowa maj 2019 (formuła 2015) – klucz wersji I", () => 
 });
 
 describe("matura podstawowa maj 2018 (formuła 2015) – klucz wersji I", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2018-maj")!;
+  const exam = allExams().find((e) => e.id === "cke-2018-maj")!;
 
   it("zadania zamknięte 1–25 i wyniki otwartych", () => {
     const key = exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("");
@@ -460,7 +460,7 @@ describe("matura podstawowa maj 2018 (formuła 2015) – klucz wersji I", () => 
 });
 
 describe("matura podstawowa maj 2017 (formuła 2015) – klucz wersji I", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2017-maj")!;
+  const exam = allExams().find((e) => e.id === "cke-2017-maj")!;
 
   it("zadania zamknięte 1–25 (7 – rysunek osi) i wyniki otwartych", () => {
     const key = exam.tasks.map((t) => (t.kind === "closed" ? t.question.correct : t.kind === "choice" ? t.choice.blanks[0].answer[0] : "")).join("");
@@ -477,7 +477,7 @@ describe("matura podstawowa maj 2017 (formuła 2015) – klucz wersji I", () => 
 });
 
 describe("matura podstawowa maj 2016 (formuła 2015) – klucz wersji I", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2016-maj")!;
+  const exam = allExams().find((e) => e.id === "cke-2016-maj")!;
 
   it("zadania zamknięte 1–25 i wyniki otwartych", () => {
     const key = exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("");
@@ -494,7 +494,7 @@ describe("matura podstawowa maj 2016 (formuła 2015) – klucz wersji I", () => 
 });
 
 describe("matura podstawowa maj 2015 (formuła 2015) – klucz wersji I", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2015-maj")!;
+  const exam = allExams().find((e) => e.id === "cke-2015-maj")!;
 
   it("zadania zamknięte 1–25 (1 – rysunek osi) i wyniki otwartych", () => {
     const key = exam.tasks.map((t) => (t.kind === "closed" ? t.question.correct : t.kind === "choice" ? t.choice.blanks[0].answer[0] : "")).join("");
@@ -511,7 +511,7 @@ describe("matura podstawowa maj 2015 (formuła 2015) – klucz wersji I", () => 
 });
 
 describe("próbna matura rozszerzona kwiecień 2020 (formuła 2015) – klucz i wyniki", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2020-kwiecien-probna-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2020-kwiecien-probna-r")!;
 
   it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
     expect(isFormula2015(exam)).toBe(true);
@@ -530,7 +530,7 @@ describe("próbna matura rozszerzona kwiecień 2020 (formuła 2015) – klucz i 
 });
 
 describe("test diagnostyczny rozszerzony marzec 2021 (formuła 2015) – klucz i wyniki", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2021-marzec-diagnostyczna-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2021-marzec-diagnostyczna-r")!;
 
   it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
     expect(isFormula2015(exam)).toBe(true);
@@ -551,7 +551,7 @@ describe("test diagnostyczny rozszerzony marzec 2021 (formuła 2015) – klucz i
 });
 
 describe("matura rozszerzona maj 2022 (formuła 2015) – klucz i wyniki", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2022-maj-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2022-maj-r")!;
 
   it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
     expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("ACAA");
@@ -569,7 +569,7 @@ describe("matura rozszerzona maj 2022 (formuła 2015) – klucz i wyniki", () =>
 });
 
 describe("matura rozszerzona maj 2021 (formuła 2015) – klucz i wyniki", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2021-maj-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2021-maj-r")!;
 
   it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
     expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("DCCB");
@@ -587,7 +587,7 @@ describe("matura rozszerzona maj 2021 (formuła 2015) – klucz i wyniki", () =>
 });
 
 describe("matura rozszerzona czerwiec 2020 (formuła 2015) – klucz i wyniki", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2020-czerwiec-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2020-czerwiec-r")!;
 
   it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
     expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("BCAB");
@@ -605,7 +605,7 @@ describe("matura rozszerzona czerwiec 2020 (formuła 2015) – klucz i wyniki", 
 });
 
 describe("matura rozszerzona maj 2015 (formuła 2015) – klucz i wyniki", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2015-maj-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2015-maj-r")!;
 
   it("zamknięte 1–5, kodowane 6 i wyniki otwartych", () => {
     expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("DACAB");
@@ -623,7 +623,7 @@ describe("matura rozszerzona maj 2015 (formuła 2015) – klucz i wyniki", () =>
 });
 
 describe("matura rozszerzona maj 2016 (formuła 2015) – klucz i wyniki", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2016-maj-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2016-maj-r")!;
 
   it("zamknięte 1–5, kodowane 6 i wyniki otwartych", () => {
     expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("CDBAD");
@@ -640,7 +640,7 @@ describe("matura rozszerzona maj 2016 (formuła 2015) – klucz i wyniki", () =>
 });
 
 describe("matura rozszerzona maj 2017 (formuła 2015) – klucz i wyniki", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2017-maj-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2017-maj-r")!;
 
   it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
     expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("ADCB");
@@ -657,7 +657,7 @@ describe("matura rozszerzona maj 2017 (formuła 2015) – klucz i wyniki", () =>
 });
 
 describe("matura rozszerzona maj 2018 (formuła 2015) – klucz i wyniki", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2018-maj-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2018-maj-r")!;
 
   it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
     expect(isFormula2015(exam)).toBe(true);
@@ -676,7 +676,7 @@ describe("matura rozszerzona maj 2018 (formuła 2015) – klucz i wyniki", () =>
 });
 
 describe("matura rozszerzona maj 2019 (formuła 2015) – klucz i wyniki", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2019-maj-r")!;
+  const exam = allExams().find((e) => e.id === "cke-2019-maj-r")!;
 
   it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
     expect(isFormula2015(exam)).toBe(true);
@@ -698,7 +698,7 @@ describe("matura rozszerzona maj 2019 (formuła 2015) – klucz i wyniki", () =>
 });
 
 describe("próbna matura kwiecień 2020 (formuła 2015, 50 pkt) – klucz", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2020-kwiecien-probna")!;
+  const exam = allExams().find((e) => e.id === "cke-2020-kwiecien-probna")!;
 
   it("formuła 2015, zadania zamknięte 1–25 i wyniki otwartych", () => {
     expect(isFormula2015(exam)).toBe(true);
@@ -718,7 +718,7 @@ describe("próbna matura kwiecień 2020 (formuła 2015, 50 pkt) – klucz", () =
 });
 
 describe("test diagnostyczny marzec 2021 (formuła 2015, 45 pkt) – klucz", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2021-marzec-diagnostyczna")!;
+  const exam = allExams().find((e) => e.id === "cke-2021-marzec-diagnostyczna")!;
 
   it("formuła 2015, zadania zamknięte 1–28 i wyniki otwartych", () => {
     expect(isFormula2015(exam)).toBe(true);
@@ -733,7 +733,7 @@ describe("test diagnostyczny marzec 2021 (formuła 2015, 45 pkt) – klucz", () 
 });
 
 describe("matura podstawowa maj 2023 w formule 2015 (46 pkt) – klucz wersji A", () => {
-  const exam = EXAMS.find((e) => e.id === "cke-2023-maj-f2015")!;
+  const exam = allExams().find((e) => e.id === "cke-2023-maj-f2015")!;
 
   it("formuła 2015, zadania zamknięte 1–29 i wyniki otwartych", () => {
     expect(isFormula2015(exam)).toBe(true);

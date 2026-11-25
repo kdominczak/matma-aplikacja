@@ -1,7 +1,7 @@
 // Korepetytor: „Twoje zadania” na starcie – ostatni arkusz, Pudełko porażek, najsłabszy dział (a nie ogólne tematy).
 import { describe, expect, it } from "vitest";
 import { allQuestionRefs, topics } from "@/data/topics";
-import { EXAMS } from "@/data/exams";
+import { allExams } from "@/data/exams";
 import { tutorSuggestions } from "@/lib/tutor-suggestions";
 import type { ExamAttempt } from "@/types/exam";
 import type { Progress } from "@/types/progress";
@@ -46,7 +46,7 @@ describe("tutorSuggestions", () => {
   });
 
   it("ostatni arkusz: pierwsze zadanie otwarte bez kompletu – z wynikiem ucznia, tryb „naprowadź”", () => {
-    const exam = EXAMS.find((e) => e.kind === "probny" && e.tasks.some((t) => t.kind === "open"))!;
+    const exam = allExams().find((e) => e.kind === "probny" && e.tasks.some((t) => t.kind === "open"))!;
     const task = exam.tasks.find((t) => t.kind === "open")!;
     const attempt: ExamAttempt = {
       id: "a1",

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
-import { EXAMS, examHref, getExam } from "@/data/exams";
+import { allExams, examHref, getExam } from "@/data/exams";
 import { findTask, practiceTasks } from "@/data/topics";
 import { lastRandomExamCode, loadSession } from "@/lib/exam";
 import { hapticTap } from "@/lib/haptics";
@@ -23,7 +23,7 @@ interface Resume {
 /** Arkusz w toku (stały albo ostatni losowy) – najświeższy. */
 async function examInProgress(): Promise<Resume | null> {
   const code = await lastRandomExamCode();
-  const ids = [...EXAMS.map((e) => e.id), ...(code ? [`los-${code}`] : [])];
+  const ids = [...allExams().map((e) => e.id), ...(code ? [`los-${code}`] : [])];
   const sessions = (await Promise.all(ids.map((id) => loadSession(id)))).filter((s) => s !== null);
   const latest = sessions.sort((a, b) => b.startedAt - a.startedAt)[0];
   const exam = latest && getExam(latest.examId);

@@ -1,7 +1,7 @@
 // Generator arkuszy: proporcje prawdziwej matury, powtarzalność kodów i drabina zastępstw.
 import { describe, expect, it } from "vitest";
 import { CURRENT_BLUEPRINTS } from "@/data/blueprints";
-import { EXAMS, examHref, getExam, randomExam } from "@/data/exams";
+import { allExams, examHref, getExam, randomExam } from "@/data/exams";
 import { MOCK_EXAMS } from "@/data/mock-exams";
 import { examPool } from "@/data/task-meta";
 import { topics } from "@/data/topics";
@@ -84,7 +84,7 @@ describe("arkusze z generatora", () => {
   });
 
   it("stałe arkusze próbne: 3 zamrożone arkusze po 50 pkt, każde zadanie istnieje i występuje raz", () => {
-    const mocks = EXAMS.filter((e) => e.kind === "probny");
+    const mocks = allExams().filter((e) => e.kind === "probny");
     expect(mocks).toHaveLength(3);
     for (const mock of mocks) {
       expect(mock.tasks.reduce((s, t) => s + t.points, 0)).toBe(50);

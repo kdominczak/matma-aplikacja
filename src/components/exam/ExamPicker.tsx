@@ -5,7 +5,7 @@ import Icon from "@/components/ui/Icon";
 import ExamCard from "@/components/exam/ExamCard";
 import { EXAM_YEARS } from "@/data/cke-sheets";
 import RandomExamCard from "@/components/exam/RandomExamCard";
-import { EXAMS, isFormula2015 } from "@/data/exams";
+import { allExams, isFormula2015 } from "@/data/exams";
 import { examStats, loadSession, useExamAttempts } from "@/lib/exam";
 import type { ExamAttempt, ExamSession } from "@/types/exam";
 import type { Level } from "@/types/topic";
@@ -20,7 +20,7 @@ function shortDuration(sec: number): string {
 /** Poziom matury próby – arkusze losowe rozszerzone mają kod z „r” („los-r26…”), reszta z listy arkuszy. */
 function attemptLevel(attempt: ExamAttempt): Level | undefined {
   if (attempt.examId.startsWith("los-")) return attempt.examId.startsWith("los-r") ? "rozszerzony" : "podstawowy";
-  return EXAMS.find((exam) => exam.id === attempt.examId)?.level;
+  return allExams().find((exam) => exam.id === attempt.examId)?.level;
 }
 
 /** „Rozwiąż arkusz w aplikacji”: arkusze do symulacji z ostatnim wynikiem i arkuszem w toku. */
@@ -32,7 +32,7 @@ export default function ExamPicker({ level, children }: { level: Level; children
 
   useEffect(() => {
     let active = true;
-    void Promise.all(EXAMS.map((exam) => loadSession(exam.id))).then((list) => {
+    void Promise.all(allExams().map((exam) => loadSession(exam.id))).then((list) => {
       if (!active) return;
       setSessions(Object.fromEntries(list.filter((s): s is ExamSession => s !== null).map((s) => [s.examId, s])));
     });
@@ -44,7 +44,7 @@ export default function ExamPicker({ level, children }: { level: Level; children
   // Stałe arkusze próbne nr 1–3 zastąpił arkusz losowy (ten sam układ matury, nowe zadania za każdym razem) –
   // zostają w danych dla historii prób, na liście tylko ten, który uczeń ma w toku.
   // arkusz w toku na górze – uczeń wraca do niego jednym stuknięciem
-  const exams = EXAMS.filter((exam) => exam.level === level && (exam.kind !== "probny" || sessions[exam.id])).sort(
+  const exams = allExams().filter((exam) => exam.level === level && (exam.kind !== "probny" || sessions[exam.id])).sort(
     (a, b) => Number(Boolean(sessions[b.id])) - Number(Boolean(sessions[a.id])),
   );
   // arkusze formuły 2015 (do 2022) osobno – inny czas i zakres, uczeń nie powinien ich mylić z dzisiejszą maturą
@@ -55,7 +55,7 @@ export default function ExamPicker({ level, children }: { level: Level; children
   const extra = exams.filter(isExtra);
   const older = exams.filter(isOlder);
   // roczniki CKE (formuła 2023), których jeszcze nie ma w aplikacji – na razie tylko jako PDF niżej
-  const pendingYears = EXAM_YEARS.filter((y) => y.formula === "2023" && !EXAMS.some((e) => e.level === level && e.year === y.year)).map((y) => y.year);
+  const pendingYears = EXAM_YEARS.filter((y) => y.formula === "2023" && !allExams().some((e) => e.level === level && e.year === y.year)).map((y) => y.year);
 
   return (
     <section className="flex flex-col gap-4" aria-labelledby="exam-picker-title">

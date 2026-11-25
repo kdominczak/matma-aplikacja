@@ -2,7 +2,7 @@ import type { Difficulty, FormulaGroup, Level, Topic } from "@/types/topic";
 import type { OpenQuestion, QuizQuestion } from "@/types/quiz";
 import { PLACEMENT } from "@/data/placement";
 import { generatedTasks } from "@/data/templates";
-import { ckeTasksOfTopic } from "@/data/cke";
+import { ckeTasksOfTopic, onCkeLoaded } from "@/data/cke/store";
 import ciagi from "./ciagi";
 import funkcjaKwadratowa from "./funkcja-kwadratowa";
 import funkcjaLiniowa from "./funkcja-liniowa";
@@ -188,9 +188,11 @@ export function allQuestionRefs(): QuestionRef[] {
 }
 
 // Indeks pytań po id – „Pudełko porażek”, statystyki działów i synchronizacja przechowują tylko identyfikatory.
-const questionIndex = new Map<string, QuestionRef>(allQuestionRefs().map((ref) => [ref.question.id, ref] as const));
+// Budowany przy pierwszym użyciu i od nowa po załadowaniu arkuszy CKE (src/data/cke/store.ts).
+let questionIndex: Map<string, QuestionRef> | null = null;
 
 export function findQuestion(id: string): QuestionRef | undefined {
+  questionIndex ??= new Map<string, QuestionRef>(allQuestionRefs().map((ref) => [ref.question.id, ref] as const));
   return questionIndex.get(id);
 }
 
@@ -232,6 +234,11 @@ export function practiceTasks(topic: Topic): PracticeTask[] {
 // Indeks wszystkich zadań (zamkniętych i otwartych) po id – np. do przypisania wyniku z arkusza do działu.
 let taskIndex: Map<string, { topic: Topic; difficulty: Difficulty }> | null = null;
 let practiceIndex: Map<string, PracticeTask> | null = null;
+onCkeLoaded(() => {
+  questionIndex = null;
+  taskIndex = null;
+  practiceIndex = null;
+});
 
 /** Zadanie z zakładki „Zadania” po id (np. do odtworzenia zamrożonego arkusza próbnego). */
 export function practiceTaskById(id: string): PracticeTask | undefined {

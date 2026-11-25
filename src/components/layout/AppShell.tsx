@@ -4,6 +4,7 @@ import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, MotionConfig } from "motion/react";
+import CkeGate from "@/components/layout/CkeGate";
 import Countdown from "@/components/layout/Countdown";
 import GlowBackground from "@/components/layout/GlowBackground";
 import Icon, { type IconName } from "@/components/ui/Icon";
@@ -226,7 +227,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
             // krótko jak w systemowych przejściach Androida/iOS – przy szybkim przełączaniu zakładek nic nie „muli”
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            {children}
+            <CkeGate>{children}</CkeGate>
           </motion.div>
         </div>
 

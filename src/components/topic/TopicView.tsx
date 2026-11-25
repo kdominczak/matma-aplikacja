@@ -9,6 +9,8 @@ import FunctionPlot from "@/components/ui/FunctionPlot";
 import Icon from "@/components/ui/Icon";
 import MathText from "@/components/ui/MathText";
 import InlineCheck from "@/components/topic/InlineCheck";
+import { useCkeReady } from "@/components/layout/CkeGate";
+import { CardSkeleton } from "@/components/ui/Skeleton";
 import { DIFFICULTIES, getTopic, testQuestions } from "@/data/topics";
 import { hapticTap } from "@/lib/haptics";
 import { plural } from "@/lib/plural";
@@ -195,6 +197,10 @@ function endCheck(topic: Topic): QuizQuestion[] {
 
 /** Postęp w zadaniach działu (panel boczny na komputerze; na telefonie – zakładka „Zadania”). */
 function TaskSummary({ topic, progress, onOpen }: { topic: Topic; progress: Progress | null; onOpen: () => void }) {
+  // liczba zadań obejmuje zadania CKE – do ich wczytania szkielet (lekcja nie czeka na arkusze, a HTML z serwera
+  // i pierwszy render w przeglądarce muszą się zgadzać)
+  const ready = useCkeReady();
+  if (!ready) return <CardSkeleton className="hidden lg:flex" />;
   const { total, solved } = topicTaskProgress(topic, progress);
   return (
     <button onClick={onOpen} className="card hidden flex-col gap-3 p-5 text-left card-hover hover:border-brand/60 dark:hover:border-brand/40 lg:flex">
@@ -258,6 +264,12 @@ const LEVEL_STYLE = {
  * Trudność to tylko informacja; rozwiązywanie w trybie „Zadania” (brudnopis, kalkulator, wzory, punkty za otwarte).
  */
 function TopicTasks({ topic, progress }: { topic: Topic; progress: Progress | null }) {
+  const ready = useCkeReady();
+  if (!ready) return <CardSkeleton />;
+  return <TopicTasksReady topic={topic} progress={progress} />;
+}
+
+function TopicTasksReady({ topic, progress }: { topic: Topic; progress: Progress | null }) {
   const { total, solved, byDifficulty } = topicTaskProgress(topic, progress);
   return (
     <section className="flex flex-col gap-4">

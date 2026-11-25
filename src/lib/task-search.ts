@@ -1,5 +1,6 @@
 import { practiceTasks, topicsOfLevel, type PracticeTask } from "@/data/topics";
 import { foldText } from "@/lib/search";
+import { onCkeLoaded } from "@/data/cke/store";
 import type { Level, Topic } from "@/types/topic";
 
 export interface TaskHit {
@@ -24,6 +25,7 @@ export function plainTaskText(text: string): string {
 }
 
 const indexes = new Map<Level, { hit: TaskHit; text: string }[]>();
+onCkeLoaded(() => indexes.clear());
 
 function index(level: Level) {
   const cached = indexes.get(level);

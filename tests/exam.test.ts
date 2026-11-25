@@ -96,8 +96,8 @@ describe("źródło zadań arkusza", () => {
   });
 
   it("każdy arkusz CKE w aplikacji ma rok i sesję (inaczej źródło byłoby niepełne)", async () => {
-    const { EXAMS } = await import("@/data/exams");
-    const incomplete = EXAMS.filter((e) => e.kind === "cke" && (!e.year || !e.session)).map((e) => e.id);
+    const { allExams } = await import("@/data/exams");
+    const incomplete = allExams().filter((e) => e.kind === "cke" && (!e.year || !e.session)).map((e) => e.id);
     expect(incomplete).toEqual([]);
   });
 });

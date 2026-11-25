@@ -1,4 +1,4 @@
-import { isCkeTask } from "@/data/cke";
+import { isCkeTask } from "@/data/cke/store";
 import { practiceTasks, type PracticeTask } from "@/data/topics";
 import { levelState, type LevelState } from "@/lib/topic-progress";
 import type { Progress } from "@/types/progress";

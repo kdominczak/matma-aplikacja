@@ -1,4 +1,4 @@
-import { isCkeTask } from "@/data/cke";
+import { isCkeTask, onCkeLoaded } from "@/data/cke/store";
 import { extendedTopics, placementQuestions, practiceTasks, topics, type PracticeTask } from "@/data/topics";
 import type { BlueprintSlot, Section, TaskFormat } from "@/types/blueprint";
 import type { Difficulty, Level, Topic } from "@/types/topic";
@@ -67,6 +67,7 @@ export interface PoolTask {
 }
 
 const pools = new Map<Level, PoolTask[]>();
+onCkeLoaded(() => pools.clear());
 
 /**
  * Zadania, z których można składać arkusze (bez testu na start – to diagnoza).

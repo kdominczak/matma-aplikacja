@@ -1,4 +1,4 @@
-import { ckeTasksOfTopic } from "@/data/cke";
+import { ckeTasksOfTopic } from "@/data/cke/store";
 import type { ExamAttempt } from "@/types/exam";
 import type { Progress } from "@/types/progress";
 import type { Topic } from "@/types/topic";

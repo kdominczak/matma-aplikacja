@@ -1,5 +1,5 @@
 import { CURRENT_BLUEPRINTS } from "@/data/blueprints";
-import { CKE_SHEETS } from "@/data/cke";
+import { ckeSheets, onCkeLoaded } from "@/data/cke/store";
 import { MOCK_EXAMS, type FrozenExam } from "@/data/mock-exams";
 import { practiceTaskById } from "@/data/topics";
 import { blueprintLevel, DIFFICULTY_TOLERANCE, generateExam, parseExamCode, referenceExpected, type GeneratedExam } from "@/lib/exam-generator";
@@ -78,9 +78,15 @@ function mockExams(): ExamSheet[] {
  * Przykład wpisu: { id: "cke-2024-maj", kind: "cke", year: 2024, session: "maj", title: "Matura maj 2024", … , pdf: { … } }.
  * `year` i `session` są obowiązkowe – z nich powstaje oznaczenie źródła (examSource, taskSource; pilnuje tego test).
  */
-const CKE_EXAMS: ExamSheet[] = CKE_SHEETS;
+const MOCKS: ExamSheet[] = mockExams();
+let exams: ExamSheet[] | null = null;
+onCkeLoaded(() => (exams = null));
 
-export const EXAMS: ExamSheet[] = [...CKE_EXAMS, ...mockExams()];
+/** Wszystkie stałe arkusze: CKE (gdy już załadowane – src/data/cke/store.ts) i próbne. */
+export function allExams(): ExamSheet[] {
+  exams ??= [...ckeSheets(), ...MOCKS];
+  return exams;
+}
 
 /** Arkusz losowy z kodu (np. „26k3f9a”) – null, gdy kod jest niepoprawny. */
 export function randomExam(code: string): ExamSheet | null {
@@ -98,7 +104,7 @@ export function randomExam(code: string): ExamSheet | null {
 const randomCache = new Map<string, ExamSheet | null>();
 
 export function getExam(id: string): ExamSheet | undefined {
-  const fixed = EXAMS.find((exam) => exam.id === id);
+  const fixed = allExams().find((exam) => exam.id === id);
   if (fixed || !id.startsWith(RANDOM_PREFIX)) return fixed;
   const code = id.slice(RANDOM_PREFIX.length);
   if (!randomCache.has(code)) randomCache.set(code, randomExam(code));

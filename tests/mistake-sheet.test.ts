@@ -1,6 +1,6 @@
 // Arkusz poprawek z błędów: które zadania trafiają na kartkę, w jakiej kolejności i z jakiego okresu.
 import { describe, expect, it } from "vitest";
-import { EXAMS } from "@/data/exams";
+import { allExams } from "@/data/exams";
 import { allTopics, practiceTasks } from "@/data/topics";
 import { buildMistakeSheet, SHEET_MAX_OPEN, SHEET_MAX_TASKS } from "@/lib/mistake-sheet";
 import type { ExamAttempt, ExamTaskResult } from "@/types/exam";
@@ -87,7 +87,7 @@ describe("arkusz poprawek z błędów", () => {
   });
 
   it("błędy z arkuszy sumują się z pomyłkami; zadanie poprawione później w „Zadaniach” wypada", () => {
-    const exam = EXAMS.find((e) => e.kind === "probny")!;
+    const exam = allExams().find((e) => e.kind === "probny")!;
     const [a, b] = exam.tasks;
     const sheet = buildMistakeSheet(
       progress({
@@ -119,7 +119,7 @@ describe("arkusz poprawek z błędów", () => {
   });
 
   it("pomija pominięte zadania arkusza i nieznane arkusze", () => {
-    const exam = EXAMS.find((e) => e.kind === "probny")!;
+    const exam = allExams().find((e) => e.kind === "probny")!;
     const sheet = buildMistakeSheet(
       progress(),
       [attempt(exam.id, "2026-10-28T10:00:00.000Z", [{ taskId: exam.tasks[0].id, status: "skipped" }]), attempt("nie-ma", "2026-10-28T10:00:00.000Z", [{ taskId: "x" }])],
