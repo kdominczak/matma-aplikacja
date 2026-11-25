@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Page, PageHeader } from "@/components/layout/AppShell";
@@ -12,6 +12,8 @@ import { extendedTopics, practiceTasks, topics } from "@/data/topics";
 import { hapticTap } from "@/lib/haptics";
 import { useProgress } from "@/lib/progress";
 import { matchesQuery } from "@/lib/search";
+import { searchTasks, type TaskHit } from "@/lib/task-search";
+import MathText from "@/components/ui/MathText";
 import { masteredCount, recommendedLevel, topicLevels } from "@/lib/task-levels";
 import type { Progress } from "@/types/progress";
 import type { Category, Topic } from "@/types/topic";
@@ -39,6 +41,8 @@ export default function PracticeHub() {
   const [query, setQuery] = useState("");
   const { level } = useActiveLevel(progress);
   const needle = query.trim();
+  // treść zadań: od 3 znaków (krótsze zapytania pasują do setek zadań)
+  const taskResults = useMemo(() => (view === "zadania" ? searchTasks(needle, level) : { hits: [], total: 0 }), [needle, level, view]);
   // szukanie przeszukuje wszystkie kategorie – uczeń szuka działu po nazwie, nie po grupie
   const fits = (t: Topic) =>
     practiceTasks(t).length > 0 && (needle ? matchesQuery(`${t.title} ${t.category}`, needle) : category === "Wszystkie" || t.category === category);
@@ -102,7 +106,7 @@ export default function PracticeHub() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Szukaj działu, np. logarytmy"
+              placeholder="Szukaj działu lub zadania, np. trapez"
               enterKeyHint="search"
               className="min-h-11 w-full rounded-2xl border border-line bg-card py-2.5 pr-4 pl-10 text-ink placeholder:text-muted focus:border-brand focus:outline-none"
             />
@@ -123,9 +127,9 @@ export default function PracticeHub() {
               ))}
             </nav>
           )}
-          {needle && groups.every((g) => g.list.length === 0) && (
+          {needle && groups.every((g) => g.list.length === 0) && taskResults.total === 0 && (
             <p className="card p-5 text-center text-sm text-muted">
-              Nie ma działu „{query.trim()}”. Spróbuj innej nazwy albo zajrzyj do{" "}
+              Nie ma działu ani zadania „{query.trim()}”. Spróbuj innego słowa albo zajrzyj do{" "}
               <Link href="/wzory" className="font-bold text-brand">
                 wzorów
               </Link>
@@ -145,9 +149,55 @@ export default function PracticeHub() {
                 </div>
               </section>
             ))}
+
+          {taskResults.total > 0 && <TaskResults hits={taskResults.hits} total={taskResults.total} progress={progress} />}
         </>
       )}
     </Page>
+  );
+}
+
+/** Pierwszy akapit treści bez stałych poleceń CKE („Dokończ zdanie…”, „Oceń prawdziwość…”) – po nim uczeń poznaje zadanie. */
+function promptLead(prompt: string): string {
+  const paragraphs = prompt.split("\n\n");
+  return paragraphs.find((p) => !/^(Dokończ zdani|Oceń prawdziwość|Uzupełnij (zdani|tabel))/.test(p)) ?? paragraphs[0];
+}
+
+/** Zadania pasujące do zapytania – prowadzą prosto do zadania w dziale (`?zadanie=`). */
+function TaskResults({ hits, total, progress }: { hits: TaskHit[]; total: number; progress: Progress | null }) {
+  return (
+    <section className="flex flex-col gap-3" aria-label="Znalezione zadania">
+      <h2 className="text-xs font-extrabold uppercase tracking-widest text-brand">
+        Zadania z tym słowem: {total}
+        {total > hits.length ? ` (pokazujemy ${hits.length} – doprecyzuj)` : ""}
+      </h2>
+      <ul className="stagger grid grid-cols-1 gap-3 md:grid-cols-2">
+        {hits.map(({ task, topic, prompt, label }) => {
+          const record = progress?.practice[task.id];
+          const solved = record && record.points === record.maxPoints;
+          return (
+            <li key={task.id} className="min-w-0">
+              <Link
+                href={`/zadania/${topic.id}?zadanie=${encodeURIComponent(task.id)}`}
+                onClick={() => hapticTap()}
+                className="card flex h-full min-w-0 flex-col gap-2 overflow-hidden p-4 card-hover hover:border-brand/60 dark:hover:border-brand/40"
+              >
+                <p className="flex items-center gap-2 text-xs font-bold text-muted">
+                  <span className="min-w-0 truncate">
+                    {topic.title}
+                    {label?.startsWith("Matura CKE") || label?.startsWith("CKE") ? ` · ${label.replace(/^(Matura )?CKE · /, "CKE · ")}` : ""}
+                  </span>
+                  {solved && <Icon name="checkCircle" className="h-4 w-4 shrink-0 text-good" />}
+                </p>
+                <div className="line-clamp-3 text-sm text-body">
+                  <MathText text={promptLead(prompt)} />
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
