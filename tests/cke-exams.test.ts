@@ -397,6 +397,27 @@ describe("próbna matura rozszerzona kwiecień 2020 (formuła 2015) – klucz i 
   });
 });
 
+describe("test diagnostyczny rozszerzony marzec 2021 (formuła 2015) – klucz i wyniki", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2021-marzec-diagnostyczna-r")!;
+
+  it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
+    expect(isFormula2015(exam)).toBe(true);
+    expect(exam.tasks.reduce((s, t) => s + t.points, 0)).toBe(50);
+    expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("CCCB");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("5", "220")).toBe("correct");
+    expect(accepts("7", "7π/8; π/8")).toBe("correct");
+    expect(accepts("9", "45; 120; 135; 60")).toBe("correct");
+    expect(accepts("10", "0")).toBe("correct");
+    expect(accepts("11", "4√3/13")).toBe("correct");
+    expect(accepts("12", "-36; 144; 324; 504")).toBe("correct");
+    expect(accepts("13", "1+√2; 1; 1-√2")).toBe("correct");
+    expect(accepts("14", "(√2; 2)")).toBe("correct");
+    expect(accepts("15", "3; 1/9; 4/3")).toBe("correct");
+    expect(accepts("15", "3; 1/9; 1")).not.toBe("correct");
+  });
+});
+
 describe("matura rozszerzona maj 2022 (formuła 2015) – klucz i wyniki", () => {
   const exam = EXAMS.find((e) => e.id === "cke-2022-maj-r")!;
 
