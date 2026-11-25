@@ -108,6 +108,21 @@ function PlanCard({ progress, plan }: { progress: Progress | null; plan: DailyPl
       </h2>
       {plan?.focus && !done && <p className="relative mt-1 text-sm text-muted">{focusLine(plan.focus)}</p>}
       {done && <p className="relative mt-1 text-sm text-muted">Jutro czekają powtórki i nowy dział. Masz jeszcze chwilę? Zrób kolejną rundę.</p>}
+      {plan?.finalDays && (
+        <div className="relative mt-4 flex flex-col gap-2 rounded-2xl border border-brand/40 bg-brand-soft/60 p-3 sm:flex-row sm:items-center">
+          <p className="min-w-0 flex-1 text-sm text-body">
+            <strong className="text-ink">Finisz – {plan.finalDays} {plural(plan.finalDays, "dzień", "dni", "dni")} do matury.</strong> Plan stawia na powtórki i
+            zadania z różnych działów. Co 2–3 dni rozwiąż cały arkusz na czas.
+          </p>
+          <Link
+            href="/arkusze"
+            onClick={() => hapticTap()}
+            className="press flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-line bg-card px-3 text-sm font-bold text-ink hover:border-brand/60"
+          >
+            <Icon name="clock" className="h-4 w-4" /> Arkusz na czas
+          </Link>
+        </div>
+      )}
 
       {plan && !done && (
         <ul className="relative mt-4 flex flex-wrap gap-2 text-xs font-bold">
@@ -126,7 +141,7 @@ function PlanCard({ progress, plan }: { progress: Progress | null; plan: DailyPl
           {plan.mix && mixCount > 0 && (
             <li className="flex items-center gap-1.5 rounded-full bg-subtle px-3 py-1.5 text-body">
               <Icon name="shapes" className="h-3.5 w-3.5" />
-              {mixCount} dla odmiany: {plan.mix.title}
+              {plan.finalDays ? `${mixCount} z różnych działów` : `${mixCount} dla odmiany: ${plan.mix.title}`}
             </li>
           )}
         </ul>

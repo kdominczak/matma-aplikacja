@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { allQuestionRefs, findQuestion, getTopic } from "@/data/topics";
 import { topicsForGoal } from "@/lib/goal";
-import { buildPlan, longestPlanStreak, MAX_REVIEWS, planStreak, rankTopics, topicMastery } from "@/lib/planner";
+import { buildPlan, finalDaysLeft, longestPlanStreak, MAX_REVIEWS, planStreak, rankTopics, topicMastery } from "@/lib/planner";
 import { dueReviews, REVIEW_INTERVALS, scheduleReview } from "@/lib/reviews";
 import { mergeProgress } from "@/lib/progress-merge";
 import type { Progress, ReviewItem } from "@/types/progress";
@@ -140,6 +140,27 @@ describe("plan na dziś", () => {
     expect(plan.reviewCount).toBe(MAX_REVIEWS);
     expect(plan.items.slice(0, MAX_REVIEWS).every((i) => i.kind === "review" && i.question.label?.startsWith("Powtórka"))).toBe(true);
     expect(plan.items.slice(MAX_REVIEWS).some((i) => i.kind === "review")).toBe(false);
+  });
+
+  it("finisz (ostatnie 14 dni): więcej powtórek i przeplatanie z dwóch działów", () => {
+    expect(finalDaysLeft(TODAY)).toBeNull();
+    expect(finalDaysLeft("2027-04-21")).toBe(14);
+    expect(finalDaysLeft("2027-05-04")).toBe(1);
+    expect(finalDaysLeft("2027-05-05")).toBeNull(); // dzień matury
+    expect(finalDaysLeft("2027-04-28", "rozszerzony")).toBe(13);
+
+    const FINAL = "2027-04-28";
+    const ids = allQuestionRefs()
+      .filter((r) => !r.question.id.startsWith("start-"))
+      .slice(0, 12)
+      .map((r) => r.question.id);
+    const reviews = Object.fromEntries(ids.map((id) => [id, { box: 0, due: "2027-04-01" }]));
+    const plan = buildPlan(progress({ reviews }), FINAL);
+    expect(plan.finalDays).toBe(7);
+    expect(plan.reviewCount).toBeGreaterThan(MAX_REVIEWS);
+    const mixTopics = new Set(plan.items.filter((i) => i.kind === "mix").map((i) => i.topic.id));
+    expect(mixTopics.size).toBe(2);
+    expect(buildPlan(progress(), TODAY).finalDays).toBeNull();
   });
 
   it("ten sam dzień = ten sam plan; kolejna runda = inne zadania", () => {

@@ -8,6 +8,7 @@ import { dayKey, parseDay, testKey } from "@/lib/stats";
 import type { Progress } from "@/types/progress";
 import type { QuizQuestion } from "@/types/quiz";
 import { levelTarget } from "@/lib/level";
+import { daysToMatura } from "@/lib/matura";
 import type { Difficulty, FormulaGroup, Level, Topic } from "@/types/topic";
 
 export { topicMastery };
@@ -22,6 +23,13 @@ export { topicMastery };
 export const MAX_REVIEWS = 5;
 const FOCUS_COUNT = 5;
 const MIX_COUNT = 2;
+/**
+ * Finisz – ostatnie dni przed maturą: więcej powtórek (utrwalanie zamiast nowego materiału) i przeplatanie z dwóch
+ * działów zamiast jednego (jak na arkuszu: typ zadania trzeba rozpoznać bez podpowiedzi „to jest z działu X”).
+ */
+export const FINAL_DAYS = 14;
+const FINAL_MAX_REVIEWS = 8;
+const FINAL_MIX_TOPICS = 2;
 /** Docelowa długość sesji – brakujące powtórki uzupełniamy zadaniami z działu dnia. */
 const SESSION_SIZE = 10;
 const MINUTES_PER_TASK = 1.5;
@@ -55,6 +63,14 @@ export interface DailyPlan {
   mix: Topic | null;
   minutes: number;
   formulaGroups: FormulaGroup[];
+  /** Dni do matury danego poziomu, gdy trwa finisz (1–14); poza nim null. */
+  finalDays: number | null;
+}
+
+/** Dni do matury, gdy trwa finisz (w dniu matury i dalej – null, tak jak przed finiszem). */
+export function finalDaysLeft(today: string, level: Level = "podstawowy"): number | null {
+  const days = daysToMatura(parseDay(today).getTime(), level);
+  return days >= 1 && days <= FINAL_DAYS ? days : null;
 }
 
 /** Pierwszy poziom, którego uczeń jeszcze nie opanował (opanowany dział – najtrudniejszy, na utrzymanie formy). */
@@ -134,10 +150,11 @@ export function buildPlan(progress: Progress, today = dayKey(), level: Level = "
   const round = progress.planDays[today] ?? 0;
   const random = seededRandom(`${today}/${round}`);
   const used = new Set<string>();
+  const finalDays = finalDaysLeft(today, level);
 
   const reviews: PlanItem[] = [];
   for (const id of dueReviews(progress, today)) {
-    if (reviews.length >= MAX_REVIEWS) break;
+    if (reviews.length >= (finalDays ? FINAL_MAX_REVIEWS : MAX_REVIEWS)) break;
     const ref = findQuestion(id);
     if (!ref) continue;
     used.add(id);
@@ -146,7 +163,12 @@ export function buildPlan(progress: Progress, today = dayKey(), level: Level = "
 
   const ranked = rankTopics(progress, today, level);
   const focusTopic = ranked[0]?.topic;
-  const mixTopic = ranked.find((r) => r.topic !== focusTopic)?.topic ?? null;
+  const mixTopics = ranked
+    .filter((r) => r.topic !== focusTopic)
+    .slice(0, finalDays ? FINAL_MIX_TOPICS : 1)
+    .map((r) => r.topic);
+  const mixTopic = mixTopics[0] ?? null;
+  const mixCount = MIX_COUNT * mixTopics.length;
   const items = [...reviews];
   let focus: PlanFocus | null = null;
 
@@ -167,14 +189,14 @@ export function buildPlan(progress: Progress, today = dayKey(), level: Level = "
       answered,
       correct,
     };
-    const want = Math.max(FOCUS_COUNT, SESSION_SIZE - reviews.length - MIX_COUNT);
+    const want = finalDays ? Math.max(MIX_COUNT, SESSION_SIZE - reviews.length - mixCount) : Math.max(FOCUS_COUNT, SESSION_SIZE - reviews.length - mixCount);
     for (const ref of pick(levelRefs(focusTopic, difficulty), want, used, random, progress)) {
       used.add(ref.question.id);
       items.push({ question: ref.question, topic: ref.topic, difficulty: ref.difficulty, kind: "focus" });
     }
   }
-  if (mixTopic) {
-    for (const ref of pick(levelRefs(mixTopic, nextLevel(progress, mixTopic)), MIX_COUNT, used, random, progress)) {
+  for (const topic of mixTopics) {
+    for (const ref of pick(levelRefs(topic, nextLevel(progress, topic)), MIX_COUNT, used, random, progress)) {
       used.add(ref.question.id);
       items.push({ question: ref.question, topic: ref.topic, difficulty: ref.difficulty, kind: "mix" });
     }
@@ -190,6 +212,7 @@ export function buildPlan(progress: Progress, today = dayKey(), level: Level = "
     mix: items.some((i) => i.kind === "mix") ? mixTopic : null,
     minutes: Math.max(1, Math.round(items.length * MINUTES_PER_TASK)),
     formulaGroups: involved.map(formulaGroup).filter((g) => g.formulas.length > 0),
+    finalDays,
   };
 }
 
