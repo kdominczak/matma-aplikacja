@@ -385,9 +385,17 @@ export function readIntervals(answer: string): Interval[] | null {
     .replace(/\.$/, "");
   if (!text) return null;
   // „U” z klawiatury tylko między przedziałami; „lub” / „∨” – między nierównościami („x < −2 lub x > 1”)
-  const parts = text.split(/∪|lub|∨|(?<=[\])⟩>])u(?=[[(⟨<])/);
+  const parts = text.split(/∪|lub|∨|(?<=[\])⟩>}])u(?=[[(⟨<{])/);
   const out: Interval[] = [];
   for (const part of parts) {
+    // zbiór pojedynczych liczb w sumie („(−5, −4) ∪ {0} ∪ (4, 5)”) – każda jako przedział [a, a]
+    const set = part.match(/^\{(.+)\}$/);
+    if (set) {
+      const values = set[1].split(";").map(boundValue);
+      if (values.some((v) => v === null || !Number.isFinite(v))) return null;
+      for (const v of values as number[]) out.push({ lo: { value: v, closed: true }, hi: { value: v, closed: true } });
+      continue;
+    }
     const found = bracketInterval(part) ?? inequalityInterval(part);
     if (!found) return null;
     out.push(found);

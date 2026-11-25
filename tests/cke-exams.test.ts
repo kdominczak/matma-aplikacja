@@ -291,6 +291,27 @@ describe("test diagnostyczny CKE grudzień 2022 (formuła 2023, 46 pkt) – kluc
   });
 });
 
+describe("test diagnostyczny CKE grudzień 2022 – poziom rozszerzony – wyniki z „Zasad oceniania”", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2022-grudzien-diagnostyczna-r")!;
+
+  it("wyniki zadań otwartych", () => {
+    expect(isFormula2015(exam)).toBe(false);
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("1", "4,5")).toBe("correct");
+    expect(accepts("2.1", "<0; 9/4>")).toBe("correct");
+    expect(accepts("2.2", "(-5, -4) ∪ {0} ∪ (4, 5)")).toBe("correct");
+    expect(accepts("2.2", "(-5, -4) ∪ (4, 5)")).not.toBe("correct");
+    expect(accepts("4", "0,68")).toBe("correct");
+    expect(accepts("5", "5π/6; 2π/3; 11π/6; 4π/3")).toBe("correct");
+    expect(accepts("7", "495; 38,50")).toBe("correct");
+    expect(accepts("8", "<-3; -2) ∪ (2; 2,5>")).toBe("correct");
+    expect(accepts("9", "(20/7; 4)")).toBe("correct");
+    expect(accepts("10", "27√10/100")).toBe("correct");
+    expect(accepts("11", "44,2368; 27,36")).toBe("correct");
+    expect(accepts("12", "9/√2; 54")).toBe("correct");
+  });
+});
+
 describe("test diagnostyczny CKE grudzień 2023 (formuła 2023, 46 pkt) – klucz z „Zasad oceniania”", () => {
   const exam = EXAMS.find((e) => e.id === "cke-2023-grudzien-diagnostyczna")!;
 

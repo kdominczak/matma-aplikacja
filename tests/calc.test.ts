@@ -95,6 +95,15 @@ describe("przedziały w odpowiedziach (zadania typu „zbiór rozwiązań”)", 
     expect(matchesAnswer("x ≤ -2 ∨ x ≥ 8/3", ["(-∞, -2] ∪ [8/3, +∞)"])).toBe(true);
     expect(matchesAnswer("x < -2,5 lub x > 2", ["(-∞, -5/2) ∪ (1, +∞)"])).toBe(false);
   });
+
+  it("zbiór pojedynczych liczb w sumie przedziałów („∪ {0} ∪”)", () => {
+    const key = ["(-5, -4) ∪ {0} ∪ (4, 5)"];
+    expect(matchesAnswer("(-5; -4) u {0} u (4; 5)", key)).toBe(true);
+    expect(matchesAnswer("{0} ∪ (4, 5) ∪ (-5, -4)", key)).toBe(true);
+    expect(matchesAnswer("(-5, -4) ∪ (4, 5)", key)).toBe(false);
+    expect(matchesAnswer("(-5, -4) ∪ {1} ∪ (4, 5)", key)).toBe(false);
+    expect(formatIntervals(readIntervals("{1; 3}")!)).toBe("[1; 1] ∪ [3; 3]");
+  });
 });
 
 describe("granica nieskończona jako wynik", () => {
