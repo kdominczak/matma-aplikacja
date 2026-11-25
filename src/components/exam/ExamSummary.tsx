@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import FunctionPlot from "@/components/ui/FunctionPlot";
@@ -12,6 +12,7 @@ import { examSource } from "@/data/exams";
 import { findQuestion, type PracticeTask } from "@/data/topics";
 import { challengeOutcome } from "@/lib/challenge";
 import { formatDuration, formatPicks, PASS_PERCENT, taskFigure, taskNumber, taskPrompt, useExamAttempts } from "@/lib/exam";
+import { topicBreakdown } from "@/lib/exam-topics";
 import { hapticTap } from "@/lib/haptics";
 import { displayKey } from "@/lib/options";
 import { addMistakes } from "@/lib/progress";
@@ -146,6 +147,8 @@ export default function ExamSummary({ exam, attempt, challenge, onRetry }: { exa
             )}
           </section>
         )}
+
+        <TopicResults exam={exam} results={attempt.results} />
 
         <section className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -315,5 +318,65 @@ export default function ExamSummary({ exam, attempt, challenge, onRetry }: { exa
       {sharing && <ShareResultSheet exam={exam} attempt={attempt} onClose={() => setSharing(false)} />}
       {explain && <ExplainSheet question={explain.task.question} chosen={explain.chosen} onClose={() => setExplain(null)} />}
     </div>
+  );
+}
+
+const TOPICS_SHOWN = 5;
+
+/** Wynik w działach – od działu z największą stratą punktów, z przejściem do zadań z tego działu. */
+function TopicResults({ exam, results }: { exam: ExamSheet; results: ExamTaskResult[] }) {
+  const [all, setAll] = useState(false);
+  const rows = useMemo(() => topicBreakdown(exam, results), [exam, results]);
+  if (rows.length < 2) return null;
+  const shown = all ? rows : rows.slice(0, TOPICS_SHOWN);
+
+  return (
+    <section className="card flex flex-col gap-3 p-5">
+      <div>
+        <h2 className="text-xl font-extrabold text-ink">Wynik w działach</h2>
+        <p className="mt-1 text-sm text-muted">Najpierw działy z największą stratą punktów – tam powtórka da najwięcej.</p>
+      </div>
+      <ul className="stagger flex flex-col gap-3">
+        {shown.map((row) => {
+          const lost = row.maxPoints - row.points;
+          const percent = row.maxPoints > 0 ? Math.round((row.points / row.maxPoints) * 100) : 0;
+          return (
+            <li key={row.topic.id} className="flex items-center gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className="truncate text-sm font-bold text-ink">
+                    <MathText text={row.topic.title} />
+                  </p>
+                  <p className="shrink-0 text-xs font-bold text-muted tabular-nums">
+                    {row.points}/{row.maxPoints} pkt
+                  </p>
+                </div>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-subtle">
+                  <div className={`bar-grow h-full rounded-full ${lost === 0 ? "bg-good" : "bg-brand"}`} style={{ width: `${percent}%` }} />
+                </div>
+              </div>
+              {lost > 0 ? (
+                <Link
+                  href={`/zadania/${row.topic.id}`}
+                  className="press flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-line bg-card px-3 text-sm font-bold text-ink hover:border-brand/60"
+                  aria-label={`Poćwicz dział: ${row.topic.title}`}
+                >
+                  Poćwicz <Icon name="arrow" className="h-3.5 w-3.5" />
+                </Link>
+              ) : (
+                <span className="flex min-h-11 shrink-0 items-center gap-1 px-3 text-sm font-bold text-good">
+                  <Icon name="check" className="h-4 w-4" /> Komplet
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {rows.length > TOPICS_SHOWN && (
+        <button onClick={() => setAll((v) => !v)} className="min-h-11 self-start text-sm font-bold text-brand">
+          {all ? "Pokaż mniej" : `Pokaż wszystkie działy (${rows.length})`}
+        </button>
+      )}
+    </section>
   );
 }

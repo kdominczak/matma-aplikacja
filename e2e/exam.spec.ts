@@ -43,6 +43,14 @@ test("„Pomiń” w sprawdzaniu – wynik tylko z wyników końcowych", async (
   await page.getByRole("button", { name: "Zakończ i sprawdź" }).click();
   await page.getByRole("button", { name: "Pomiń – licz tylko wyniki końcowe" }).click();
   await expect(page.getByText(/0\/\d+ pkt/).first()).toBeVisible();
+
+  // wynik w działach: „Poćwicz” prowadzi do zadań z działu
+  const topics = page.getByRole("heading", { name: "Wynik w działach" });
+  await expect(topics).toBeVisible();
+  await topics.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "screenshots/arkusz-wynik-dzialy.png" });
+  await page.getByRole("link", { name: /^Poćwicz dział:/ }).first().click();
+  await expect(page).toHaveURL(/\/zadania\/[a-z-]+\/?$/);
 });
 
 // ── Ocena ze zdjęcia (Premium) – serwer podstawiony w przeglądarce, prawdziwa baza i Groq nietknięte ──
