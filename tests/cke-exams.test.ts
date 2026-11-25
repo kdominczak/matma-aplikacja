@@ -378,6 +378,25 @@ describe("matura podstawowa maj 2015 (formuła 2015) – klucz wersji I", () => 
   });
 });
 
+describe("matura rozszerzona maj 2018 (formuła 2015) – klucz i wyniki", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2018-maj-r")!;
+
+  it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
+    expect(isFormula2015(exam)).toBe(true);
+    expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("ABCD");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("5", "166")).toBe("correct");
+    expect(accepts("6", "1/6; √3/36-1")).toBe("correct");
+    expect(accepts("9", "5/14")).toBe("correct");
+    expect(accepts("10", "9√106/106")).toBe("correct");
+    expect(accepts("11", "2π/3; 0; 11π/18; 7π/18")).toBe("correct");
+    expect(accepts("12", "(-∞; -3) u (0,6; 0,75)")).toBe("correct");
+    expect(accepts("13", "15")).toBe("correct");
+    expect(accepts("14", "-3,4; 6,2; -3; -13/3")).toBe("correct");
+    expect(accepts("15", "1")).toBe("correct");
+  });
+});
+
 describe("matura rozszerzona maj 2019 (formuła 2015) – klucz i wyniki", () => {
   const exam = EXAMS.find((e) => e.id === "cke-2019-maj-r")!;
 
