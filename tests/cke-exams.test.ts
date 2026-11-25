@@ -378,6 +378,25 @@ describe("matura podstawowa maj 2015 (formuła 2015) – klucz wersji I", () => 
   });
 });
 
+describe("próbna matura rozszerzona kwiecień 2020 (formuła 2015) – klucz i wyniki", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2020-kwiecien-probna-r")!;
+
+  it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
+    expect(isFormula2015(exam)).toBe(true);
+    expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("DCAB");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("5", "096")).toBe("correct");
+    expect(accepts("5", "0,96")).toBe("correct");
+    expect(accepts("9", "22/1399680")).toBe("correct");
+    expect(accepts("10", "3")).toBe("correct");
+    expect(accepts("11", "2048π/3")).toBe("correct");
+    expect(accepts("12", "72")).toBe("correct");
+    expect(accepts("13", "12; 9")).toBe("correct");
+    expect(accepts("14", "<-0,25; 0) u (2; ∞)")).toBe("correct");
+    expect(accepts("15", "22/9; 42592/243")).toBe("correct");
+  });
+});
+
 describe("matura rozszerzona maj 2022 (formuła 2015) – klucz i wyniki", () => {
   const exam = EXAMS.find((e) => e.id === "cke-2022-maj-r")!;
 

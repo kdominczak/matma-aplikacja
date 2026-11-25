@@ -10,6 +10,7 @@ import TaskScratch from "@/components/scratch/TaskScratch";
 import FormulaList from "@/components/topic/FormulaList";
 import BottomSheet from "@/components/ui/BottomSheet";
 import FunctionPlot from "@/components/ui/FunctionPlot";
+import TaskImage from "@/components/ui/TaskImage";
 import Icon from "@/components/ui/Icon";
 import MathText from "@/components/ui/MathText";
 import { isCkeTask } from "@/data/cke";
@@ -334,6 +335,7 @@ export default function TaskSession({ title, exitHref, exitLabel, tasks: session
                 <FunctionPlot plot={figure} />
               </div>
             )}
+            {task.kind === "open" && task.task.image && <TaskImage src={task.task.image} />}
             {hints.length > 0 && (
               <div className="mt-4">
                 {state.hints < hints.length && (

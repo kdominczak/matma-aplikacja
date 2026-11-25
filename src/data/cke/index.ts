@@ -29,6 +29,7 @@ import { CKE_2015_MAJ_R, TOPICS_2015_MAJ_R } from "@/data/cke/matura-2015-maj-ro
 import { CKE_2020_CZERWIEC_R, TOPICS_2020_CZERWIEC_R } from "@/data/cke/matura-2020-czerwiec-rozszerzona";
 import { CKE_2021_MAJ_R, TOPICS_2021_MAJ_R } from "@/data/cke/matura-2021-maj-rozszerzona";
 import { CKE_2022_MAJ_R, TOPICS_2022_MAJ_R } from "@/data/cke/matura-2022-maj-rozszerzona";
+import { CKE_2020_KWIECIEN_PROBNA_R, TOPICS_2020_KWIECIEN_PROBNA_R } from "@/data/cke/matura-2020-kwiecien-probna-rozszerzona";
 import { CKE_HELP } from "@/data/cke/podpowiedzi";
 import type { PracticeTask } from "@/data/topics";
 import type { ExamSheet } from "@/types/exam";
@@ -37,7 +38,7 @@ import type { ExamSheet } from "@/types/exam";
 // Pliki arkuszy importują z `@/data/topics` tylko typy – ten moduł może więc czytać `src/data/topics/index.ts`
 // (zadania CKE w zakładce „Zadania”) bez zapętlenia importów.
 
-export const CKE_SHEETS: ExamSheet[] = [CKE_2026_MAJ, CKE_2026_MAJ_R, CKE_2026_MARZEC_PROBNA, CKE_2025_MAJ, CKE_2025_MAJ_R, CKE_2024_MAJ, CKE_2024_MAJ_R, CKE_2023_MAJ, CKE_2023_MAJ_R, CKE_2022_MAJ, CKE_2021_MAJ, CKE_2020_CZERWIEC, CKE_2022_MARZEC_POKAZOWA, CKE_2022_WRZESIEN_DIAGNOSTYCZNA, CKE_2022_MARZEC_POKAZOWA_R, CKE_2019_MAJ, CKE_2018_MAJ, CKE_2017_MAJ, CKE_2016_MAJ, CKE_2015_MAJ, CKE_2023_MAJ_F2015, CKE_2021_MARZEC_DIAGNOSTYCZNA, CKE_2020_KWIECIEN_PROBNA, CKE_2019_MAJ_R, CKE_2018_MAJ_R, CKE_2017_MAJ_R, CKE_2016_MAJ_R, CKE_2015_MAJ_R, CKE_2020_CZERWIEC_R, CKE_2021_MAJ_R, CKE_2022_MAJ_R];
+export const CKE_SHEETS: ExamSheet[] = [CKE_2026_MAJ, CKE_2026_MAJ_R, CKE_2026_MARZEC_PROBNA, CKE_2025_MAJ, CKE_2025_MAJ_R, CKE_2024_MAJ, CKE_2024_MAJ_R, CKE_2023_MAJ, CKE_2023_MAJ_R, CKE_2022_MAJ, CKE_2021_MAJ, CKE_2020_CZERWIEC, CKE_2022_MARZEC_POKAZOWA, CKE_2022_WRZESIEN_DIAGNOSTYCZNA, CKE_2022_MARZEC_POKAZOWA_R, CKE_2019_MAJ, CKE_2018_MAJ, CKE_2017_MAJ, CKE_2016_MAJ, CKE_2015_MAJ, CKE_2023_MAJ_F2015, CKE_2021_MARZEC_DIAGNOSTYCZNA, CKE_2020_KWIECIEN_PROBNA, CKE_2019_MAJ_R, CKE_2018_MAJ_R, CKE_2017_MAJ_R, CKE_2016_MAJ_R, CKE_2015_MAJ_R, CKE_2020_CZERWIEC_R, CKE_2021_MAJ_R, CKE_2022_MAJ_R, CKE_2020_KWIECIEN_PROBNA_R];
 
 /**
  * Dział każdego zadania (numer z arkusza → id działu). Zadania „wybór” i dowody też mają dział (porządek),
@@ -45,6 +46,7 @@ export const CKE_SHEETS: ExamSheet[] = [CKE_2026_MAJ, CKE_2026_MAJ_R, CKE_2026_M
  * Działy rozszerzenia (`rz-…`) tylko dla arkuszy rozszerzonych; zadanie z podstawy w arkuszu rozszerzonym – dział podstawy.
  */
 const TOPICS: Record<string, Record<string, string>> = {
+  "cke-2020-kwiecien-probna-r": TOPICS_2020_KWIECIEN_PROBNA_R,
   "cke-2022-maj-r": TOPICS_2022_MAJ_R,
   "cke-2021-maj-r": TOPICS_2021_MAJ_R,
   "cke-2020-czerwiec-r": TOPICS_2020_CZERWIEC_R,

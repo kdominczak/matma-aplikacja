@@ -14,6 +14,7 @@ import BottomSheet from "@/components/ui/BottomSheet";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import ErrorState from "@/components/ui/ErrorState";
 import FunctionPlot from "@/components/ui/FunctionPlot";
+import TaskImage from "@/components/ui/TaskImage";
 import Icon from "@/components/ui/Icon";
 import { revealAboveKeyboard } from "@/lib/keyboard";
 import MathText from "@/components/ui/MathText";
@@ -391,6 +392,7 @@ function ExamInProgress({
                 <FunctionPlot plot={figure} />
               </div>
             )}
+            {task.kind === "open" && task.task.image && <TaskImage src={task.task.image} />}
           </section>
 
           <div className="flex flex-col gap-4 max-lg:order-2">

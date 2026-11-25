@@ -35,6 +35,8 @@ export interface OpenQuestion {
   id: string;
   prompt: string;
   figure?: Plot;
+  /** Wycinek rysunku z PDF arkusza CKE (`/public/cke/…`), gdy nie da się go wiernie odtworzyć w `Plot`. */
+  image?: string;
   /** Maks. liczba punktów – suma punktów kroków w `solution`. */
   points: number;
   /** Akceptowane wyniki końcowe; kilka wartości oddziel średnikiem („-2;3”), dozwolone ułamki („3/2”). */

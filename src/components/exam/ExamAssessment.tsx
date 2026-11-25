@@ -3,6 +3,7 @@
 import { useState } from "react";
 import PhotoGrading from "@/components/exam/PhotoGrading";
 import FunctionPlot from "@/components/ui/FunctionPlot";
+import TaskImage from "@/components/ui/TaskImage";
 import Icon from "@/components/ui/Icon";
 import MathText from "@/components/ui/MathText";
 import type { PracticeTask } from "@/data/topics";
@@ -143,6 +144,7 @@ function AssessCard({
           <FunctionPlot plot={task.task.figure} />
         </div>
       )}
+      {task.task.image && <TaskImage src={task.task.image} />}
       {task.task.answers.length > 0 && (
         <p className="text-sm text-body">
           Twój wynik: <strong className="text-ink">{result.given ?? "– (brak)"}</strong> · poprawny:{" "}
