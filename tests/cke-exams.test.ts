@@ -378,6 +378,24 @@ describe("matura podstawowa maj 2015 (formuła 2015) – klucz wersji I", () => 
   });
 });
 
+describe("matura rozszerzona czerwiec 2020 (formuła 2015) – klucz i wyniki", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2020-czerwiec-r")!;
+
+  it("zamknięte 1–4, kodowane 5 i wyniki otwartych", () => {
+    expect(exam.tasks.flatMap((t) => (t.kind === "closed" ? [t.question.correct] : [])).join("")).toBe("BCAB");
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("5", "955")).toBe("correct");
+    expect(accepts("6", "(-2; -1) u (3; 4)")).toBe("correct");
+    expect(accepts("9", "5π/6; π/6")).toBe("correct");
+    expect(accepts("10", "3")).toBe("correct");
+    expect(accepts("11", "0,25; -1,8")).toBe("correct");
+    expect(accepts("12", "10; 9; 153")).toBe("correct");
+    expect(accepts("13", "12960")).toBe("correct");
+    expect(accepts("14", "624")).toBe("correct");
+    expect(accepts("15", "6; 10")).toBe("correct");
+  });
+});
+
 describe("matura rozszerzona maj 2015 (formuła 2015) – klucz i wyniki", () => {
   const exam = EXAMS.find((e) => e.id === "cke-2015-maj-r")!;
 
