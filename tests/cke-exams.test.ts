@@ -16,7 +16,8 @@ const maxPoints = (exam: (typeof CKE)[number]) => {
   // formuła 2015: 2021–2022 – 45 pkt (okrojone wymagania), maj 2023 dla starszej podstawy – 46, wcześniej 50
   if (isFormula2015(exam)) return year === 2023 ? 46 : year === 2021 || year === 2022 ? 45 : 50;
   // formuła 2023: arkusze z lat 2023–2024 (także pokazowe i diagnostyczne z 2022) – 46 pkt, od 2025 – 50
-  return year >= 2025 ? 50 : 46;
+  // (test diagnostyczny z grudnia 2024 ma już układ matury 2025)
+  return year >= 2025 || (year === 2024 && exam.session === "grudzień") ? 50 : 46;
 };
 /** Formuła 2015: 170 min na poziomie podstawowym; formuła 2023 – 180. */
 const duration = (exam: (typeof CKE)[number]) => (exam.level === "podstawowy" && isFormula2015(exam) ? 170 : 180);
@@ -226,6 +227,37 @@ describe("próbna matura CKE marzec 2026 – klucz z „Zasad oceniania”", () 
     expect(accepts("17", "-√6")).toBe("correct");
     expect(accepts("24", "-1; 3; 25")).toBe("correct");
     expect(accepts("26", "96√3")).toBe("correct");
+  });
+});
+
+describe("test diagnostyczny CKE grudzień 2024 (formuła 2023, 50 pkt) – klucz z „Zasad oceniania”", () => {
+  const exam = EXAMS.find((e) => e.id === "cke-2024-grudzien-diagnostyczna")!;
+
+  it("zamknięte i P/F, wybór, wyniki otwartych", () => {
+    expect(exam.series).toBe("diagnostyczna");
+    expect(exam.tasks.reduce((s, t) => s + t.points, 0)).toBe(50);
+    const key = Object.fromEntries(exam.tasks.flatMap((t, i) => (t.kind === "closed" ? [[taskNumber(exam, i), t.question.correct]] : [])));
+    expect(key).toEqual({
+      "1": "B", "2": "A", "4": "D", "5": "B", "6": "B", "7": "A", "11": "B", "12.1": "D", "12.3": "C", "13": "C", "14": "C",
+      "15": "D", "16": "C", "17.1": "D", "17.2": "A", "18": "A", "20": "B", "21": "A", "22": "B", "23": "C", "24": "B",
+      "25": "D", "27": "B",
+    });
+    const c = exam.tasks[exam.numbers!.indexOf("12.2")];
+    expect(c.kind === "choice" && c.choice.blanks[0].answer).toEqual(["B", "D"]);
+    const accepts = (n: string, input: string) => scoreTask(exam.tasks[exam.numbers!.indexOf(n)], { kind: "open", input }, 1).status;
+    expect(accepts("8", "-6")).toBe("correct");
+    expect(accepts("9", "<-1; 7>")).toBe("correct");
+    expect(accepts("10.1", "(-4; 4>")).toBe("correct");
+    expect(accepts("10.2", "[-1, 3]")).toBe("correct");
+    expect(accepts("10.3", "(1, 3)")).toBe("correct");
+    expect(accepts("10.4", "(-4, -2]")).toBe("correct");
+    expect(accepts("19", "22,14")).toBe("correct");
+    expect(accepts("19", "22.14")).toBe("correct");
+    expect(accepts("26", "120")).toBe("correct");
+    expect(accepts("28", "11/24")).toBe("correct");
+    expect(accepts("29.1", "6,38")).toBe("correct");
+    expect(accepts("29.2", "6,5")).toBe("correct");
+    expect(accepts("30", "24/13")).toBe("correct");
   });
 });
 
