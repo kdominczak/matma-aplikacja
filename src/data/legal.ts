@@ -11,7 +11,8 @@ export const LEGAL = {
   /** Administrator danych (współadministratorzy): imiona i nazwiska albo nazwa firmy. */
   controller: "Kacper Domińczak i Oskar Piskulak",
   /** Adres do korespondencji administratora (RODO, art. 13). */
-  address: "ul. Prosta 12/4, 00-850 Warszawa",
+  // do uzupełnienia przed premierą: prawdziwy adres do korespondencji (pusty = strony pokazują brak)
+  address: "",
   /**
    * Sprzedawca Premium na stronie internetowej (płatności Stripe) – JEDNA osoba fizyczna prowadząca działalność nierejestrowaną
    * (art. 5 Prawa przedsiębiorców), ta, na którą założone jest konto Stripe: imię i nazwisko. Pusta wartość = brak na stronie

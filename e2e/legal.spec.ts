@@ -32,7 +32,8 @@ test("polityka prywatności: AI w USA bez danych konta, przekazywanie poza EOG",
   await expect(page.getByText(/Nie przekazujemy identyfikatora konta, e-maila, imienia/)).toBeVisible();
   // podstawa przekazania danych do USA wpisana (puste pole strona pokazuje jako „[do uzupełnienia…]”)
   await expect(page.getByText(/standardowe klauzule umowne przyjęte przez Komisję Europejską \(decyzja wykonawcza Komisji \(UE\) 2021\/914/)).toBeVisible();
-  await expect(page.getByText(/do uzupełnienia/)).toHaveCount(0);
+  // adres do korespondencji uzupełniamy przed premierą (build:web pod domeną bez niego się nie zaczyna) – poza nim nic nie brakuje
+  await expect(page.getByText(/do uzupełnienia/).filter({ hasNotText: /adres do korespondencji/ })).toHaveCount(0);
   await expect(page.getByText(/Cloudflare \(USA\)/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Regulamin" })).toBeVisible();
 });

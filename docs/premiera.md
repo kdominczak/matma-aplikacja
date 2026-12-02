@@ -9,7 +9,7 @@ Legenda: **[Ty]** – wymaga Twojego konta albo decyzji, **[Claude]** – zrobi�
 1. **[Ty] Wznów projekty Supabase.** Oba (produkcja `nnpgwnxfqsjsdgtitobe` i test `hewatagpzhxhuoaqckih`) są wstrzymane – darmowy plan usypia projekt po 7 dniach bez ruchu. Panel Supabase → projekt → **Restore**. Decyzja: przed premierą przejść na **Pro (25 $/mies.)** – projekt nie zaśnie, są codzienne kopie bazy i wyższe limity. Na darmowym planie przy realnym ruchu uczniów projekt nie zaśnie, ale nie ma kopii zapasowych.
 2. **[Claude] Produkcja Supabase** po wznowieniu: migracje (`npm run db:status`, potem `db:push:test` → `db:push:prod`), funkcje (`ai`, `stripe`), maile z nową nazwą (`npm run auth:emails -- --push test`, potem `prod`). Każdy krok na produkcji – po Twoim „ok”.
 3. **[Claude] `main` ← `web-first`** – czyste przesunięcie (bez konfliktów), Cloudflare buduje produkcję z `main`. Przed tym uprzedź Oskara.
-4. **[Ty] Sprawdź dane w `src/data/legal.ts`**: adres administratora (`address` – czy to prawdziwy adres do korespondencji), e-mail kontaktowy (docelowo `kontakt@matezmatyka.pl`), dane sprzedawcy (`seller` – imię i nazwisko osoby z kontem Stripe; bez nich płatności się nie włączą).
+4. **[Ty] Uzupełnij dane w `src/data/legal.ts`**: adres administratora do korespondencji (`address` – teraz pusty, bo poprzedni był wymyślony; RODO art. 13 – bez niego `build:web` pod domeną się nie zacznie, podgląd `*.pages.dev` tylko ostrzega), e-mail kontaktowy (docelowo `kontakt@matezmatyka.pl`), dane sprzedawcy (`seller` – imię i nazwisko osoby z kontem Stripe; bez nich płatności się nie włączą).
 5. **[Ty] Prawnik**: regulamin (`/regulamin`) i polityka prywatności (`/prywatnosc`) to projekty – do przejrzenia przed sprzedażą.
 
 ## 2. Domena (np. `matezmatyka.pl`)
@@ -46,5 +46,5 @@ Konto Stripe → klucz `sk_test_…` dla Claude → test całej ścieżki na pro
 
 ## Znane ograniczenia na start
 
-- Next.js 16.4.3: przy eksporcie statycznym brakuje plików wstępnego ładowania stron z grupy `(app)` – w konsoli przeglądarki pojawia się 404, nawigacja działa normalnie. Do sprawdzenia przy aktualizacji Next.js.
+- Tylko lokalnie (Windows): Next.js zapisuje pliki wstępnego ładowania ekranów z ukośnikiem Windowsa (`__next.!KGFwcCk\arkusze\__PAGE__.txt` zamiast `__next.!KGFwcCk.arkusze.__PAGE__.txt`), więc w lokalnym podglądzie konsola pokazuje 404. Cloudflare buduje na Linuksie – tam nazwy są poprawne. Next.js 16.4.6 od 2.12.2026.
 - Wydajność (Lighthouse, telefon, z kompresją jak na Cloudflare): strona startowa 70, dostępność 100, SEO 100; najcięższa jest lista arkuszy (czeka na dane arkuszy CKE).

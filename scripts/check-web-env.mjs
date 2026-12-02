@@ -47,6 +47,14 @@ if (webPayments === "stripe") {
   if (/\bseller:\s*""/.test(legal)) errors.push("NEXT_PUBLIC_WEB_PAYMENTS=stripe, ale w src/data/legal.ts brak sprzedawcy (`seller`) – uzupełnij go przed włączeniem płatności (docs/platnosci-stripe.md).");
 }
 
+// RODO (art. 13): administrator podaje adres do korespondencji – strona pod własną domeną nie wychodzi z luką w polityce
+// prywatności; podgląd *.pages.dev tylko ostrzega
+if (/\baddress:\s*""/.test(readFileSync("src/data/legal.ts", "utf8"))) {
+  const message = "w src/data/legal.ts brak adresu do korespondencji (`address`) – polityka prywatności i regulamin pokazują lukę.";
+  if (appUrl && !appUrl.includes(".pages.dev")) errors.push(`Strona pod domeną ${appUrl}, ale ${message}`);
+  else warnings.push(`Brak adresu: ${message}`);
+}
+
 for (const warning of warnings) console.warn(`⚠ ${warning}`);
 if (errors.length) {
   console.error(`\nBuild strony przerwany – ustaw zmienne (Cloudflare Pages → Settings → Variables and Secrets, albo .env.production.local):\n${errors.map((e) => `  ✗ ${e}`).join("\n")}\n`);
