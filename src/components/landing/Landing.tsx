@@ -186,7 +186,7 @@ export default function Landing({ stats }: { stats: LandingStats }) {
               { title: "Sprawdź się na arkuszu", text: "Rozwiąż prawdziwy arkusz CKE na czas. Wynik zobaczysz w podziale na działy – z drogą do poprawy." },
             ].map((step, i) => (
               <li key={step.title} className="card flex flex-col gap-2 p-5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy font-display font-extrabold text-white">{i + 1}</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand font-display font-extrabold text-on-brand">{i + 1}</span>
                 <h3 className="text-lg font-extrabold text-ink">{step.title}</h3>
                 <p className="text-body">{step.text}</p>
               </li>
