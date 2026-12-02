@@ -20,6 +20,7 @@
     "db:push:prod": "supabase db push --remote",
     "blueprint:coverage": "tsx --tsconfig tsconfig.json scripts/blueprint-coverage.ts",
     "screens": "playwright test e2e/screens.spec.ts",
+    "icons:web": "node scripts/web-icons.mjs",
     "og:image": "tsx --tsconfig tsconfig.json scripts/og-image.ts",
     "exams:freeze": "tsx --tsconfig tsconfig.json scripts/freeze-mock-exams.ts",
     "grading:eval": "tsx --tsconfig tsconfig.json scripts/grading-eval/run.ts",

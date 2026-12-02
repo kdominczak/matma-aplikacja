@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   title: { default: HOME_TITLE, template: `%s – ${LEGAL.appName}` },
   description: DESCRIPTION,
   applicationName: LEGAL.appName,
+  icons: { apple: "/icons/apple-touch-icon.png" },
+  // iPhone: po „Dodaj do ekranu początkowego” – pełny ekran z nazwą marki
+  appleWebApp: { capable: true, title: LEGAL.appName, statusBarStyle: "black-translucent" },
   ...(APP_URL
     ? {
         // podgląd linku (Messenger, Discord, WhatsApp) – także linku-wyzwania z kartą wyniku

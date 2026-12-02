@@ -16,7 +16,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/arkusz/[examId]">) {
   const { examId } = await params;
   await loadCke();
-  return { title: `${getExam(examId)?.title ?? "Arkusz"}` };
+  const exam = getExam(examId);
+  if (!exam) return { title: "Arkusz" };
+  const description =
+    exam.kind === "cke"
+      ? `${exam.title} – ${exam.subtitle ?? "oficjalny arkusz CKE"}. Rozwiąż na czas w przeglądarce: klucz odpowiedzi, ocena zadań otwartych krokami i wynik w podziale na działy.`
+      : `${exam.title} – arkusz w układzie matury z matematyki, na czas, z wynikiem w podziale na działy.`;
+  return { title: exam.title, description, openGraph: { title: exam.title, description } };
 }
 
 /** Tryb egzaminu – pełny ekran, bez menu aplikacji (jak testy działów). */
