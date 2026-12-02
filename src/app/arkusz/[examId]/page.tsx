@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/arkusz/[examId]">) {
   const { examId } = await params;
   await loadCke();
-  return { title: `${getExam(examId)?.title ?? "Arkusz"} – Matma` };
+  return { title: `${getExam(examId)?.title ?? "Arkusz"}` };
 }
 
 /** Tryb egzaminu – pełny ekran, bez menu aplikacji (jak testy działów). */

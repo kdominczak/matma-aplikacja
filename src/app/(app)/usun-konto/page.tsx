@@ -4,14 +4,14 @@ import { ContactEmail, LegalSection as Section, Missing } from "@/components/leg
 import { LEGAL } from "@/data/legal";
 
 export const metadata = {
-  title: `Usuwanie konta i danych – ${LEGAL.appName}`,
+  title: `Usuwanie konta i danych`,
   description: `Jak usunąć konto i dane w aplikacji ${LEGAL.appName}: w aplikacji albo przez e-mail, bez instalowania aplikacji.`,
 };
 
 // Strona wymagana przez Google Play (Data deletion): publiczny adres z instrukcją usunięcia konta,
 // także bez dostępu do aplikacji, oraz informacją, jakie dane są usuwane i jak długo coś zostaje.
 
-const MAIL_SUBJECT = `Usunięcie konta – ${LEGAL.appName}`;
+const MAIL_SUBJECT = `Usunięcie konta`;
 
 export default function DeleteAccountPage() {
   return (

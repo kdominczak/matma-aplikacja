@@ -30,7 +30,7 @@ export default function ReferralCard() {
           {REFERRAL_DAYS} dni Premium dla Ciebie i znajomego
         </h2>
         <p className="mt-1 text-sm text-muted">
-          Wyślij swój kod. Gdy znajomy wpisze go w pierwszym tygodniu korzystania z Matmy, oboje dostajecie {REFERRAL_DAYS} dni Premium.
+          Wyślij swój kod. Gdy znajomy wpisze go w pierwszym tygodniu korzystania z matEZmatyki, oboje dostajecie {REFERRAL_DAYS} dni Premium.
           {premium.referralCount > 0 && ` Polecenia: ${premium.referralCount}.`}
         </p>
       </div>
@@ -63,7 +63,7 @@ function MyCode() {
   async function share() {
     if (!shown) return;
     hapticTap();
-    const text = `Uczę się do matury z matmy w aplikacji Matma. Wpisz mój kod ${shown} w Profilu → Premium, a oboje dostaniemy ${REFERRAL_DAYS} dni Premium.`;
+    const text = `Uczę się do matury z matmy w matEZmatyce. Wpisz mój kod ${shown} w Profilu → Premium, a oboje dostaniemy ${REFERRAL_DAYS} dni Premium.`;
     try {
       if (navigator.share) {
         await navigator.share({ text });

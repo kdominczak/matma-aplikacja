@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import BackgroundServices from "@/components/layout/BackgroundServices";
 import { PremiumUnlockedHost } from "@/components/premium/PremiumUnlockedModal";
+import { LEGAL } from "@/data/legal";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
 
 // Graphite Glass: Inter – treść i wzory obok tekstu (czytelny przy małych rozmiarach), Outfit – nagłówki i duże liczby
@@ -15,10 +16,13 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
 const DESCRIPTION =
   "Matura z matematyki: zadania z każdego działu, arkusze CKE z kluczem, szacowany wynik na tle progu i korepetytor AI. Poziom podstawowy i rozszerzony.";
 
+const HOME_TITLE = `${LEGAL.appName} – matura z matematyki`;
+
 export const metadata: Metadata = {
-  title: "Matma – matura z matematyki",
+  // podstrony podają sam tytuł ekranu („Arkusze”) – nazwa dokleja się tu, w jednym miejscu
+  title: { default: HOME_TITLE, template: `%s – ${LEGAL.appName}` },
   description: DESCRIPTION,
-  applicationName: "Matma",
+  applicationName: LEGAL.appName,
   ...(APP_URL
     ? {
         // podgląd linku (Messenger, Discord, WhatsApp) – także linku-wyzwania z kartą wyniku
@@ -26,12 +30,12 @@ export const metadata: Metadata = {
         openGraph: {
           type: "website",
           locale: "pl_PL",
-          siteName: "Matma",
-          title: "Matma – matura z matematyki",
+          siteName: LEGAL.appName,
+          title: HOME_TITLE,
           description: DESCRIPTION,
-          images: [{ url: "/og.png", width: 1200, height: 630, alt: "Matma – matura z matematyki" }],
+          images: [{ url: "/og.png", width: 1200, height: 630, alt: HOME_TITLE }],
         },
-        twitter: { card: "summary_large_image", title: "Matma – matura z matematyki", description: DESCRIPTION, images: ["/og.png"] },
+        twitter: { card: "summary_large_image", title: HOME_TITLE, description: DESCRIPTION, images: ["/og.png"] },
       }
     : {}),
 };

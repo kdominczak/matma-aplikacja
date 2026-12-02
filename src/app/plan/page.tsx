@@ -1,7 +1,7 @@
 import CkeGate from "@/components/layout/CkeGate";
 import PlanSession from "@/components/plan/PlanSession";
 
-export const metadata = { title: "Plan na dziś – Matma" };
+export const metadata = { title: "Plan na dziś" };
 
 export default function PlanPage() {
   return (

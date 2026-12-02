@@ -5,7 +5,7 @@ import { LEGAL } from "@/data/legal";
 import { AI_ENABLED } from "@/lib/ai-config";
 import { formatDay } from "@/lib/stats";
 
-export const metadata = { title: `Polityka prywatności – ${LEGAL.appName}` };
+export const metadata = { title: `Polityka prywatności` };
 
 export default function PrivacyPage() {
   return (

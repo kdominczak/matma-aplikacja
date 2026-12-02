@@ -8,7 +8,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
   return (
     <html lang="pl" suppressHydrationWarning>
       <head>
-        <title>Matma – wystąpił błąd</title>
+        <title>matEZmatyka – wystąpił błąd</title>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh items-center justify-center p-4 font-sans">

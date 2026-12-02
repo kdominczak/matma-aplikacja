@@ -45,7 +45,7 @@ export default function ShareResultSheet({ exam, attempt, onClose }: { exam: Exa
   const [status, setStatus] = useState<string | null>(null);
   const link = challengeLink(exam, attempt.percent);
   const code = exam.kind === "losowy" && exam.code ? exam.code.toUpperCase() : null;
-  const fileName = `matma-wynik-${(code ?? exam.id).toLowerCase()}.png`;
+  const fileName = `matezmatyka-wynik-${(code ?? exam.id).toLowerCase()}.png`;
   const ready = image !== null && image !== "error";
 
   async function shareCard() {

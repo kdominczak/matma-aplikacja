@@ -7,7 +7,7 @@ import type { ExamAttempt, ExamSheet } from "@/types/exam";
 // i widzi wynik do pobicia. Bez serwera – arkusz losowy odtwarza się z kodu, pozostałe mają stały adres.
 // Wynik w linku to deklaracja znajomego: nikt go nie sprawdza i nigdzie się nie zapisuje (to zabawa, nie ranking).
 
-/** Publiczny adres wersji webowej (np. „https://matma.app”) – z niego powstają linki wysyłane z aplikacji na telefonie. */
+/** Publiczny adres wersji webowej (np. „https://matezmatyka.pl”) – z niego powstają linki wysyłane z aplikacji na telefonie. */
 const CONFIGURED_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "").trim().replace(/\/+$/, "");
 
 /** Parametr adresu z wynikiem do pobicia (w procentach). */

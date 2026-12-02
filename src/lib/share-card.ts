@@ -120,9 +120,18 @@ export function drawResultCard(ctx: CanvasRenderingContext2D, card: ResultCard, 
   ctx.textAlign = "center";
   ctx.fillText("Σ", MARGIN + 50, logoY + 74);
   ctx.textAlign = "left";
-  ctx.fillStyle = "#ffffff";
-  ctx.font = `800 64px ${fonts.display}`;
-  ctx.fillText("matma", MARGIN + 124, logoY + 72);
+  // napis marki: „EZ” w złocie, reszta biała
+  ctx.font = `800 56px ${fonts.display}`;
+  let wordX = MARGIN + 124;
+  for (const [part, color] of [
+    ["mat", "#ffffff"],
+    ["EZ", GOLD],
+    ["matyka", "#ffffff"],
+  ] as const) {
+    ctx.fillStyle = color;
+    ctx.fillText(part, wordX, logoY + 70);
+    wordX += ctx.measureText(part).width;
+  }
 
   ctx.font = `700 28px ${fonts.body}`;
   const level = card.level.toUpperCase();
@@ -239,7 +248,7 @@ export function drawResultCard(ctx: CanvasRenderingContext2D, card: ResultCard, 
   ctx.fillStyle = white(0.6);
   ctx.font = `600 34px ${fonts.body}`;
   ctx.textAlign = "center";
-  ctx.fillText(card.site ? `${card.site}  ·  zakładka Arkusze` : "Aplikacja Matma  ·  zakładka Arkusze", CARD_WIDTH / 2, 1750);
+  ctx.fillText(card.site ? `${card.site}  ·  zakładka Arkusze` : "matEZmatyka  ·  zakładka Arkusze", CARD_WIDTH / 2, 1750);
   if (card.disclaimer) {
     ctx.fillStyle = white(0.35);
     ctx.font = `500 26px ${fonts.body}`;
@@ -253,7 +262,7 @@ export async function renderResultCard(card: ResultCard): Promise<Blob> {
   const fonts = appFonts();
   // kroje wczytane dla polskich znaków i cyfr – inaczej canvas narysowałby je krojem zastępczym
   await Promise.all([
-    document.fonts.load(`800 100px ${fonts.display}`, "Σ0123456789%matmaąęółśż"),
+    document.fonts.load(`800 100px ${fonts.display}`, "Σ0123456789%matEZykąęółśż"),
     document.fonts.load(`700 40px ${fonts.display}`, "0123456789/pkt"),
     document.fonts.load(`700 40px ${fonts.body}`, "ĄĆĘŁŃÓŚŹŻąćęłńóśźż"),
     document.fonts.load(`600 40px ${fonts.body}`, "ąćęłńóśźż"),

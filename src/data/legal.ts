@@ -3,8 +3,11 @@
 // takiej jak w sklepie. Puste pola strony oznaczają jako brakujące.
 
 export const LEGAL = {
-  /** Nazwa aplikacji dokładnie jak w Google Play. */
-  appName: "Matma",
+  /**
+   * Nazwa marki (od 2.12.2026): w tekście „matEZmatyka”, w adresach i nazwach kont małymi literami („matezmatyka”).
+   * Ta sama nazwa w Google Play, gdy aplikacja tam trafi.
+   */
+  appName: "matEZmatyka",
   /** Administrator danych (współadministratorzy): imiona i nazwiska albo nazwa firmy. */
   controller: "Kacper Domińczak i Oskar Piskulak",
   /** Adres do korespondencji administratora (RODO, art. 13). */

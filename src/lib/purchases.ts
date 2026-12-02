@@ -80,7 +80,7 @@ export function purchaseErrorMessage(code: string): string | null {
     case "6": // PRODUCT_ALREADY_PURCHASED_ERROR
       return "Ten pakiet jest już kupiony na Twoim koncie Google – użyj „Przywróć zakupy”.";
     case "7": // RECEIPT_ALREADY_IN_USE_ERROR
-      return "Ten zakup jest przypisany do innego konta Matmy. Zaloguj się e-mailem konta, na którym kupiono Premium.";
+      return "Ten zakup jest przypisany do innego konta matEZmatyki. Zaloguj się e-mailem konta, na którym kupiono Premium.";
     case "10": // NETWORK_ERROR
       return "Brak połączenia z Google Play. Sprawdź internet i spróbuj ponownie.";
     case "20": // PAYMENT_PENDING_ERROR
@@ -270,7 +270,7 @@ export async function buyPlan(plan: PlanId): Promise<PurchaseOutcome> {
   return (await syncWithRetry()) ? { status: "done" } : { status: "activating" };
 }
 
-/** „Przywróć zakupy” – po reinstalacji albo na nowym telefonie (to samo konto Google i ten sam e-mail w Matmie). */
+/** „Przywróć zakupy” – po reinstalacji albo na nowym telefonie (to samo konto Google i ten sam e-mail w matEZmatyce). */
 export async function restorePurchases(): Promise<{ status: "restored" | "nothing" } | { status: "error"; message: string }> {
   if (!emailUserId()) return { status: "error", message: NEEDS_EMAIL };
   try {

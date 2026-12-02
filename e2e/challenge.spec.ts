@@ -46,7 +46,7 @@ test("link-wyzwanie: wynik znajomego na starcie i w podsumowaniu, karta wyniku z
   const download = page.waitForEvent("download");
   await sheet.getByRole("button", { name: "Zapisz obraz" }).click();
   const file = await download;
-  expect(file.suggestedFilename()).toBe("matma-wynik-26k3f9a.png");
+  expect(file.suggestedFilename()).toBe("matezmatyka-wynik-26k3f9a.png");
   await file.saveAs("screenshots/wyzwanie-karta-obraz.png");
 
   // link: ten sam arkusz z wynikiem do pobicia

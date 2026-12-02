@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, MotionConfig } from "motion/react";
 import CkeGate from "@/components/layout/CkeGate";
+import Wordmark from "@/components/ui/Wordmark";
 import Countdown from "@/components/layout/Countdown";
 import GlowBackground from "@/components/layout/GlowBackground";
 import Icon, { type IconName } from "@/components/ui/Icon";
@@ -57,7 +58,7 @@ export function Logo() {
       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-xl font-extrabold text-on-brand shadow-float">
         Σ
       </span>
-      <span className="text-xl font-extrabold tracking-tight text-ink">matma</span>
+      <Wordmark className="text-xl text-ink" />
     </Link>
   );
 }

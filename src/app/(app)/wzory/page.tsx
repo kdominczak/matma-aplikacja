@@ -1,7 +1,7 @@
 import { Page, PageHeader } from "@/components/layout/AppShell";
 import FormulaBrowser from "@/components/topic/FormulaBrowser";
 
-export const metadata = { title: "Wzory – Matma" };
+export const metadata = { title: "Wzory" };
 
 export default function FormulasPage() {
   return (

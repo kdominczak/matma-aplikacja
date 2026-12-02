@@ -182,7 +182,7 @@ function PromiseSlide({ name, onName }: { name: string; onName: (name: string) =
         </p>
         <p className="relative mt-1 text-sm text-white/70">To dużo czasu – jeśli wykorzystasz go regularnie.</p>
       </div>
-      <Title eyebrow="Witaj w Matmie">15 minut dziennie wystarczy</Title>
+      <Title eyebrow="Witaj w matEZmatyce">15 minut dziennie wystarczy</Title>
       <p className="mt-2 text-sm text-muted">
         Codziennie układamy Ci krótki plan: dokładnie to, co da najwięcej punktów na maturze. Ty tylko klikasz „Zaczynamy”.
       </p>

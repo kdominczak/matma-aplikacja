@@ -90,7 +90,7 @@ describe("treść wiadomości", () => {
   });
 
   it("bez linku: sam kod; arkusz CKE – po nazwie", () => {
-    expect(shareText(random, undefined, null)).toBe("Rozwiąż ze mną arkusz maturalny z matematyki w aplikacji Matma – kod arkusza: 26K3F9A.");
+    expect(shareText(random, undefined, null)).toBe("Rozwiąż ze mną arkusz maturalny z matematyki w aplikacji matEZmatyka – kod arkusza: 26K3F9A.");
     expect(shareText(cke, attempt(cke, 31), null)).toContain(`arkusz: ${cke.title}`);
     expect(examName(cke)).toBe(`${cke.title} · poziom podstawowy`);
   });

@@ -1,6 +1,8 @@
 @AGENTS.md
 
-# Matma – aplikacja do matury z matematyki
+# matEZmatyka – aplikacja do matury z matematyki
+
+Marka od 2.12.2026: **matEZmatyka** (w tekście z wielkim „EZ”, w adresach i nazwach kont małymi literami: `matezmatyka`). Nazwa w kodzie tylko z `LEGAL.appName` (`src/data/legal.ts`), napis-logo – `Wordmark` („EZ” w złocie); tytuły podstron to sam tytuł ekranu, nazwę dokleja szablon w `src/app/layout.tsx`. Nazwa repozytorium, `appId` Androida i klucze zapisu na urządzeniu (`matma.progress.fallback`, `matma-tutor`, …) zostają – ich zmiana skasowałaby postęp. Premiera: najpierw TYLKO strona (web), aplikacja mobilna później.
 
 Aplikacja mobilna do nauki: krótkie sesje, serie dni, opanowane działy i szacowany wynik na tle progu (bez XP, rankingu i odznak – decyzja z 2.11.2026).
 

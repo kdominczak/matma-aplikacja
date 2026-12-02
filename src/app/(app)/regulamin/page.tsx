@@ -5,7 +5,7 @@ import { CKE_DISCLAIMER, LEGAL, PURCHASE_CONSENT_TEXT } from "@/data/legal";
 import { AI_FREE_DAILY_LIMIT, AI_PREMIUM_DAILY_LIMIT, GRADING_DAILY_LIMIT, REFERRAL_DAYS } from "@/lib/limits";
 import { formatDay } from "@/lib/stats";
 
-export const metadata = { title: `Regulamin – ${LEGAL.appName}` };
+export const metadata = { title: `Regulamin` };
 
 // Regulamin świadczenia usług drogą elektroniczną (art. 8 u.ś.u.d.e.) i sprzedaży Premium (ustawa o prawach konsumenta).
 // Projekt do przejrzenia przez prawnika przed publikacją w sklepie; sprzedaż na stronie (Stripe, działalność nierejestrowana) – § 1 ust. 3,

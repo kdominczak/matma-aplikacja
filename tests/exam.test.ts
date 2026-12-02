@@ -91,7 +91,7 @@ describe("źródło zadań arkusza", () => {
   it("arkusze próbne i losowe – zadania autorskie, bez oznaczenia CKE przy zadaniu", async () => {
     const { examSource, taskSource } = await import("@/data/exams");
     const mock = { kind: "probny", layoutYear: 2025 } as const;
-    expect(examSource(mock)).toBe("Zadania autorskie aplikacji Matma w układzie matury 2025 – nie pochodzą z arkuszy CKE");
+    expect(examSource(mock)).toBe("Zadania autorskie aplikacji matEZmatyka w układzie matury 2025 – nie pochodzą z arkuszy CKE");
     expect(taskSource(mock)).toBeNull();
   });
 

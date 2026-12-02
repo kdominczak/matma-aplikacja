@@ -229,7 +229,7 @@ async function sha256Hex(text: string): Promise<string> {
 
 /**
  * Logowanie przez Google. Zwraca null (zalogowano / trwa przekierowanie), GOOGLE_CANCELLED albo komunikat błędu.
- * Konto anonimowe: Google dopinamy do tego samego konta; gdy to konto Google jest już przy innym koncie Matmy –
+ * Konto anonimowe: Google dopinamy do tego samego konta; gdy to konto Google jest już przy innym koncie matEZmatyki –
  * logujemy na tamto (jak przy kodzie dla istniejącego e-maila).
  */
 export async function signInWithGoogle(): Promise<string | null> {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const metadata = { title: "Nie ma takiej strony – Matma" };
+export const metadata = { title: "Nie ma takiej strony" };
 
 // Każdy nieznany adres (też w static export: out/404.html) – po polsku, w wyglądzie aplikacji.
 export default function NotFound() {

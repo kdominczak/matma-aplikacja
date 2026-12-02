@@ -13,6 +13,7 @@ import { PageSkeleton } from "@/components/ui/Skeleton";
 import Switch from "@/components/ui/Switch";
 import { ThemeSwitcher } from "@/components/ui/ThemeToggle";
 import { CKE_ARCHIVE_URL } from "@/data/cke-sheets";
+import { LEGAL } from "@/data/legal";
 import { useAccount } from "@/lib/account";
 import { AI_ENABLED } from "@/lib/ai-config";
 import { saveAppSettings, useAppSettings } from "@/lib/app-settings";
@@ -147,7 +148,7 @@ export default function SettingsView() {
       )}
 
       <footer className="pb-4 text-center text-xs text-muted">
-        Matma – codzienna nauka do matury z matematyki. Aplikacja nie jest powiązana z Centralną Komisją Egzaminacyjną.
+        {LEGAL.appName} – codzienna nauka do matury z matematyki. Aplikacja nie jest powiązana z Centralną Komisją Egzaminacyjną.
       </footer>
     </Page>
   );

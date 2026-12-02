@@ -11,7 +11,7 @@ const warnings = [];
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "";
 if (!appUrl) {
-  errors.push("NEXT_PUBLIC_APP_URL – publiczny adres strony, np. https://matma.example (bez ukośnika na końcu).");
+  errors.push("NEXT_PUBLIC_APP_URL – publiczny adres strony, np. https://matezmatyka.pl (bez ukośnika na końcu).");
 } else {
   let url = null;
   try {

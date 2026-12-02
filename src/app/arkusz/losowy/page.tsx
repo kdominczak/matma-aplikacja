@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import RandomExam from "@/components/exam/RandomExam";
 
-export const metadata = { title: "Arkusz losowy – Matma" };
+export const metadata = { title: "Arkusz losowy" };
 
 /** Tryb egzaminu dla arkusza z generatora – kod arkusza czyta komponent w przeglądarce (statyczny eksport). */
 export default function RandomExamPage() {

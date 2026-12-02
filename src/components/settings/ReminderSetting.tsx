@@ -38,7 +38,7 @@ export default function ReminderSetting({ settings }: { settings: AppSettings })
       />
       {denied && (
         <p className="rounded-2xl bg-brand-soft p-3 text-sm text-brand">
-          Telefon zablokował powiadomienia dla Matmy. Włącz je w ustawieniach systemu (Aplikacje → Matma → Powiadomienia) i spróbuj
+          Telefon zablokował powiadomienia dla matEZmatyki. Włącz je w ustawieniach systemu (Aplikacje → matEZmatyka → Powiadomienia) i spróbuj
           ponownie.
         </p>
       )}

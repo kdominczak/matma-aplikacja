@@ -41,7 +41,7 @@ export default function ReminderNudge({ progress }: { progress: Progress }) {
           <p className="font-extrabold text-ink">Przypominać Ci o planie?</p>
           <p className="text-sm text-muted">
             {denied
-              ? "Powiadomienia są zablokowane w ustawieniach telefonu – włącz je dla Matmy i spróbuj ponownie."
+              ? "Powiadomienia są zablokowane w ustawieniach telefonu – włącz je dla matEZmatyki i spróbuj ponownie."
               : `Jedno powiadomienie o ${time}, tylko w dni, w które jeszcze się nie uczysz.`}
           </p>
         </div>

@@ -23,8 +23,8 @@ export interface WebPlan {
 
 /** Cennik strony. Zmiana ceny = zmiana tutaj + `supabase functions deploy stripe` + nowa wersja strony. */
 export const WEB_PLANS: Record<WebPlanId, WebPlan> = {
-  pass: { amount: 8900, name: "Matma Premium – pakiet maturalny", days: null },
-  days30: { amount: 2900, name: "Matma Premium – 30 dni", days: 30 },
+  pass: { amount: 8900, name: "matEZmatyka Premium – pakiet maturalny", days: null },
+  days30: { amount: 2900, name: "matEZmatyka Premium – 30 dni", days: 30 },
 };
 
 export const WEB_PLAN_IDS = Object.keys(WEB_PLANS) as WebPlanId[];

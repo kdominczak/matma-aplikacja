@@ -66,11 +66,21 @@ function draw(): string {
   ctx.textAlign = "center";
   ctx.fillText("Σ", 104, 112);
   ctx.textAlign = "left";
-  ctx.fillStyle = "#ffffff";
+  // napis marki: „EZ” w złocie (pętla bez nazwanych funkcji – kod idzie do przeglądarki jako tekst)
   ctx.font = `800 42px ${display}`;
-  ctx.fillText("matma", 152, 110);
+  let wordX = 152;
+  for (const [part, color] of [
+    ["mat", "#ffffff"],
+    ["EZ", GOLD],
+    ["matyka", "#ffffff"],
+  ]) {
+    ctx.fillStyle = color;
+    ctx.fillText(part, wordX, 110);
+    wordX += ctx.measureText(part).width;
+  }
 
   // hasło
+  ctx.fillStyle = "#ffffff";
   ctx.font = `800 64px ${display}`;
   ctx.fillText("Ile punktów masz", 72, 262);
   ctx.fillText("dziś na maturze?", 72, 336);
@@ -140,7 +150,7 @@ async function main() {
         const display = style.getPropertyValue("--font-outfit").trim();
         const body = style.getPropertyValue("--font-inter").trim();
         await Promise.all([
-          document.fonts.load(`800 64px ${display}`, "Ile punktów masz dziś na maturze? Σ matma 24–33"),
+          document.fonts.load(`800 64px ${display}`, "Ile punktów masz dziś na maturze? Σ matEZmatyka 24–33"),
           document.fonts.load(`500 26px ${body}`, "Zadania z każdego działu, arkusze CKE ąęółśżźćń"),
           document.fonts.load(`700 16px ${body}`, "SZACOWANY WYNIK"),
           document.fonts.load(`600 20px ${body}`, "Matura z matematyki · poziom"),
