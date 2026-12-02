@@ -428,6 +428,11 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+/* strona startowa dla gości – u ucznia schowana przed pierwszym malowaniem (src/lib/landing-script.ts) */
+.app-user [data-landing] {
+  display: none;
+}
+
 body {
   background: var(--color-surface);
   color: var(--color-ink);

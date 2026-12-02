@@ -10,6 +10,8 @@ test.beforeEach(async ({ page }) => {
 
 test("podstawa + rozszerzenie: dwa cele, przełącznik i plan pod rozszerzenie", async ({ page }) => {
   await page.goto("/");
+  // gość widzi najpierw stronę startową
+  await page.getByRole("button", { name: /Zacznij za darmo/ }).first().click();
   const dialog = page.getByRole("dialog");
   await dialog.getByPlaceholder("np. Ola").fill("Ala");
   for (let i = 0; i < 3; i++) await dialog.getByRole("button", { name: "Dalej" }).click();

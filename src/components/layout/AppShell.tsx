@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, MotionConfig } from "motion/react";
 import CkeGate from "@/components/layout/CkeGate";
+import { useShowLanding } from "@/lib/landing";
 import Wordmark from "@/components/ui/Wordmark";
 import Countdown from "@/components/layout/Countdown";
 import GlowBackground from "@/components/layout/GlowBackground";
@@ -171,6 +172,10 @@ export default function AppShell({ children }: { children: ReactNode }) {
     // zakupy: konto RevenueCat = konto Supabase z e-mailem (logowanie/wylogowanie przełącza je samo)
     return startPurchases();
   }, []);
+
+  // gość pod „/”: strona startowa bez menu aplikacji (src/lib/landing.ts)
+  const landing = useShowLanding() && pathname === "/";
+  if (landing) return <>{children}</>;
 
   return (
     // reducedMotion="user": przy systemowym „ogranicz ruch” widoki pojawiają się bez animacji

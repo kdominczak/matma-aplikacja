@@ -39,7 +39,7 @@ test("polityka prywatności: AI w USA bez danych konta, przekazywanie poza EOG",
 
 test("informacja o CKE: ekran główny, Premium, start arkusza i źródło zadań", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText(CKE)).toBeVisible();
+  await expect(page.getByText(CKE).first()).toBeVisible();
   await page.goto("/premium/");
   await expect(page.getByText(CKE)).toBeVisible();
   await expect(page.getByRole("link", { name: "Regulamin" })).toBeVisible();

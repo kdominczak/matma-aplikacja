@@ -10,6 +10,8 @@ test.beforeEach(async ({ page }) => {
 
 test("nowy uczeń przechodzi powitanie i trafia na plan", async ({ page }) => {
   await page.goto("/");
+  // gość widzi najpierw stronę startową
+  await page.getByRole("button", { name: /Zacznij za darmo/ }).first().click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("heading")).toHaveText("15 minut dziennie wystarczy");
@@ -48,6 +50,8 @@ test("nowy uczeń przechodzi powitanie i trafia na plan", async ({ page }) => {
 
 test("„Pomiń” przeskakuje do wyboru celu, a test na start otwiera /start", async ({ page }) => {
   await page.goto("/");
+  // gość widzi najpierw stronę startową
+  await page.getByRole("button", { name: /Zacznij za darmo/ }).first().click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Pomiń", exact: true }).click();
   await expect(dialog.getByRole("heading")).toHaveText("Którą maturę zdajesz i na ile?");

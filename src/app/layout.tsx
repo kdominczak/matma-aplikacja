@@ -5,6 +5,7 @@ import "./globals.css";
 import BackgroundServices from "@/components/layout/BackgroundServices";
 import { PremiumUnlockedHost } from "@/components/premium/PremiumUnlockedModal";
 import { LEGAL } from "@/data/legal";
+import { LANDING_INIT_SCRIPT } from "@/lib/landing-script";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
 
 // Graphite Glass: Inter – treść i wzory obok tekstu (czytelny przy małych rozmiarach), Outfit – nagłówki i duże liczby
@@ -58,6 +59,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pl" className={`${inter.variable} ${outfit.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* uczeń (postęp na urządzeniu) – strona startowa dla gości schowana przed pierwszym malowaniem */}
+        <script dangerouslySetInnerHTML={{ __html: LANDING_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full font-sans">
         <BackgroundServices />
