@@ -59,7 +59,7 @@ export default function TopicView({ topicId }: { topicId: string }) {
   return (
     <div className="mx-auto w-full max-w-6xl animate-fade-in px-4 sm:px-6 lg:px-10">
       <div className="flex items-center gap-2 pt-3 pb-2 lg:pt-8">
-        <Link href="/" aria-label="Wróć do planu" className="-ml-2 flex min-h-11 items-center gap-1 rounded-full p-2 font-bold text-muted hover:bg-card hover:text-ink">
+        <Link href="/" className="-ml-2 flex min-h-11 items-center gap-1 rounded-full p-2 font-bold text-muted hover:bg-card hover:text-ink">
           <Icon name="back" className="h-5 w-5" />
           <span className="text-sm">Plan nauki</span>
         </Link>

@@ -47,8 +47,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  // bez blokady powiększania – na stronie internetowej to wymóg dostępności (słabowidzący przybliżają tekst);
+  // brudnopis ma własne szczypanie (touch-action na płótnie), a WebView Androida i tak nie powiększa strony
   viewportFit: "cover", // pozwala używać env(safe-area-inset-*) przy notchu
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f6f5f2" },

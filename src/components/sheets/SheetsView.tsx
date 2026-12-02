@@ -192,7 +192,7 @@ function FileButton({ href, icon, primary = false, children }: { href: string; i
     >
       <Icon name={icon} className="h-4 w-4 shrink-0" />
       <span className="flex-1">{children}</span>
-      <span className={`text-xs font-extrabold ${primary ? "text-white/70" : "text-muted"}`}>PDF</span>
+      <span className={`text-xs font-extrabold ${primary ? "text-on-brand/85" : "text-muted"}`}>PDF</span>
     </ExternalLink>
   );
 }

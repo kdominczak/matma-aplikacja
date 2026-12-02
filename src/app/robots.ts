@@ -7,7 +7,12 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
+    // ekrany ucznia (postęp z jego urządzenia) – dla wyszukiwarki puste; treść to lekcje, zadania, arkusze, wzory
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/profil/", "/ustawienia/", "/bledy/", "/plan/", "/wyzwanie/", "/raport/", "/opanowane/", "/start/", "/arkusz/losowy/"],
+    },
     ...(APP_URL ? { sitemap: `${APP_URL}/sitemap.xml`, host: APP_URL } : {}),
   };
 }
